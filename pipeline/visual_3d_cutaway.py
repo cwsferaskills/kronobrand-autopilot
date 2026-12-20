@@ -1,27 +1,29 @@
 #!/usr/bin/env python3
 """
-visual_3d_cutaway.py — Motor Gráfico Procedimental Multi-Layout v2.0 (Camino 1 · Claude + shorts-3d-codigo).
-- Lee directamente 01_Identidad_y_Marketing/blueprint_visual.json v2.0.
-- Implementa los 5 layouts rotativos no solapados dentro de la Zona Segura 9:16 (x:[60,910], y:[220,1480]):
-  A: Blueprint Cutaway Vertical
-  B: Split Cronológico Antes/Después (usado por Ep #07 Hyundai)
-  C: Mesa de Evidencia / Objeto Ancla
-  D: Dossier de Archivo Pergamino
-  E: Clímax Cinemático Obsidiana
-- Implementa las 5 sub-paletas WCAG verificadas (luma de fondo estrictamente en [14, 244]):
-  amanecer_ambar, estudio_blueprint, atardecer_portuario, boveda_obsidiana, archivo_pergamino.
-- Respeta reglas universales de bucle perfecto (barra cronográfica regresa a 0 al final,
-  subtítulos limpios en los últimos 6 fotogramas, pin KB siempre en solapa izquierda).
+visual_3d_cutaway.py — Motor Cinematográfico Estudio Stickman 2.5D (estilo @vivedelotuyo / -6x-sy6qsK0).
+Arquitectura visual 100% full-bleed 3D-lit (CERO tarjetas/dashboards HUD):
+- Habitaciones y mundos arquitectónicos 3D en perspectiva real (pared trasera, paredes laterales,
+  zócalo, piso en perspectiva con baldosas/madera/concreto, foco cenital volumétrico y viñeta).
+- Carteles diegéticos colgados EN LA PARED de la escena (estilo "HUESCA · FABERSANITAS").
+- Alter Ego Narrador 2.5D GRANDE (50%–66% de altura) plantado sobre el piso 3D con sombra de
+  contacto real bajo los pies, interactuando con escritorios, vitrinas y props 3D.
+- Props 3D/2.5D físicos integrados en el mundo (vitrina de cristal sobre pedestal iluminado con
+  Barco Tortuga Geobukseon, escritorio de caoba del banco de Londres con billete de 500 won,
+  primer plano heroico del billete, costa vacía de Ulsan y astillero monumental Hyundai).
+- Subtítulos virales SIN caja de fondo: 1–3 palabras MAYÚSCULAS BOLD con contorno negro grueso
+  (10 px) y palabra activa en Ámbar Crono (#FBBF24) dentro de la Zona Segura 9:16.
+- Movimiento continuo de cámara (Ken Burns zoom/pan suave) y cortes cada 3–4 segundos.
 """
 
 from __future__ import annotations
 
 import json
 import math
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from narrator_25d_engine import Narrator25DEngine
 
@@ -33,45 +35,21 @@ SAFE_X_MAX = 910
 SAFE_Y_MIN = 220
 SAFE_Y_MAX = 1480
 
-_BLUEPRINT_CACHE: Dict[str, Any] | None = None
-
-
-def get_blueprint() -> Dict[str, Any]:
-    global _BLUEPRINT_CACHE
-    if _BLUEPRINT_CACHE is None:
-        with BLUEPRINT_PATH.open("r", encoding="utf-8") as fh:
-            _BLUEPRINT_CACHE = json.load(fh)
-    return _BLUEPRINT_CACHE
-
-
-def hex_to_rgb(hex_color: str) -> Tuple[int, int, int]:
-    h = hex_color.strip().lstrip("#")
-    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
-
-
-def _lerp_color(c1: Tuple[int, int, int], c2: Tuple[int, int, int], t: float) -> Tuple[int, int, int]:
-    t = max(0.0, min(1.0, t))
-    return (
-        int(c1[0] + (c2[0] - c1[0]) * t),
-        int(c1[1] + (c2[1] - c1[1]) * t),
-        int(c1[2] + (c2[2] - c1[2]) * t),
-    )
-
-
-def get_sub_palette(palette_key: str) -> Dict[str, Tuple[int, int, int]]:
-    bp = get_blueprint()
-    subs = bp.get("sub_palettes", {})
-    raw = subs.get(palette_key) or subs.get("atardecer_portuario") or next(iter(subs.values()))
-    return {
-        "bg": hex_to_rgb(raw["bg"]),
-        "surface": hex_to_rgb(raw["surface"]),
-        "ink": hex_to_rgb(raw["ink"]),
-        "accent": hex_to_rgb(raw["accent"]),
-        "accent2": hex_to_rgb(raw["accent2"]),
-        "alert": hex_to_rgb(raw["alert"]),
-        "glow": hex_to_rgb(raw["glow"]),
-        "is_light": raw.get("luma_bg", 30) > 150,
-    }
+# Paleta editorial 2.5D
+OBSIDIAN = (14, 20, 34)
+CREAM_WALL = (224, 218, 206)
+CREAM_FLOOR = (206, 198, 184)
+WARM_WOOD = (92, 58, 36)
+DARK_WOOD = (58, 36, 22)
+BRICK_WALL = (128, 66, 52)
+HANGAR_WALL = (54, 68, 86)
+AMBER = (245, 158, 11)
+AMBER_BRIGHT = (251, 191, 36)
+CYAN = (6, 182, 212)
+TEAL_GLOW = (56, 214, 198)
+CRIMSON = (220, 58, 58)
+INK = (20, 26, 38)
+WHITE = (248, 250, 252)
 
 
 def load_font(role: str, size: int) -> ImageFont.FreeTypeFont:
@@ -79,15 +57,14 @@ def load_font(role: str, size: int) -> ImageFont.FreeTypeFont:
         "display": [
             "/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf",
             "/usr/share/fonts/truetype/oswald/Oswald-Bold.ttf",
-            "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
             "/System/Library/Fonts/Supplemental/Arial Black.ttf",
+            "/System/Library/Fonts/Supplemental/Impact.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
             "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
         ],
         "body": [
             "/usr/share/fonts/truetype/inter/Inter-SemiBold.ttf",
             "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-            "/System/Library/Fonts/Avenir Next.ttc",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
             "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
         ],
@@ -107,285 +84,416 @@ def load_font(role: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def create_themed_backdrop(
-    width: int, height: int, theme: str, scene_type: str
+def _lerp(c1: Tuple[int, int, int], c2: Tuple[int, int, int], t: float) -> Tuple[int, int, int]:
+    t = max(0.0, min(1.0, t))
+    return (
+        int(c1[0] + (c2[0] - c1[0]) * t),
+        int(c1[1] + (c2[1] - c1[1]) * t),
+        int(c1[2] + (c2[2] - c1[2]) * t),
+    )
+
+
+def _apply_spotlight_and_vignette(
+    img: Image.Image,
+    spot_center: Tuple[int, int],
+    spot_radius: int,
+    spot_color: Tuple[int, int, int] = (255, 244, 220),
+    spot_alpha: int = 75,
+    vignette_alpha: int = 115,
+) -> Image.Image:
+    """Adds soft cinematic 3D overhead spotlight bloom + subtle edge vignette."""
+    w, h = img.size
+    out = img.convert("RGBA")
+
+    # Overhead volumetric spotlight cone + radial bloom
+    light_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(light_layer)
+    sx, sy = spot_center
+    # Soft light cone from ceiling
+    ld.polygon(
+        [(sx - 90, 0), (sx + 90, 0), (sx + spot_radius, sy + spot_radius), (sx - spot_radius, sy + spot_radius)],
+        fill=(*spot_color, max(12, spot_alpha // 3)),
+    )
+    for step in range(4, 0, -1):
+        r = int(spot_radius * (step / 4.0))
+        a = int(spot_alpha * (1.0 - (step - 1) / 4.5) * 0.45)
+        ld.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(*spot_color, a))
+    light_layer = light_layer.filter(ImageFilter.GaussianBlur(radius=45))
+    out = Image.alpha_composite(out, light_layer)
+
+    # Subtle edge vignette (keeps center bright, edges moody)
+    vig = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    vd = ImageDraw.Draw(vig)
+    border = int(min(w, h) * 0.16)
+    vd.rectangle([0, 0, w, border], fill=(12, 16, 26, vignette_alpha))
+    vd.rectangle([0, h - border, w, h], fill=(12, 16, 26, int(vignette_alpha * 1.15)))
+    vd.rectangle([0, 0, int(border * 0.65), h], fill=(12, 16, 26, int(vignette_alpha * 0.85)))
+    vd.rectangle([w - int(border * 0.65), 0, w, h], fill=(12, 16, 26, int(vignette_alpha * 0.85)))
+    vig = vig.filter(ImageFilter.GaussianBlur(radius=65))
+    return Image.alpha_composite(out, vig)
+
+
+def _draw_wall_sign(
+    canvas: Image.Image,
+    text: str,
+    border_color: Tuple[int, int, int],
+    x_center: int,
+    y_top: int,
+    light_room: bool = True,
+) -> None:
+    """Draws a diegetic physical wall plaque mounted on the 3D back wall (like 'HUESCA · FABERSANITAS')."""
+    draw = ImageDraw.Draw(canvas)
+    font = load_font("mono", 30)
+    tb = draw.textbbox((0, 0), text.upper(), font=font)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    pad_x, pad_y = 32, 18
+    pw = min(760, tw + pad_x * 2)
+    ph = th + pad_y * 2
+    x0 = max(SAFE_X_MIN + 10, min(SAFE_X_MAX - pw - 10, x_center - pw // 2))
+    y0 = max(SAFE_Y_MIN + 10, y_top)
+    x1, y1 = x0 + pw, y0 + ph
+
+    # Soft wall drop shadow
+    draw.rounded_rectangle([x0 + 6, y0 + 8, x1 + 6, y1 + 8], radius=10, fill=(20, 24, 32, 65))
+    fill_c = (232, 226, 214, 245) if light_room else (22, 30, 46, 240)
+    txt_c = (32, 36, 44, 255) if light_room else (244, 239, 230, 255)
+    draw.rounded_rectangle([x0, y0, x1, y1], radius=10, fill=fill_c, outline=(*border_color, 255), width=4)
+    draw.text((x0 + (pw - tw) // 2, y0 + (ph - th) // 2 - 2), text.upper(), font=font, fill=txt_c)
+
+
+@lru_cache(maxsize=16)
+def _draw_3d_room(
+    width: int,
+    height: int,
+    room_style: str,
+    wall_sign_text: str,
 ) -> Image.Image:
     """
-    Renders a WCAG-compliant, time-of-day backdrop strictly using Claude v2.0 sub-palettes
-    (every background pixel stays within luma 14–244: zero crushed blacks, zero blown whites).
+    Renders a full-bleed 3D architectural room (1-point perspective: ceiling, back wall,
+    side walls, baseboard/wainscot, tiled or wood floor, overhead spotlight & vignette).
+    Zero floating HUD cards!
     """
-    pal = get_sub_palette(theme)
-    bg = pal["bg"]
-    surf = pal["surface"]
-    accent = pal["accent"]
-    glow = pal["glow"]
-    is_light = bool(pal["is_light"])
-
-    img = Image.new("RGB", (width, height), bg)
+    img = Image.new("RGB", (width, height), (30, 36, 48))
     draw = ImageDraw.Draw(img)
+    horizon_y = int(height * 0.56)
 
-    horizon_y = int(height * 0.66)
-    top_c = bg
-    mid_c = surf
-    bot_c = _lerp_color(bg, glow, 0.25) if not is_light else surf
+    if room_style == "museum_cream":
+        # Clean museum/lab room (directly inspired by 7:20 "HUESCA · FABERSANITAS")
+        for y in range(horizon_y):
+            c = _lerp((210, 204, 192), (228, 222, 210), y / float(horizon_y))
+            draw.line([(0, y), (width, y)], fill=c)
+        # Floor perspective gradient
+        for y in range(horizon_y, height):
+            t = (y - horizon_y) / float(height - horizon_y)
+            c = _lerp((206, 198, 184), (172, 164, 150), t)
+            draw.line([(0, y), (width, y)], fill=c)
+        # Subtle back-wall corner lines & baseboard trim
+        draw.line([(0, horizon_y), (width, horizon_y)], fill=(70, 66, 60), width=4)
+        draw.rectangle([0, horizon_y - 26, width, horizon_y], fill=(196, 188, 174))
+        draw.line([(0, horizon_y - 26), (width, horizon_y - 26)], fill=(140, 132, 120), width=2)
+        # Side room corner lines
+        draw.line([(120, 0), (120, horizon_y)], fill=(176, 168, 154), width=3)
+        draw.line([(120, horizon_y), (0, int(height * 0.72))], fill=(140, 132, 120), width=3)
+        # Perspective floor tile grid
+        vp_x = width // 2
+        for i in range(-5, 6):
+            draw.line([(vp_x + i * 110, horizon_y), (vp_x + i * 320, height)], fill=(168, 160, 146), width=2)
+        for ry in [0.08, 0.20, 0.36, 0.56, 0.78]:
+            fy = horizon_y + int((height - horizon_y) * ry)
+            draw.line([(0, fy), (width, fy)], fill=(174, 166, 152), width=2)
+        rgba = _apply_spotlight_and_vignette(img, (width // 2 + 120, horizon_y - 120), 420, (255, 250, 235), 95, 105)
+        _draw_wall_sign(rgba, wall_sign_text, (46, 158, 134), 415, 260, light_room=True)
+        return rgba
 
-    for y in range(height):
-        if y < horizon_y:
-            c = _lerp_color(top_c, mid_c, y / float(max(1, horizon_y)))
-        else:
-            c = _lerp_color(mid_c, bot_c, (y - horizon_y) / float(max(1, height - horizon_y)))
-        draw.line([(0, y), (width, y)], fill=c)
+    elif room_style == "london_bank":
+        # Warm executive mahogany London bank boardroom (1973)
+        for y in range(horizon_y):
+            c = _lerp((42, 34, 30), (66, 52, 42), y / float(horizon_y))
+            draw.line([(0, y), (width, y)], fill=c)
+        # Classical wood wainscoting panels on back wall
+        panel_top = int(horizon_y * 0.45)
+        draw.rectangle([0, panel_top, width, horizon_y], fill=(74, 48, 34))
+        draw.line([(0, panel_top), (width, panel_top)], fill=(120, 84, 54), width=5)
+        for px in range(40, width, 220):
+            draw.rectangle([px, panel_top + 24, px + 180, horizon_y - 24], outline=(104, 72, 48), width=3)
+        # Tall bank window glow in upper right
+        draw.rectangle([width - 340, 160, width - 90, panel_top - 30], fill=(138, 156, 174), outline=(48, 34, 24), width=8)
+        draw.line([(width - 215, 160), (width - 215, panel_top - 30)], fill=(48, 34, 24), width=6)
+        # Polished parquet floor
+        for y in range(horizon_y, height):
+            t = (y - horizon_y) / float(height - horizon_y)
+            c = _lerp((94, 66, 44), (54, 36, 24), t)
+            draw.line([(0, y), (width, y)], fill=c)
+        draw.line([(0, horizon_y), (width, horizon_y)], fill=(34, 22, 14), width=5)
+        for i in range(-5, 6):
+            draw.line([(width // 2 + i * 100, horizon_y), (width // 2 + i * 310, height)], fill=(64, 42, 28), width=2)
+        rgba = _apply_spotlight_and_vignette(img, (width // 2, int(horizon_y * 0.7)), 460, (255, 222, 165), 85, 125)
+        _draw_wall_sign(rgba, wall_sign_text, AMBER, 415, 255, light_room=False)
+        return rgba
 
-    # Architectural blueprint grid (18% visual weight)
-    grid_col = _lerp_color(surf, pal["ink"], 0.12 if not is_light else 0.14)
-    step = 64
-    for gx in range(0, width, step):
-        draw.line([(gx, 0), (gx, horizon_y)], fill=grid_col, width=1)
-    for gy in range(0, horizon_y, step):
-        draw.line([(0, gy), (width, gy)], fill=grid_col, width=1)
-
-    # Perspective ground plane & horizon rule
-    draw.line([(0, horizon_y), (width, horizon_y)], fill=accent, width=3)
-    vp_x = width // 2
-    for i in range(-6, 7):
-        draw.line([(vp_x, horizon_y), (vp_x + i * 240, height)], fill=grid_col, width=1)
-
-    # Subtle harbor / industrial silhouettes for tangible world depth
-    if scene_type in ("empty_coast_blueprint", "shipyard_empire", "turtle_ship_cutaway"):
-        sil_col = _lerp_color(bg, surf, 0.45)
-        draw.rectangle([75, horizon_y - 42, 275, horizon_y], fill=sil_col)
-        draw.line([(155, horizon_y), (180, horizon_y - 190)], fill=sil_col, width=8)
-        draw.line([(230, horizon_y), (205, horizon_y - 190)], fill=sil_col, width=8)
-        draw.line([(115, horizon_y - 190), (340, horizon_y - 190)], fill=sil_col, width=9)
-
-    return img.convert("RGBA")
-
-
-def _draw_plate_in_box(
-    canvas: Image.Image,
-    box: Tuple[int, int, int, int],
-    brand: str,
-    label: str,
-    pal: Dict[str, Any],
-) -> None:
-    x0, y0, x1, y1 = box
-    draw = ImageDraw.Draw(canvas)
-    is_light = bool(pal["is_light"])
-    fill_col = (*pal["surface"], 238) if is_light else (11, 17, 32, 236)
-    border_col = (*pal["accent"], 255)
-    draw.rounded_rectangle([x0, y0, x1, y1], radius=12, fill=fill_col, outline=border_col, width=3)
-    draw.rounded_rectangle([x0 + 10, y0 + 12, x0 + 18, y1 - 12], radius=4, fill=border_col)
-
-    h = y1 - y0
-    f_brand = load_font("display", min(34, max(22, int(h * 0.36))))
-    f_mono = load_font("mono", min(26, max(18, int(h * 0.27))))
-    draw.text((x0 + 30, y0 + 10), brand.upper(), font=f_brand, fill=(*pal["accent"], 255))
-    draw.text((x0 + 30, y0 + int(h * 0.50)), label.upper(), font=f_mono, fill=(*pal["ink"], 245))
-
-
-def _draw_prop_in_box(
-    canvas: Image.Image,
-    box: Tuple[int, int, int, int],
-    scene_type: str,
-    anchor_label: str,
-    progress: float,
-    pal: Dict[str, Any],
-    panel_badge: str = "",
-) -> None:
-    x0, y0, x1, y1 = box
-    cw, ch = x1 - x0, y1 - y0
-    mid_x, mid_y = (x0 + x1) // 2, (y0 + y1) // 2
-    draw = ImageDraw.Draw(canvas)
-    is_light = bool(pal["is_light"])
-
-    panel_bg = (*pal["surface"], 238) if is_light else (11, 20, 36, 228)
-    outline_col = (*pal["accent"], 230) if is_light else (*pal["accent2"], 225)
-    # 2.5D cast shadow
-    draw.rounded_rectangle([x0 + 8, y0 + 10, x1 + 8, y1 + 10], radius=18, fill=(9, 16, 28, 95))
-    draw.rounded_rectangle([x0, y0, x1, y1], radius=18, fill=panel_bg, outline=outline_col, width=3)
-
-    # Inner blueprint micro-grid
-    g_col = _lerp_color(pal["surface"], pal["ink"], 0.10)
-    for gx in range(x0 + 32, x1, 48):
-        draw.line([(gx, y0 + 8), (gx, y1 - 8)], fill=(*g_col, 140), width=1)
-    for gy in range(y0 + 32, y1, 48):
-        draw.line([(x0 + 8, gy), (x1 - 8, gy)], fill=(*g_col, 140), width=1)
-
-    # Seamless loop float (0 at t=0 and t=1)
-    float_y = int(round(math.sin(progress * math.tau) * min(8, ch * 0.025)))
-    scan_x = x0 + int(((progress * 1.0) % 1.0) * cw)
-    draw.line([(scan_x, y0 + 8), (scan_x, y1 - 8)], fill=(*pal["accent"], 90), width=3)
-
-    scale = min(cw / 800.0, ch / 420.0)
-    f_mono = load_font("mono", max(18, int(24 * scale)))
-    f_big = load_font("display", max(28, int(52 * scale)))
-    f_med = load_font("body", max(20, int(28 * scale)))
-
-    if panel_badge:
-        bw = min(cw - 40, 260)
-        draw.rounded_rectangle([x0 + 16, y0 + 14, x0 + 16 + bw, y0 + 48], radius=8, fill=(11, 17, 32, 225), outline=(*pal["accent"], 230), width=2)
-        draw.text((x0 + 28, y0 + 20), panel_badge, font=load_font("mono", 20), fill=(*pal["accent"], 255))
-
-    if scene_type == "bank_boardroom":
-        bw = int(min(cw * 0.68, 520))
-        bh = int(min(ch * 0.56, 230))
-        bx0, by0 = mid_x - bw // 2, mid_y - bh // 2 + float_y
-        bx1, by1 = mid_x + bw // 2, mid_y + bh // 2 + float_y
-        draw.rounded_rectangle([bx0 + 8, by0 + 10, bx1 + 8, by1 + 10], radius=12, fill=(9, 16, 28, 160))
-        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=12, fill=(234, 224, 202, 255), outline=(*pal["accent"], 255), width=4)
-        draw.rounded_rectangle([bx0 + 12, by0 + 12, bx1 - 12, by1 - 12], radius=8, outline=(120, 92, 52, 255), width=2)
-        draw.text((bx0 + 24, by0 + 18), "500", font=f_big, fill=(28, 42, 64, 255))
-        draw.text((bx1 - int(bw * 0.32), by1 - int(bh * 0.28)), "500 WON", font=f_mono, fill=(159, 69, 6, 255))
-        erx, ery = int(bw * 0.21), int(bh * 0.28)
-        draw.ellipse([mid_x - erx, mid_y - ery + float_y, mid_x + erx, mid_y + ery + float_y], fill=(214, 202, 178, 255), outline=(42, 64, 92, 255), width=3)
-        draw.polygon(
-            [(mid_x - int(erx * 0.65), mid_y + int(ery * 0.2) + float_y),
-             (mid_x + int(erx * 0.65), mid_y + int(ery * 0.2) + float_y),
-             (mid_x + int(erx * 0.45), mid_y + int(ery * 0.6) + float_y),
-             (mid_x - int(erx * 0.45), mid_y + int(ery * 0.6) + float_y)],
-            fill=(42, 64, 92, 255),
-        )
-        draw.chord(
-            [mid_x - int(erx * 0.6), mid_y - int(ery * 0.45) + float_y, mid_x + int(erx * 0.6), mid_y + int(ery * 0.48) + float_y],
-            start=180, end=360, fill=(164, 112, 34, 255), outline=(42, 64, 92, 255), width=2,
-        )
-        draw.text((bx0 + 24, by1 - int(bh * 0.22)), "BANK OF KOREA · 1973", font=f_mono, fill=(65, 78, 98, 255))
-
-    elif scene_type == "empty_coast_blueprint":
-        sea_y = mid_y + int(ch * 0.14)
-        draw.rectangle([x0 + 22, sea_y, x1 - 22, y1 - 36], fill=(14, 62, 92, 220))
-        for wy in range(sea_y + 14, y1 - 42, 18):
-            off = int(math.sin(progress * math.tau + wy) * 12)
-            draw.line([(x0 + 44 + off, wy), (x1 - 44 + off, wy)], fill=(6, 182, 212, 170), width=2)
-        tw = int(cw * 0.48)
-        tx0, ty0 = mid_x - tw // 2, sea_y - int(ch * 0.24) + float_y // 2
-        draw.polygon([(tx0, ty0 + 44), (tx0 + tw, ty0 + 44), (tx0 + tw + 24, ty0 + 8), (tx0 - 12, ty0 + 16)], outline=(6, 182, 212, 235), width=3)
-        draw.rounded_rectangle([mid_x - 140, y0 + 24, mid_x + 140, y0 + 78], radius=10, fill=(45, 12, 18, 235), outline=(239, 68, 68, 255), width=3)
-        draw.text((mid_x - 110, y0 + 36), "CRÉDITO NEGADO", font=f_med, fill=(239, 68, 68, 255))
-
-    elif scene_type == "turtle_ship_cutaway":
-        sx, sy = mid_x, mid_y + int(ch * 0.04) + float_y
-        hw = int(min(cw * 0.28, 215))
-        hull = [(sx - hw, sy + 16), (sx + int(hw * 0.85), sy + 16), (sx + int(hw * 1.1), sy - 20), (sx - int(hw * 0.82), sy - 20)]
-        draw.polygon(hull, fill=(18, 52, 82, 240), outline=(6, 182, 212, 255), width=3)
-        draw.chord([sx - int(hw * 0.9), sy - int(ch * 0.26), sx + int(hw * 0.85), sy + 20], start=180, end=360, fill=(28, 72, 108, 245), outline=(245, 158, 11, 255), width=3)
-        draw.polygon([(sx + int(hw * 0.85), sy - 20), (sx + int(hw * 1.2), sy - 52), (sx + int(hw * 1.08), sy - 8)], fill=(245, 158, 11, 255))
-        label_y = (y0 + 58) if panel_badge else (y0 + 18)
-        draw.text((x0 + 24, label_y), "CORTE 3D · GEOBUKSEON (S. XVI)", font=f_mono, fill=(6, 182, 212, 255))
+    elif room_style == "ulsan_coast":
+        # Outdoor 2.5D empty Ulsan coastline at golden dawn (tangible sky, mountains, ocean, sandy shore)
+        sea_y = int(height * 0.48)
+        shore_y = int(height * 0.64)
+        for y in range(sea_y):
+            c = _lerp((38, 56, 86), (218, 152, 98), y / float(sea_y))
+            draw.line([(0, y), (width, y)], fill=c)
+        # Distant Korean coastal hills
+        draw.polygon([(0, sea_y), (180, sea_y - 110), (420, sea_y - 50), (740, sea_y - 140), (width, sea_y - 60), (width, sea_y)], fill=(58, 66, 84))
+        # Sea band with sunlit ripples
+        for y in range(sea_y, shore_y):
+            t = (y - sea_y) / float(shore_y - sea_y)
+            c = _lerp((42, 86, 118), (28, 62, 90), t)
+            draw.line([(0, y), (width, y)], fill=c)
+        for wy in range(sea_y + 18, shore_y - 12, 24):
+            draw.line([(160, wy), (520, wy)], fill=(180, 198, 210), width=2)
+            draw.line([(620, wy + 8), (940, wy + 8)], fill=(235, 194, 138), width=2)
+        # Sandy beach foreground
+        for y in range(shore_y, height):
+            t = (y - shore_y) / float(height - shore_y)
+            c = _lerp((186, 164, 130), (132, 112, 84), t)
+            draw.line([(0, y), (width, y)], fill=c)
+        draw.line([(0, shore_y), (width, shore_y)], fill=(230, 224, 210), width=6)
+        rgba = _apply_spotlight_and_vignette(img, (int(width * 0.65), sea_y - 40), 420, (255, 206, 135), 95, 95)
+        _draw_wall_sign(rgba, wall_sign_text, AMBER, 415, 255, light_room=False)
+        return rgba
 
     else:
-        # shipyard_empire / modern scale
-        base_y = y1 - 54
-        draw.polygon(
-            [(x0 + 56, base_y), (x1 - 56, base_y), (x1 - 32, base_y - int(ch * 0.24)), (x0 + 78, base_y - int(ch * 0.24))],
-            fill=(24, 48, 78, 255), outline=(245, 158, 11, 255), width=4,
-        )
-        draw.rectangle([x1 - 180, base_y - int(ch * 0.44), x1 - 102, base_y - int(ch * 0.24)], fill=(34, 68, 104, 255), outline=(244, 239, 230, 230), width=2)
-        draw.line([(x0 + 62, base_y - 12), (x1 - 52, base_y - 12)], fill=(239, 68, 68, 255), width=6)
-        draw.rounded_rectangle([x0 + 28, y0 + 56 if panel_badge else y0 + 24, min(x1 - 24, x0 + 340), (y0 + 108 if panel_badge else y0 + 76)], radius=10, fill=(22, 64, 52, 235), outline=(245, 158, 11, 255), width=3)
-        draw.text((x0 + 46, (y0 + 68 if panel_badge else y0 + 36)), "CRÉDITO APROBADO", font=f_med, fill=(251, 191, 36, 255))
-
-    draw.text((x0 + 20, y1 - 32), f"ANCLA: {anchor_label}", font=load_font("mono", 19), fill=(*pal["ink"], 210))
-
-
-def wrap_text_lines(text: str, font: ImageFont.FreeTypeFont, max_width: int) -> List[str]:
-    words = text.split()
-    lines: List[str] = []
-    current = ""
-    dummy = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    for word in words:
-        test = f"{current} {word}".strip()
-        bbox = dummy.textbbox((0, 0), test, font=font)
-        if (bbox[2] - bbox[0]) <= max_width or not current:
-            current = test
-        else:
-            lines.append(current)
-            current = word
-    if current:
-        lines.append(current)
-    return lines
+        # shipyard_dusk — Massive Hyundai Ulsan Shipyard drydock at dramatic sunset
+        sea_y = int(height * 0.50)
+        dock_y = int(height * 0.64)
+        for y in range(sea_y):
+            c = _lerp((22, 34, 62), (176, 88, 56), y / float(sea_y))
+            draw.line([(0, y), (width, y)], fill=c)
+        for y in range(sea_y, dock_y):
+            t = (y - sea_y) / float(dock_y - sea_y)
+            c = _lerp((36, 56, 84), (20, 32, 52), t)
+            draw.line([(0, y), (width, y)], fill=c)
+        # Giant industrial gantry cranes across horizon
+        crane_col = (24, 34, 52)
+        for cx in (140, 620):
+            draw.line([(cx, dock_y), (cx + 45, sea_y - 260)], fill=crane_col, width=16)
+            draw.line([(cx + 180, dock_y), (cx + 135, sea_y - 260)], fill=crane_col, width=16)
+            draw.rectangle([cx - 40, sea_y - 285, cx + 240, sea_y - 245], fill=AMBER, outline=INK, width=4)
+        # Concrete shipyard quay foreground
+        for y in range(dock_y, height):
+            t = (y - dock_y) / float(height - dock_y)
+            c = _lerp((96, 102, 114), (56, 62, 72), t)
+            draw.line([(0, y), (width, y)], fill=c)
+        # Safety yellow hazard curb on dock edge
+        draw.rectangle([0, dock_y, width, dock_y + 16], fill=AMBER)
+        rgba = _apply_spotlight_and_vignette(img, (width // 2, sea_y - 60), 480, (255, 190, 110), 90, 115)
+        _draw_wall_sign(rgba, wall_sign_text, AMBER, 415, 255, light_room=False)
+        return rgba
 
 
-def _draw_captions_in_box(
+def _draw_ground_shadow(canvas: Image.Image, cx: int, cy: int, rx: int, ry: int, alpha: int = 95) -> None:
+    sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(12, 16, 24, alpha))
+    sh = sh.filter(ImageFilter.GaussianBlur(radius=14))
+    canvas.alpha_composite(sh)
+
+
+def _draw_banknote_500_won(
     canvas: Image.Image,
-    box: Tuple[int, int, int, int],
+    cx: int,
+    cy: int,
+    bw: int,
+    bh: int,
+    tilt_px: int = 0,
+) -> None:
+    """Draws a crisp, tactile illustrated 1973 500 Won banknote prop with thick 2.5D outline."""
+    draw = ImageDraw.Draw(canvas)
+    x0, y0 = cx - bw // 2, cy - bh // 2 + tilt_px
+    x1, y1 = cx + bw // 2, cy + bh // 2 + tilt_px
+
+    # Cast shadow
+    draw.rounded_rectangle([x0 + 14, y0 + 18, x1 + 14, y1 + 18], radius=16, fill=(14, 18, 26, 130))
+    # Paper body + thick 2.5D ink outline
+    draw.rounded_rectangle([x0, y0, x1, y1], radius=16, fill=(236, 224, 196, 255), outline=(24, 30, 42, 255), width=6)
+    draw.rounded_rectangle([x0 + 16, y0 + 16, x1 - 16, y1 - 16], radius=10, outline=(138, 102, 54, 255), width=3)
+
+    f_big = load_font("display", max(36, int(bh * 0.28)))
+    f_mono = load_font("mono", max(20, int(bh * 0.11)))
+    draw.text((x0 + 30, y0 + 22), "500", font=f_big, fill=(32, 46, 72, 255))
+    draw.text((x1 - int(bw * 0.30), y1 - int(bh * 0.24)), "500 WON", font=f_mono, fill=(148, 72, 18, 255))
+    draw.text((x0 + 30, y1 - int(bh * 0.21)), "BANK OF KOREA · 1973", font=f_mono, fill=(68, 76, 90, 255))
+
+    # Central engraved oval with Geobukseon turtle ship
+    erx, ery = int(bw * 0.23), int(bh * 0.30)
+    draw.ellipse([cx - erx, cy - ery + tilt_px, cx + erx, cy + ery + tilt_px], fill=(214, 198, 168, 255), outline=(36, 52, 76, 255), width=4)
+    # Turtle ship silhouette inside note
+    draw.polygon(
+        [(cx - int(erx * 0.68), cy + int(ery * 0.18) + tilt_px),
+         (cx + int(erx * 0.68), cy + int(ery * 0.18) + tilt_px),
+         (cx + int(erx * 0.48), cy + int(ery * 0.56) + tilt_px),
+         (cx - int(erx * 0.48), cy + int(ery * 0.56) + tilt_px)],
+        fill=(36, 54, 82, 255),
+    )
+    draw.chord(
+        [cx - int(erx * 0.62), cy - int(ery * 0.46) + tilt_px, cx + int(erx * 0.62), cy + int(ery * 0.42) + tilt_px],
+        start=180, end=360, fill=(168, 114, 38, 255), outline=(28, 40, 60, 255), width=3,
+    )
+
+
+def _draw_museum_pedestal_with_turtle_ship(canvas: Image.Image, cx: int, floor_y: int, pulse: float) -> None:
+    """
+    Draws a 3D museum pedestal + illuminated glass display case containing the 3D Geobukseon
+    turtle ship (directly matching the iconic 7:20 glass case aesthetic from -6x-sy6qsK0!).
+    """
+    draw = ImageDraw.Draw(canvas)
+    pw, ph = 330, 310
+    px0, py0 = cx - pw // 2, floor_y - ph
+    px1, py1 = cx + pw // 2, floor_y
+
+    _draw_ground_shadow(canvas, cx + 10, floor_y + 6, pw // 2 + 24, 34, alpha=110)
+
+    # Pedestal front face & darker top cap (3D volume)
+    draw.rectangle([px0, py0 + 28, px1, py1], fill=(192, 182, 166, 255), outline=INK, width=5)
+    draw.polygon([(px0 - 12, py0 + 28), (px1 + 12, py0 + 28), (px1 - 4, py0 - 8), (px0 + 4, py0 - 8)], fill=(86, 72, 58, 255), outline=INK, width=4)
+
+    # Glass display case resting on pedestal
+    gw, gh = 290, 240
+    gx0, gy0 = cx - gw // 2, py0 - gh + 2
+    gx1, gy1 = cx + gw // 2, py0 + 4
+
+    # Soft cyan/teal illuminated interior glow
+    glow_layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow_layer)
+    gd.rectangle([gx0, gy0, gx1, gy1], fill=(190, 232, 238, 65))
+    gd.ellipse([cx - 95, gy0 + 20, cx + 95, gy1 - 20], fill=(56, 214, 198, int(70 + 25 * math.sin(pulse * math.tau))))
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=14))
+    canvas.alpha_composite(glow_layer)
+
+    # 3D Geobukseon Turtle Ship inside glass case
+    sx, sy = cx, (gy0 + gy1) // 2 + 18 + int(round(math.sin(pulse * math.tau) * 6))
+    draw.polygon([(sx - 105, sy + 14), (sx + 92, sy + 14), (sx + 115, sy - 10), (sx - 85, sy - 10)], fill=(48, 86, 118, 255), outline=INK, width=4)
+    draw.chord([sx - 92, sy - 68, sx + 88, sy + 16], start=180, end=360, fill=(194, 134, 42, 255), outline=INK, width=4)
+    draw.polygon([(sx + 84, sy - 12), (sx + 124, sy - 38), (sx + 112, sy - 4)], fill=AMBER_BRIGHT, outline=INK, width=3)
+    # Glass case wireframe edges + diagonal glass specular reflection
+    draw.rectangle([gx0, gy0, gx1, gy1], outline=(58, 66, 78, 220), width=4)
+    draw.line([(gx0 + 22, gy0 + 18), (gx0 + 68, gy1 - 24)], fill=(255, 255, 255, 115), width=8)
+    draw.line([(gx0 + 48, gy0 + 18), (gx0 + 82, gy1 - 48)], fill=(255, 255, 255, 70), width=4)
+
+
+def _draw_foreground_bank_desk(canvas: Image.Image, desk_top_y: int, stamp_text: str, stamp_col: Tuple[int, int, int]) -> None:
+    """Draws a solid mahogany foreground bank desk with ledger + bold stamp (narrator stands behind it)."""
+    w, h = canvas.size
+    draw = ImageDraw.Draw(canvas)
+    # Desk top perspective slab
+    draw.polygon([(0, desk_top_y + 42), (w, desk_top_y + 42), (w, desk_top_y - 14), (0, desk_top_y - 14)], fill=(116, 74, 46, 255), outline=INK, width=5)
+    draw.rectangle([0, desk_top_y + 42, w, h], fill=(72, 44, 28, 255))
+    draw.line([(0, desk_top_y + 42), (w, desk_top_y + 42)], fill=INK, width=6)
+
+    # Credit dossier paper resting on desk right side
+    dx0, dy0, dx1, dy1 = 470, desk_top_y - 2, 875, desk_top_y + 150
+    draw.polygon([(dx0, dy1), (dx1, dy1), (dx1 - 22, dy0), (dx0 + 22, dy0)], fill=(238, 230, 212, 255), outline=INK, width=4)
+    draw.rounded_rectangle([dx0 + 52, dy0 + 38, dx1 - 52, dy0 + 112], radius=8, outline=(*stamp_col, 255), width=5)
+    f_st = load_font("display", 36)
+    tb = draw.textbbox((0, 0), stamp_text, font=f_st)
+    draw.text((dx0 + ((dx1 - dx0) - (tb[2] - tb[0])) // 2, dy0 + 54), stamp_text, font=f_st, fill=(*stamp_col, 255))
+
+
+def _draw_supertanker_in_drydock(canvas: Image.Image, dock_y: int, progress: float) -> None:
+    """Draws a massive 3D-shaded Hyundai supertanker hull in the shipyard harbor."""
+    draw = ImageDraw.Draw(canvas)
+    shift = int(round(math.sin(progress * math.tau) * 8))
+    base_y = dock_y - 8
+    hull = [(110 + shift, base_y), (940 + shift, base_y), (995 + shift, base_y - 185), (170 + shift, base_y - 185)]
+    draw.polygon(hull, fill=(32, 48, 72, 255), outline=INK, width=6)
+    # Red lower hull stripe
+    draw.polygon([(122 + shift, base_y), (932 + shift, base_y), (946 + shift, base_y - 38), (138 + shift, base_y - 38)], fill=CRIMSON, outline=INK, width=3)
+    # Superstructure bridge tower
+    draw.rectangle([710 + shift, base_y - 340, 885 + shift, base_y - 185], fill=(232, 226, 214, 255), outline=INK, width=5)
+    draw.rectangle([730 + shift, base_y - 315, 865 + shift, base_y - 280], fill=(38, 74, 108, 255))
+    # Funnel with amber stripe
+    draw.rectangle([770 + shift, base_y - 395, 835 + shift, base_y - 340], fill=AMBER, outline=INK, width=4)
+    # Bold hull lettering (positioned cleanly to the right of the narrator)
+    draw.text((485 + shift, base_y - 130), "HYUNDAI", font=load_font("display", 58), fill=(244, 239, 230, 245))
+
+
+def _draw_viral_captions(
+    canvas: Image.Image,
     narration: str,
     highlight_words: List[str],
     beat_progress: float,
-    pal: Dict[str, Any],
-    suppress_for_loop: bool = False,
+    is_short: bool = True,
 ) -> None:
-    if suppress_for_loop or not narration.strip():
-        return
-    x0, y0, x1, y1 = box
-    bw, bh = x1 - x0, y1 - y0
-    draw = ImageDraw.Draw(canvas)
-    is_light = bool(pal["is_light"])
-
-    pill_bg = (*pal["surface"], 235) if is_light else (11, 17, 32, 235)
-    draw.rounded_rectangle([x0, y0, x1, y1], radius=16, fill=pill_bg, outline=(*pal["accent"], 210), width=3)
-
+    """
+    Viral -6x-sy6qsK0 caption style:
+    - ZERO background box/pill!
+    - 2–3 bold UPPERCASE words per beat, centered cleanly inside Safe Zone (y ≈ 1280–1455).
+    - Thick dark ink stroke (10 px) + soft drop shadow; active keyword in bright Amber (#FBBF24).
+    """
     words = narration.split()
+    if not words:
+        return
+
+    # Show 2–3 word punchy viral chunks synced to speech progress
+    chunk_size = 3 if is_short else 5
     active_idx = min(len(words) - 1, int(beat_progress * len(words)))
-    chunk_size = 7 if bw < 560 else 9
     chunk_start = (active_idx // chunk_size) * chunk_size
-    chunk_text = " ".join(words[chunk_start : chunk_start + chunk_size])
+    chunk = words[chunk_start : chunk_start + chunk_size]
 
-    font_sz = 36 if bw < 560 else 40
-    font = load_font("body", font_sz)
-    lines = wrap_text_lines(chunk_text, font, bw - 36)[:3]
+    # Split 3 words into 2 punchy stacked lines (e.g. 1-2 words top, 1 word bottom)
+    if is_short and len(chunk) >= 3:
+        lines = [" ".join(chunk[:2]).upper(), chunk[2].upper()]
+    elif is_short and len(chunk) == 2:
+        lines = [chunk[0].upper(), chunk[1].upper()]
+    else:
+        lines = [" ".join(chunk).upper()]
 
-    hl_lower = " ".join(highlight_words).lower()
+    draw = ImageDraw.Draw(canvas)
+    font_size = 76 if is_short else 66
+    font = load_font("display", font_size)
     active_clean = words[active_idx].strip(".,;:¡!¿?").lower()
+    hl_lower = " ".join(highlight_words).lower()
 
-    line_h = int(font_sz * 1.24)
-    start_y = y0 + max(10, (bh - len(lines) * line_h) // 2)
+    center_x = (SAFE_X_MIN + SAFE_X_MAX) // 2 if is_short else canvas.width // 2
+    base_y = 1285 if is_short else 885
+    line_h = int(font_size * 1.12)
 
     for li, line in enumerate(lines):
         lb = draw.textbbox((0, 0), line, font=font)
-        cur_x = x0 + max(14, (bw - (lb[2] - lb[0])) // 2)
-        cur_y = start_y + li * line_h
+        lw = lb[2] - lb[0]
+        cur_x = max(SAFE_X_MIN + 12, center_x - lw // 2) if is_short else (center_x - lw // 2)
+        cur_y = base_y + li * line_h
+
         for w in line.split():
             clean = w.strip(".,;:¡!¿?").lower()
-            if clean == active_clean:
-                col = (*pal["accent"], 255)
-            elif clean and len(clean) > 3 and clean in hl_lower:
-                col = (*pal["accent2"], 255)
-            else:
-                col = (*pal["ink"], 255)
-            draw.text((cur_x, cur_y), w + " ", font=font, fill=col)
+            is_key = (clean == active_clean) or (len(clean) > 3 and clean in hl_lower)
+            fill_c = (*AMBER_BRIGHT, 255) if is_key else (*WHITE, 255)
+            # Soft drop shadow
+            draw.text((cur_x + 4, cur_y + 6), w + " ", font=font, fill=(8, 12, 20, 175), stroke_width=10, stroke_fill=(8, 12, 20, 175))
+            # Crisp main text with thick dark outline
+            draw.text((cur_x, cur_y), w + " ", font=font, fill=fill_c, stroke_width=10, stroke_fill=(12, 16, 24, 255))
             wb = draw.textbbox((0, 0), w + " ", font=font)
             cur_x += wb[2] - wb[0]
 
 
-def _draw_chrono_bar_in_box(
-    canvas: Image.Image,
-    box: Tuple[int, int, int, int],
-    global_progress: float,
-    pal: Dict[str, Any],
-    start_label: str = "1973",
-    end_label: str = "HOY",
-) -> None:
-    x0, y0, x1, y1 = box
-    draw = ImageDraw.Draw(canvas)
-    mid_y = (y0 + y1) // 2
-    # Seamless loop rule: smoothly return progress cursor toward 0 in final 5%
-    if global_progress > 0.95:
-        eff_p = (1.0 - global_progress) / 0.05
-    else:
-        eff_p = global_progress / 0.95
-    eff_p = max(0.02, min(1.0, eff_p))
+def create_themed_backdrop(width: int, height: int, theme: str, scene_type: str) -> Image.Image:
+    """Creates full-bleed 3D room backdrop per scene_type (no HUD boxes)."""
+    mapping = {
+        "bank_boardroom": ("london_bank", "LONDRES · 1973"),
+        "empty_coast_blueprint": ("ulsan_coast", "ULSAN · COREA 1973"),
+        "turtle_ship_cutaway": ("museum_cream", "GEOBUKSEON · 500 WON"),
+        "shipyard_empire": ("shipyard_dusk", "HYUNDAI HEAVY INDUSTRIES"),
+    }
+    room_style, default_sign = mapping.get(scene_type, ("museum_cream", "KRONOBRAND"))
+    return _draw_3d_room(width, height, room_style, default_sign)
 
-    f_mono = load_font("mono", 22)
-    draw.text((x0 + 4, y0 + 2), start_label, font=f_mono, fill=(*pal["ink"], 220))
-    eb = draw.textbbox((0, 0), end_label, font=f_mono)
-    draw.text((x1 - (eb[2] - eb[0]) - 4, y0 + 2), end_label, font=f_mono, fill=(*pal["accent"], 240))
 
-    bar_y0, bar_y1 = mid_y + 4, mid_y + 16
-    draw.rounded_rectangle([x0, bar_y0, x1, bar_y1], radius=6, fill=(*pal["surface"], 235), outline=(*pal["accent"], 120), width=1)
-    fill_x = x0 + int((x1 - x0) * eff_p)
-    draw.rounded_rectangle([x0, bar_y0, fill_x, bar_y1], radius=6, fill=(*pal["accent"], 255))
-    draw.ellipse([fill_x - 8, bar_y0 - 2, fill_x + 8, bar_y1 + 2], fill=(*pal["ink"], 255), outline=(*pal["accent"], 255), width=2)
+def _apply_ken_burns(img: Image.Image, progress: float, zoom_range: float = 0.05) -> Image.Image:
+    """Applies smooth continuous documentary camera push-in (returns to 1.0 at start/end for clean loop)."""
+    w, h = img.size
+    zoom = 1.0 + zoom_range * math.sin(progress * math.pi)
+    if zoom <= 1.001:
+        return img
+    nw, nh = int(round(w * zoom)), int(round(h * zoom))
+    scaled = img.resize((nw, nh), Image.Resampling.BILINEAR)
+    x0 = (nw - w) // 2
+    y0 = (nh - h) // 2
+    return scaled.crop((x0, y0, x0 + w, y0 + h))
 
 
 def compose_frame(
@@ -398,105 +506,107 @@ def compose_frame(
     global_progress: float,
 ) -> Image.Image:
     """
-    Composes a single frame strictly following the active Layout (A–E) coordinates
-    and WCAG Sub-Palette from blueprint_visual.json v2.0.
+    Composes a full-bleed 2.5D animated documentary frame matching -6x-sy6qsK0:
+    - Rapid 2-shot cut per beat (8 total cinematic camera angles per Short!)
+    - Large grounded 2.5D character (50%–65% height) with floor shadow
+    - Physical 3D props in-world (pedestal showcase, bank desk, hero banknote, supertanker)
+    - Viral floating uppercase captions with thick black outline (ZERO boxes)
     """
-    frame = backdrop.copy()
-    w, h = frame.size
+    w, h = backdrop.size
     is_short = h > w
+    scene_type = beat.get("scene_type", "museum_cream")
+    # Split each beat into 2 distinct camera angles (sub-shot A: 0.0..0.52, sub-shot B: 0.52..1.0)
+    sub_shot = 0 if beat_progress < 0.52 else 1
+    sub_prog = (beat_progress / 0.52) if sub_shot == 0 else ((beat_progress - 0.52) / 0.48)
 
-    bp = get_blueprint()
-    layout_id = script.get("layout_id", "A")
-    layout_def = bp.get("layouts", {}).get(layout_id) or bp["layouts"]["A"]
-    comps = layout_def["components"]
-    pal = get_sub_palette(script.get("visual_theme", layout_def.get("palette_default", "atardecer_portuario")))
+    frame = backdrop.copy()
+    floor_y = int(h * 0.72) if is_short else int(h * 0.80)
 
-    # Extract year label for chrono bar
-    era_parts = script.get("era_label", "1973").split("·")
-    start_year = era_parts[0].strip()[:6] or "ORIGEN"
+    if scene_type == "bank_boardroom":
+        if sub_shot == 0:
+            # Shot 1: Medium shot of narrator behind mahogany bank desk presenting the 500 Won note
+            narr_h = int(h * 0.56) if is_short else int(h * 0.72)
+            sprite = narrator_engine.get_pose("frontal", narr_h)
+            bob = int(round(math.sin(global_progress * math.tau * 5.0) * 6))
+            frame.alpha_composite(sprite, (95 if is_short else 240, floor_y - int(narr_h * 0.78) + bob))
+            _draw_foreground_bank_desk(frame, int(h * 0.61), "1973 · LONDRES", AMBER)
+            _draw_banknote_500_won(frame, 360 if is_short else 720, int(h * 0.59), 340, 175, tilt_px=bob // 2)
+        else:
+            # Shot 2: Dramatic hero close-up of the crumpled 500 Won banknote on the bank table
+            _draw_foreground_bank_desk(frame, int(h * 0.54), "PRÉSTAMO", AMBER)
+            tilt = int(round(math.sin(sub_prog * math.tau) * 8))
+            _draw_banknote_500_won(frame, w // 2 - 40 if is_short else w // 2, int(h * 0.46), 720 if is_short else 780, 360, tilt_px=tilt)
 
-    if is_short:
-        # 1. Placa de época
-        if "placa_epoca" in comps:
-            _draw_plate_in_box(frame, tuple(comps["placa_epoca"]["box"]), script["brand"], beat.get("in_world_plate", script["era_label"]), pal)
+    elif scene_type == "empty_coast_blueprint":
+        if sub_shot == 0:
+            # Shot 3: Wide establishing shot on the empty Ulsan shore — narrator 52% height pointing at empty sea
+            narr_h = int(h * 0.52) if is_short else int(h * 0.68)
+            sprite = narrator_engine.get_pose("tres_cuartos", narr_h)
+            nx = 120 if is_short else 260
+            ny = floor_y - narr_h + 120
+            _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+            frame.alpha_composite(sprite, (nx, ny))
+        else:
+            # Shot 4: Back at the London bank desk — RECHAZADO crimson stamp + narrator observing
+            frame = _draw_3d_room(w, h, "london_bank", "BANCOS DE LONDRES").copy()
+            narr_h = int(h * 0.54) if is_short else int(h * 0.70)
+            sprite = narrator_engine.get_pose("espalda", narr_h)
+            frame.alpha_composite(sprite, (100 if is_short else 220, floor_y - int(narr_h * 0.76)))
+            _draw_foreground_bank_desk(frame, int(h * 0.60), "RECHAZADO", CRIMSON)
 
-        # 2. Medalla Avatar 3D Principal (escalada exacto a la caja del layout)
-        if "medalla_avatar" in comps:
-            mx0, my0, mx1, my1 = comps["medalla_avatar"]["box"]
-            diam = min(mx1 - mx0, my1 - my0)
-            b_img = avatar_badge.resize((diam, diam), Image.Resampling.LANCZOS)
-            frame.alpha_composite(b_img, (mx0 + ((mx1 - mx0) - diam) // 2, my0 + ((my1 - my0) - diam) // 2))
+    elif scene_type == "turtle_ship_cutaway":
+        if sub_shot == 0:
+            # Shot 5: Iconic -6x-sy6qsK0 museum room — narrator 52% height gesturing toward illuminated glass case!
+            narr_h = int(h * 0.52) if is_short else int(h * 0.68)
+            sprite = narrator_engine.get_pose("revelacion", narr_h)
+            nx = 120 if is_short else 260
+            ny = floor_y - narr_h + 110
+            _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+            frame.alpha_composite(sprite, (nx, ny))
+            _draw_museum_pedestal_with_turtle_ship(frame, 680 if is_short else 1280, floor_y + 100, sub_prog)
+        else:
+            # Shot 6: Hero close-up on the 500 Won banknote revealing the Geobukseon turtle ship
+            tilt = int(round(math.sin(sub_prog * math.tau) * 8))
+            _draw_banknote_500_won(frame, w // 2 - 40 if is_short else w // 2, int(h * 0.48), 760, 390, tilt_px=tilt)
 
-        # 3. Prop 3D (soporta Layout B Split Antes/Después y Layouts A/C/D/E)
-        if "prop_3d_antes" in comps and "prop_3d_hoy" in comps:
-            _draw_prop_in_box(
-                frame, tuple(comps["prop_3d_antes"]["box"]),
-                beat.get("scene_type", "bank_boardroom"),
-                script.get("anchor_prop_label", script["brand"]),
-                beat_progress, pal, panel_badge=f"ANTES · {start_year}",
-            )
-            hoy_scene = "turtle_ship_cutaway" if beat.get("role") in ("hook", "context") else "shipyard_empire"
-            _draw_prop_in_box(
-                frame, tuple(comps["prop_3d_hoy"]["box"]),
-                hoy_scene,
-                f"{script['brand'].upper()} GLOBAL",
-                beat_progress, pal, panel_badge="DESPUÉS · IMPERIO",
-            )
-        elif "prop_3d" in comps:
-            _draw_prop_in_box(
-                frame, tuple(comps["prop_3d"]["box"]),
-                beat.get("scene_type", "blueprint_studio"),
-                script.get("anchor_prop_label", script["brand"]),
-                beat_progress, pal,
-            )
-
-        # 4. Alter Ego Narrador 2.5D (nunca espejado: pin KB siempre en solapa izquierda)
-        if "narrador_25d" in comps:
-            nx0, ny0, nx1, ny1 = comps["narrador_25d"]["box"]
-            box_w, box_h = nx1 - nx0, ny1 - ny0
-            # Seamless loop: return to frontal on final 4% of video
-            pose = "frontal" if global_progress > 0.96 else beat.get("pose", "frontal")
-            sprite = narrator_engine.get_pose(pose, box_h)
-            if sprite.width > box_w:
-                ratio = box_w / float(sprite.width)
-                sprite = sprite.resize((box_w, max(1, int(sprite.height * ratio))), Image.Resampling.LANCZOS)
-            bob_y = int(round(math.sin(global_progress * math.tau * 5.0) * 4))
-            px = nx0 + (box_w - sprite.width) // 2
-            py = max(SAFE_Y_MIN, min(SAFE_Y_MAX - sprite.height, ny1 - sprite.height + bob_y))
-            frame.alpha_composite(sprite, (px, py))
-
-        # 5. Subtítulos cinéticos (vacíos en últimos ~6 frames para bucle perfecto)
-        if "subtitulos_cineticos" in comps:
-            _draw_captions_in_box(
-                frame,
-                tuple(comps["subtitulos_cineticos"]["box"]),
-                beat.get("narration", ""),
-                beat.get("highlight_words", []),
-                beat_progress,
-                pal,
-                suppress_for_loop=(global_progress > 0.975),
-            )
-
-        # 6. Barra cronográfica
-        if "barra_cronografica" in comps:
-            _draw_chrono_bar_in_box(
-                frame,
-                tuple(comps["barra_cronografica"]["box"]),
-                global_progress,
-                pal,
-                start_label=start_year,
-                end_label="HOY",
-            )
     else:
-        # Documental Largo 1920x1080 (zona segura x:96–1824, y:54–1026)
-        _draw_plate_in_box(frame, (96, 54, 620, 144), script["brand"], beat.get("in_world_plate", script["era_label"]), pal)
-        b_img = avatar_badge.resize((130, 130), Image.Resampling.LANCZOS)
-        frame.alpha_composite(b_img, (1694, 54))
-        _draw_prop_in_box(frame, (96, 180, 1180, 790), beat.get("scene_type", "blueprint_studio"), script.get("anchor_prop_label", ""), beat_progress, pal)
-        sprite = narrator_engine.get_pose(beat.get("pose", "frontal"), 540)
-        frame.alpha_composite(sprite, (1320, 260))
-        _draw_captions_in_box(frame, (96, 825, 1824, 965), beat.get("narration", ""), beat.get("highlight_words", []), beat_progress, pal)
-        _draw_chrono_bar_in_box(frame, (96, 978, 1824, 1024), global_progress, pal, start_label=start_year, end_label="HOY")
+        if sub_shot == 0:
+            # Shot 7: Massive Hyundai supertanker in Ulsan drydock + narrator presenting victory
+            _draw_supertanker_in_drydock(frame, int(h * 0.64), sub_prog)
+            narr_h = int(h * 0.50) if is_short else int(h * 0.66)
+            sprite = narrator_engine.get_pose("revelacion", narr_h)
+            nx = 120 if is_short else 220
+            ny = floor_y - narr_h + 125
+            _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+            frame.alpha_composite(sprite, (nx, ny))
+        else:
+            # Shot 8: Closing loop medium shot — narrator walking/frontal in front of shipyard sunset
+            _draw_supertanker_in_drydock(frame, int(h * 0.64), sub_prog)
+            pose = "frontal" if global_progress > 0.94 else "perfil_caminata"
+            narr_h = int(h * 0.55) if is_short else int(h * 0.70)
+            sprite = narrator_engine.get_pose(pose, narr_h)
+            nx = int(140 + (1.0 - min(1.0, sub_prog)) * 40) if is_short else 360
+            ny = floor_y - narr_h + 115
+            _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+            frame.alpha_composite(sprite, (nx, ny))
+
+    # Apply subtle documentary Ken Burns camera motion BEFORE drawing crisp captions
+    frame = _apply_ken_burns(frame, sub_prog, zoom_range=0.045)
+
+    # Subtle KronoBrand Avatar 3D circular stamp in top-right safe corner (clean, non-intrusive)
+    b_diam = 96 if is_short else 112
+    b_img = avatar_badge.resize((b_diam, b_diam), Image.Resampling.LANCZOS)
+    frame.alpha_composite(b_img, (SAFE_X_MAX - b_diam - 8 if is_short else w - b_diam - 60, SAFE_Y_MIN + 8 if is_short else 48))
+
+    # Viral -6x-sy6qsK0 floating captions (zero box, bold uppercase + thick dark stroke)
+    if global_progress <= 0.975:
+        _draw_viral_captions(
+            frame,
+            beat.get("narration", ""),
+            beat.get("highlight_words", []),
+            beat_progress,
+            is_short,
+        )
 
     return frame.convert("RGB")
 
@@ -507,27 +617,24 @@ def generate_thumbnail(
     output_path: Path,
     mode: str = "short",
 ) -> Path:
-    """Generates thumbnail strictly respecting blueprint_visual.json v2.0 rules."""
+    """Generates high-CTR full-bleed cinematic thumbnail (Avatar 3D + Hero Prop + <=3 words)."""
     is_short = mode == "short"
     w, h = (1080, 1920) if is_short else (1280, 720)
-    theme = script.get("visual_theme", "atardecer_portuario")
-    pal = get_sub_palette(theme)
-    canvas = create_themed_backdrop(w, h, theme, "turtle_ship_cutaway")
+    canvas = _draw_3d_room(w, h, "museum_cream", script["era_label"])
     draw = ImageDraw.Draw(canvas)
 
-    badge = narrator_engine.get_avatar_badge(diameter=260 if is_short else 340)
     if is_short:
-        _draw_plate_in_box(canvas, (60, 220, 760, 320), script["brand"], script["era_label"], pal)
-        _draw_prop_in_box(canvas, (60, 360, 910, 820), "bank_boardroom", script["anchor_prop_label"], 0.25, pal)
-        canvas.alpha_composite(badge, (80, 870))
-        draw.text((370, 920), script["brand"].upper(), font=load_font("display", 78), fill=(*pal["accent"], 255))
-        draw.text((370, 1010), script.get("thumbnail_headline", "EL ORIGEN"), font=load_font("display", 52), fill=(*pal["ink"], 255))
+        _draw_museum_pedestal_with_turtle_ship(canvas, 660, 1340, 0.25)
+        sprite = narrator_engine.get_pose("revelacion", 920)
+        _draw_ground_shadow(canvas, 250, 1350, 120, 26)
+        canvas.alpha_composite(sprite, (90, 445))
+        draw.text((90, 1380), script["brand"].upper(), font=load_font("display", 96), fill=(*AMBER_BRIGHT, 255), stroke_width=10, stroke_fill=(12, 16, 24, 255))
     else:
-        # Regla de tercios documental 1280x720
+        badge = narrator_engine.get_avatar_badge(diameter=360)
         canvas.alpha_composite(badge, (60, 180))
-        draw.text((460, 120), script["brand"].upper(), font=load_font("display", 104), fill=(*pal["accent"], 255))
-        draw.text((460, 250), script.get("thumbnail_headline", "EL ORIGEN"), font=load_font("display", 72), fill=(*pal["ink"], 255))
-        _draw_plate_in_box(canvas, (460, 380, 1180, 480), script["anchor_prop_label"], script["era_label"], pal)
+        _draw_banknote_500_won(canvas, 920, 470, 460, 230)
+        draw.text((480, 95), script["brand"].upper(), font=load_font("display", 104), fill=(*AMBER_BRIGHT, 255), stroke_width=10, stroke_fill=(12, 16, 24, 255))
+        draw.text((480, 215), script.get("thumbnail_headline", "EL ORIGEN"), font=load_font("display", 68), fill=(*WHITE, 255), stroke_width=8, stroke_fill=(12, 16, 24, 255))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.convert("RGB").save(output_path, "JPEG", quality=92)
