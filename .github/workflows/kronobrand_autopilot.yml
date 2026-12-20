@@ -1,0 +1,66 @@
+name: KronoBrand Cloud Autopilot 24/7
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Modo de ejecución (short | long | qa_only)"
+        required: false
+        default: "short"
+      episode:
+        description: "ID de episodio opcional (ej. 07). Vacío = siguiente del calendario."
+        required: false
+        default: ""
+  # Activar cuando los Secrets de YouTube OAuth estén cargados en GitHub:
+  # schedule:
+  #   - cron: "0 17 * * *"   # 12:00 PM UTC-5 (Ecuador) — Short diario automático
+
+jobs:
+  run_kronobrand:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system media tools (FFmpeg & Fonts)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+          sudo apt-get install -y fonts-montserrat fonts-inter fonts-jetbrains-mono fonts-oswald || true
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r pipeline/requirements.txt
+
+      - name: Execute KronoBrand Cloud Autopilot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          KRONOBRAND_MODE: ${{ inputs.mode || 'short' }}
+          KRONOBRAND_EPISODE: ${{ inputs.episode || '' }}
+        run: |
+          if [ -n "$KRONOBRAND_EPISODE" ]; then
+            python pipeline/cloud_autopilot.py --mode "$KRONOBRAND_MODE" --episode "$KRONOBRAND_EPISODE"
+          else
+            python pipeline/cloud_autopilot.py --mode "$KRONOBRAND_MODE"
+          fi
+
+      - name: Persist updated topic_ledger.json
+        run: |
+          git config user.name "kronobrand-autopilot[bot]"
+          git config user.email "cwsolorzano@gmail.com"
+          if ! git diff --quiet strategy/topic_ledger.json; then
+            git add strategy/topic_ledger.json
+            git commit -m "chore(ledger): update published episode state"
+            git push
+          fi

@@ -1,0 +1,75 @@
+{
+  "project_name": "Proyecto KronoBrand",
+  "brand_name": "KronoBrand",
+  "handle": "@kronobrand",
+  "owner_email": "cwsolorzano@gmail.com",
+  "cost_tier": "zero_usd_cloud_native",
+  "languages": {
+    "primary": "es",
+    "secondary_future": "en"
+  },
+  "voices": {
+    "es": "es-MX-JorgeNeural",
+    "en": "en-US-AndrewNeural"
+  },
+  "cadence": {
+    "daily_shorts": 1,
+    "weekly_longs": 1,
+    "short_target_seconds": 50,
+    "long_target_minutes": [8, 12],
+    "peak_hours_ecuador_utc5": [[12, 30], [19, 30]]
+  },
+  "sectors": [
+    "motores_y_velocidad",
+    "moda_calzado_y_lujo",
+    "industria_cielo_y_mar",
+    "entretenimiento_y_tecnologia",
+    "imperios_de_consumo"
+  ],
+  "palette": {
+    "obsidian": "#0B1120",
+    "parchment": "#F4EFE6",
+    "amber": "#F59E0B",
+    "cyan": "#06B6D4",
+    "crimson": "#EF4444",
+    "white": "#FFFFFF"
+  },
+  "safe_zones": {
+    "short_9_16": {
+      "width": 1080,
+      "height": 1920,
+      "x_min": 60,
+      "x_max": 910,
+      "y_min": 220,
+      "y_max": 1480
+    },
+    "long_16_9": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "retention_rules": {
+    "max_opening_words": 15,
+    "forbid_sabias_que": true,
+    "max_numbers_per_short": 3,
+    "twist_at_climax": true,
+    "seamless_loop_ending": true,
+    "min_verified_sources": 2
+  },
+  "qa_thresholds": {
+    "max_overexposed_ratio": 0.45,
+    "max_dark_ratio": 0.96,
+    "min_audio_mean_db": -42.0,
+    "short_min_seconds": 20.0,
+    "short_max_seconds": 58.5,
+    "long_min_seconds": 480.0
+  },
+  "assets": {
+    "avatar_3d": "01_Identidad_y_Marketing/assets/avatar_3d_kronobrand.jpg",
+    "narrator_25d_5views": "01_Identidad_y_Marketing/assets/personaje_25d_5_vistas_kronobrand.jpg",
+    "logo_jpg": "01_Identidad_y_Marketing/assets/logo_kronobrand.jpg",
+    "logo_svg": "01_Identidad_y_Marketing/assets/logo_kronobrand.svg",
+    "banner_youtube": "01_Identidad_y_Marketing/assets/banner_youtube_kronobrand.jpg",
+    "watermark_svg": "01_Identidad_y_Marketing/assets/watermark_150x150.svg"
+  }
+}

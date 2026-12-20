@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.wav
+*.mp3
+*.mp4
+episodes/_cache/
+episodes/*/build/
+episodes/*/output/
+episodes/*/*.mp4
+episodes/*/*.jpg
+episodes/*/*.json
+.DS_Store
+client_secret*.json
+token*.json

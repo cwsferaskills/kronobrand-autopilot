@@ -1,0 +1,1089 @@
+{
+  "project": "KronoBrand",
+  "handle": "@kronobrand",
+  "version": "2.0",
+  "protocol": "Camino 1 · puente-visual-claude",
+  "cost_usd": 0,
+  "palette": {
+    "base": {
+      "Obsidiana": "#0B1120",
+      "Pergamino": "#F4EFE6",
+      "Ámbar Crono": "#F59E0B",
+      "Cian Blueprint": "#06B6D4",
+      "Rojo Revelación": "#EF4444"
+    },
+    "support": {
+      "Obsidiana 2 (superficie)": "#111A2E",
+      "Vignette mínimo": "#09101C",
+      "Pergamino sombra": "#E8DFCF",
+      "Tinta pergamino": "#2B2118",
+      "Ámbar tinta (texto sobre pergamino)": "#9F4506",
+      "Cian tinta (sobre pergamino)": "#0E7490",
+      "Sello rojo (pergamino)": "#B91C1C",
+      "Pizarra texto secundario": "#CBD5E1",
+      "Pizarra atenuado": "#94A3B8",
+      "Dorado pin": "#D9A93A"
+    },
+    "forbidden": [
+      "ámbar/cian como texto sobre pergamino",
+      "#FFFFFF o #000000 en áreas >=2%",
+      "rojo como fondo >=10%",
+      "más de un acento dominante por escena",
+      "texto con contraste <4.5:1",
+      "píxeles de fondo fuera de luma 14–244"
+    ]
+  },
+  "sub_palettes": {
+    "amanecer_ambar": {
+      "name": "Amanecer Ámbar",
+      "hora": "05:30–07:30",
+      "luz": "Rasante cálida desde abajo-izquierda, 3200 K, horizonte ámbar suave",
+      "bg": "#1A1209",
+      "surface": "#2A1C0F",
+      "ink": "#F4EFE6",
+      "accent": "#F59E0B",
+      "accent2": "#06B6D4",
+      "alert": "#EF4444",
+      "glow": "#F59E0B",
+      "sector": "Origen y fundación (talleres, garajes, primeras fábricas)",
+      "contrast": {
+        "ink/bg": 16.16,
+        "accent/bg": 8.62,
+        "accent2/bg": 7.62,
+        "ink/surface": 14.42
+      },
+      "luma_bg": 19.4
+    },
+    "estudio_blueprint": {
+      "name": "Estudio Blueprint Diurno",
+      "hora": "10:00–15:00",
+      "luz": "Cenital neutra-fría, 5600 K, rejilla técnica cian al 18%",
+      "bg": "#0F2D44",
+      "surface": "#15405E",
+      "ink": "#F4EFE6",
+      "accent": "#06B6D4",
+      "accent2": "#F59E0B",
+      "alert": "#EF4444",
+      "glow": "#22D3EE",
+      "sector": "Ingeniería, tecnología, automoción, aviación",
+      "contrast": {
+        "ink/bg": 12.4,
+        "accent/bg": 5.85,
+        "accent2/bg": 6.61,
+        "ink/surface": 9.52
+      },
+      "luma_bg": 38.7
+    },
+    "atardecer_portuario": {
+      "name": "Atardecer Portuario",
+      "hora": "18:00–19:30",
+      "luz": "Contraluz naranja con borde (rim) cian, 3000 K",
+      "bg": "#1B2340",
+      "surface": "#2B2F55",
+      "ink": "#F4EFE6",
+      "accent": "#F59E0B",
+      "accent2": "#EF4444",
+      "alert": "#EF4444",
+      "glow": "#7C3A4E",
+      "sector": "Logística, moda, comercio global, naval",
+      "contrast": {
+        "ink/bg": 13.47,
+        "accent/bg": 7.18,
+        "accent2/bg": 4.1,
+        "ink/surface": 11.18
+      },
+      "luma_bg": 35.9
+    },
+    "boveda_obsidiana": {
+      "name": "Bóveda Obsidiana",
+      "hora": "Noche",
+      "luz": "Foco superior dramático, alto contraste, vignette nunca bajo luma 14",
+      "bg": "#0B1120",
+      "surface": "#111A2E",
+      "ink": "#F4EFE6",
+      "accent": "#F59E0B",
+      "accent2": "#EF4444",
+      "alert": "#EF4444",
+      "glow": "#F59E0B",
+      "sector": "Finanzas, lujo, crisis, clímax y revelación",
+      "contrast": {
+        "ink/bg": 16.44,
+        "accent/bg": 8.77,
+        "accent2/bg": 5.0,
+        "ink/surface": 15.14
+      },
+      "luma_bg": 16.9
+    },
+    "archivo_pergamino": {
+      "name": "Archivo Pergamino",
+      "hora": "Día (archivo)",
+      "luz": "Cálida difusa tipo mesa de archivo, 4500 K, sombra suave abajo-derecha",
+      "bg": "#F4EFE6",
+      "surface": "#E8DFCF",
+      "ink": "#2B2118",
+      "accent": "#9F4506",
+      "accent2": "#0E7490",
+      "alert": "#B91C1C",
+      "glow": "#E8DFCF",
+      "sector": "Patentes, mapas, historia, documentos",
+      "contrast": {
+        "ink/bg": 13.75,
+        "accent/bg": 5.51,
+        "accent2/bg": 4.68,
+        "ink/surface": 11.91
+      },
+      "luma_bg": 239.5
+    }
+  },
+  "typography": {
+    "display": [
+      "Montserrat ExtraBold 800",
+      "Oswald Bold 700"
+    ],
+    "body_subtitles": "Inter SemiBold 600",
+    "data": "JetBrains Mono Bold 700",
+    "install": "apt-get install fonts-montserrat fonts-inter fonts-jetbrains-mono fonts-oswald",
+    "fallback": [
+      "DejaVu Sans",
+      "Liberation Sans"
+    ],
+    "formats": {
+      "short_1080x1920": {
+        "canvas": [
+          1080,
+          1920
+        ],
+        "text_safe": {
+          "x0": 60,
+          "y0": 220,
+          "x1": 910,
+          "y1": 1480
+        },
+        "roles": [
+          {
+            "role": "Hook / título de apertura",
+            "font": "Montserrat ExtraBold 800",
+            "size_px": 88,
+            "line_height": "1.04",
+            "tracking": "-0.01em",
+            "rule": "MAYÚSCULAS, máx. 2 líneas × 13 caracteres",
+            "stroke_shadow": "trazo 8 px #0B1120 + sombra 0 6 16 rgba(0,0,0,.55)"
+          },
+          {
+            "role": "Placa de época (año)",
+            "font": "Oswald Bold 700",
+            "size_px": 140,
+            "line_height": "1.0",
+            "tracking": "0.02em",
+            "rule": "tabulares, 1 año o rango",
+            "stroke_shadow": "relleno ámbar sobre placa obsidiana, borde 4 px"
+          },
+          {
+            "role": "Subtítulo cinético",
+            "font": "Inter SemiBold 600",
+            "size_px": 60,
+            "line_height": "1.18",
+            "tracking": "0",
+            "rule": "máx. 3 líneas × 14–19 car. (según layout), palabra clave 72 px ámbar",
+            "stroke_shadow": "trazo 6 px #0B1120 + sombra 0 4 12 rgba(0,0,0,.6)"
+          },
+          {
+            "role": "Dato in-world (fecha, cifra, sello)",
+            "font": "JetBrains Mono Bold 700",
+            "size_px": 38,
+            "line_height": "1.25",
+            "tracking": "0.04em",
+            "rule": "mayúsculas, 1 dato por placa",
+            "stroke_shadow": "sin trazo; sobre placa con contraste ≥7:1"
+          },
+          {
+            "role": "Barra cronográfica (etiquetas)",
+            "font": "JetBrains Mono Bold 700",
+            "size_px": 30,
+            "line_height": "1.2",
+            "tracking": "0.06em",
+            "rule": "solo año inicial y final",
+            "stroke_shadow": "sombra suave 0 2 6"
+          },
+          {
+            "role": "Marca de agua",
+            "font": "SVG (sin fuente)",
+            "size_px": 150,
+            "line_height": "-",
+            "tracking": "-",
+            "rule": "150×150 px, opacidad 0.55",
+            "stroke_shadow": "esquina superior derecha, dentro de la zona segura"
+          }
+        ]
+      },
+      "doc_1920x1080": {
+        "canvas": [
+          1920,
+          1080
+        ],
+        "text_safe": {
+          "x0": 96,
+          "y0": 54,
+          "x1": 1824,
+          "y1": 1026
+        },
+        "roles": [
+          {
+            "role": "Título de capítulo",
+            "font": "Montserrat ExtraBold 800",
+            "size_px": 120,
+            "line_height": "1.05",
+            "tracking": "-0.01em",
+            "rule": "máx. 2 líneas",
+            "stroke_shadow": "trazo 6 px #0B1120"
+          },
+          {
+            "role": "Tercio inferior (nombre del tema)",
+            "font": "Oswald Bold 700",
+            "size_px": 72,
+            "line_height": "1.05",
+            "tracking": "0.02em",
+            "rule": "1 línea",
+            "stroke_shadow": "placa obsidiana 90% + filete ámbar 6 px"
+          },
+          {
+            "role": "Subtítulo",
+            "font": "Inter SemiBold 600",
+            "size_px": 48,
+            "line_height": "1.2",
+            "tracking": "0",
+            "rule": "máx. 2 líneas × 42 car., fondo caja #0B1120 al 70% opcional",
+            "stroke_shadow": "trazo 4 px #0B1120"
+          },
+          {
+            "role": "Dato in-world",
+            "font": "JetBrains Mono Bold 700",
+            "size_px": 30,
+            "line_height": "1.25",
+            "tracking": "0.04em",
+            "rule": "mínimo permitido 30 px",
+            "stroke_shadow": "sobre placa con contraste ≥7:1"
+          }
+        ]
+      },
+      "thumb_1280x720": {
+        "canvas": [
+          1280,
+          720
+        ],
+        "text_safe": {
+          "x0": 40,
+          "y0": 40,
+          "x1": 1240,
+          "y1": 680
+        },
+        "roles": [
+          {
+            "role": "Palabras gancho (máx. 3)",
+            "font": "Montserrat ExtraBold 800 / Oswald Bold 700",
+            "size_px": 128,
+            "line_height": "0.98",
+            "tracking": "-0.01em",
+            "rule": "MAYÚSCULAS, 2 líneas × 12 car. máx.",
+            "stroke_shadow": "trazo exterior 12 px #0B1120 + interior 0"
+          },
+          {
+            "role": "Fecha ancla",
+            "font": "JetBrains Mono Bold 700",
+            "size_px": 56,
+            "line_height": "1.1",
+            "tracking": "0.04em",
+            "rule": "1 sola fecha",
+            "stroke_shadow": "placa obsidiana + texto ámbar (≥8:1)"
+          },
+          {
+            "role": "Marca (KB)",
+            "font": "SVG",
+            "size_px": 96,
+            "line_height": "-",
+            "tracking": "-",
+            "rule": "esquina inferior izquierda",
+            "stroke_shadow": "opacidad 0.9"
+          }
+        ]
+      }
+    }
+  },
+  "wcag": {
+    "Pergamino sobre Obsidiana": 16.44,
+    "Ámbar sobre Obsidiana": 8.77,
+    "Cian sobre Obsidiana": 7.76,
+    "Rojo Revelación sobre Obsidiana": 5.0,
+    "Tinta pergamino sobre Pergamino": 13.75,
+    "Ámbar tinta sobre Pergamino": 5.51,
+    "Cian tinta sobre Pergamino": 4.68,
+    "Ámbar sobre Pergamino (PROHIBIDO)": 1.88,
+    "Cian sobre Pergamino (PROHIBIDO)": 2.12,
+    "Rojo sobre Pergamino (solo gráfico)": 3.29,
+    "Traje avatar vs. fondo avatar": 1.28
+  },
+  "canvases": {
+    "short": [
+      1080,
+      1920
+    ],
+    "doc": [
+      1920,
+      1080
+    ],
+    "thumb": [
+      1280,
+      720
+    ],
+    "banner": [
+      2560,
+      1440
+    ],
+    "profile": [
+      800,
+      800
+    ]
+  },
+  "safe_zone_9x16": {
+    "x0": 60,
+    "y0": 220,
+    "x1": 910,
+    "y1": 1480
+  },
+  "layouts": {
+    "A": {
+      "name": "Blueprint Cutaway Vertical",
+      "palette_default": "estudio_blueprint",
+      "description": "Corte técnico 3D arriba, narrador abajo izquierda y subtítulos cinéticos a la derecha.",
+      "components": {
+        "placa_epoca": {
+          "box": [
+            60,
+            220,
+            410,
+            320
+          ],
+          "size": [
+            350,
+            100
+          ]
+        },
+        "medalla_avatar": {
+          "box": [
+            790,
+            220,
+            910,
+            340
+          ],
+          "size": [
+            120,
+            120
+          ]
+        },
+        "prop_3d": {
+          "box": [
+            60,
+            360,
+            910,
+            940
+          ],
+          "size": [
+            850,
+            580
+          ]
+        },
+        "narrador_25d": {
+          "box": [
+            60,
+            970,
+            380,
+            1480
+          ],
+          "size": [
+            320,
+            510
+          ]
+        },
+        "subtitulos_cineticos": {
+          "box": [
+            410,
+            990,
+            910,
+            1340
+          ],
+          "size": [
+            500,
+            350
+          ]
+        },
+        "barra_cronografica": {
+          "box": [
+            410,
+            1400,
+            910,
+            1460
+          ],
+          "size": [
+            500,
+            60
+          ]
+        }
+      },
+      "loop": "El corte 3D realiza una rotación completa de 360° en la duración exacta del video; las líneas de corte parten y terminan en el mismo ángulo."
+    },
+    "B": {
+      "name": "Split Cronológico Antes/Después",
+      "palette_default": "atardecer_portuario",
+      "description": "Dos paneles apilados (época vs. imperio actual) separados por la barra cronográfica que actúa de bisagra.",
+      "components": {
+        "placa_epoca": {
+          "box": [
+            60,
+            220,
+            760,
+            320
+          ],
+          "size": [
+            700,
+            100
+          ]
+        },
+        "medalla_avatar": {
+          "box": [
+            790,
+            220,
+            910,
+            340
+          ],
+          "size": [
+            120,
+            120
+          ]
+        },
+        "prop_3d_antes": {
+          "box": [
+            60,
+            360,
+            910,
+            720
+          ],
+          "size": [
+            850,
+            360
+          ]
+        },
+        "barra_cronografica": {
+          "box": [
+            60,
+            740,
+            910,
+            800
+          ],
+          "size": [
+            850,
+            60
+          ]
+        },
+        "prop_3d_hoy": {
+          "box": [
+            60,
+            820,
+            910,
+            1180
+          ],
+          "size": [
+            850,
+            360
+          ]
+        },
+        "subtitulos_cineticos": {
+          "box": [
+            60,
+            1210,
+            690,
+            1430
+          ],
+          "size": [
+            630,
+            220
+          ]
+        },
+        "narrador_25d": {
+          "box": [
+            710,
+            1210,
+            910,
+            1480
+          ],
+          "size": [
+            200,
+            270
+          ]
+        }
+      },
+      "loop": "El cursor de la barra viaja de la época al presente y el último fotograma regresa a la época mediante un cross-dissolve de 12 fotogramas igual al arranque."
+    },
+    "C": {
+      "name": "Mesa de Evidencia / Objeto Ancla",
+      "palette_default": "boveda_obsidiana",
+      "description": "Zoom cenital al prop físico con sello y fecha in-world; narrador pequeño como testigo.",
+      "components": {
+        "placa_epoca": {
+          "box": [
+            60,
+            220,
+            380,
+            320
+          ],
+          "size": [
+            320,
+            100
+          ]
+        },
+        "prop_3d": {
+          "box": [
+            60,
+            340,
+            910,
+            1040
+          ],
+          "size": [
+            850,
+            700
+          ]
+        },
+        "narrador_25d": {
+          "box": [
+            60,
+            1070,
+            330,
+            1480
+          ],
+          "size": [
+            270,
+            410
+          ]
+        },
+        "subtitulos_cineticos": {
+          "box": [
+            350,
+            1070,
+            910,
+            1330
+          ],
+          "size": [
+            560,
+            260
+          ]
+        },
+        "barra_cronografica": {
+          "box": [
+            350,
+            1380,
+            770,
+            1440
+          ],
+          "size": [
+            420,
+            60
+          ]
+        },
+        "medalla_avatar": {
+          "box": [
+            790,
+            1350,
+            910,
+            1470
+          ],
+          "size": [
+            120,
+            120
+          ]
+        }
+      },
+      "loop": "La cámara cenital hace un barrido circular de 360° sobre el prop; el sello in-world aparece en el primer y último fotograma con la misma opacidad."
+    },
+    "D": {
+      "name": "Dossier de Archivo Pergamino",
+      "palette_default": "archivo_pergamino",
+      "description": "Estética diurna editorial cálida: mapa o patente a la izquierda, narrador en columna derecha.",
+      "components": {
+        "placa_epoca": {
+          "box": [
+            60,
+            220,
+            910,
+            310
+          ],
+          "size": [
+            850,
+            90
+          ]
+        },
+        "prop_3d": {
+          "box": [
+            60,
+            330,
+            620,
+            920
+          ],
+          "size": [
+            560,
+            590
+          ]
+        },
+        "narrador_25d": {
+          "box": [
+            640,
+            330,
+            910,
+            920
+          ],
+          "size": [
+            270,
+            590
+          ]
+        },
+        "medalla_avatar": {
+          "box": [
+            60,
+            950,
+            200,
+            1090
+          ],
+          "size": [
+            140,
+            140
+          ]
+        },
+        "subtitulos_cineticos": {
+          "box": [
+            220,
+            950,
+            910,
+            1250
+          ],
+          "size": [
+            690,
+            300
+          ]
+        },
+        "barra_cronografica": {
+          "box": [
+            60,
+            1290,
+            910,
+            1350
+          ],
+          "size": [
+            850,
+            60
+          ]
+        }
+      },
+      "loop": "Una pestaña del dossier se pasa y la siguiente página es idéntica a la primera (page-flip simétrico); el sello rojo reaparece en la misma posición."
+    },
+    "E": {
+      "name": "Clímax Cinemático Obsidiana",
+      "palette_default": "boveda_obsidiana",
+      "description": "Enfoque dramático de alto contraste con acento rojo/ámbar y el prop en tamaño héroe.",
+      "components": {
+        "placa_epoca": {
+          "box": [
+            60,
+            220,
+            910,
+            300
+          ],
+          "size": [
+            850,
+            80
+          ]
+        },
+        "prop_3d": {
+          "box": [
+            60,
+            320,
+            910,
+            1060
+          ],
+          "size": [
+            850,
+            740
+          ]
+        },
+        "narrador_25d": {
+          "box": [
+            60,
+            1090,
+            360,
+            1480
+          ],
+          "size": [
+            300,
+            390
+          ]
+        },
+        "subtitulos_cineticos": {
+          "box": [
+            390,
+            1110,
+            910,
+            1360
+          ],
+          "size": [
+            520,
+            250
+          ]
+        },
+        "barra_cronografica": {
+          "box": [
+            390,
+            1380,
+            770,
+            1440
+          ],
+          "size": [
+            380,
+            60
+          ]
+        },
+        "medalla_avatar": {
+          "box": [
+            790,
+            1380,
+            910,
+            1480
+          ],
+          "size": [
+            120,
+            100
+          ]
+        }
+      },
+      "loop": "El foco de luz hace un latido (pulso 0→100→0%) que cierra exactamente en el nivel inicial; el acento rojo se apaga en el fotograma final."
+    }
+  },
+  "rotation": {
+    "layout_rule": "(ep-1) % 5",
+    "palette_rule": "((ep-1) + floor((ep-1)/5)) % 5",
+    "layout_order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "palette_order": [
+      "amanecer_ambar",
+      "estudio_blueprint",
+      "atardecer_portuario",
+      "boveda_obsidiana",
+      "archivo_pergamino"
+    ],
+    "pilot_15": [
+      {
+        "episode": 1,
+        "layout": "A",
+        "palette": "amanecer_ambar"
+      },
+      {
+        "episode": 2,
+        "layout": "B",
+        "palette": "estudio_blueprint"
+      },
+      {
+        "episode": 3,
+        "layout": "C",
+        "palette": "atardecer_portuario"
+      },
+      {
+        "episode": 4,
+        "layout": "D",
+        "palette": "boveda_obsidiana"
+      },
+      {
+        "episode": 5,
+        "layout": "E",
+        "palette": "archivo_pergamino"
+      },
+      {
+        "episode": 6,
+        "layout": "A",
+        "palette": "estudio_blueprint"
+      },
+      {
+        "episode": 7,
+        "layout": "B",
+        "palette": "atardecer_portuario"
+      },
+      {
+        "episode": 8,
+        "layout": "C",
+        "palette": "boveda_obsidiana"
+      },
+      {
+        "episode": 9,
+        "layout": "D",
+        "palette": "archivo_pergamino"
+      },
+      {
+        "episode": 10,
+        "layout": "E",
+        "palette": "amanecer_ambar"
+      },
+      {
+        "episode": 11,
+        "layout": "A",
+        "palette": "atardecer_portuario"
+      },
+      {
+        "episode": 12,
+        "layout": "B",
+        "palette": "boveda_obsidiana"
+      },
+      {
+        "episode": 13,
+        "layout": "C",
+        "palette": "archivo_pergamino"
+      },
+      {
+        "episode": 14,
+        "layout": "D",
+        "palette": "amanecer_ambar"
+      },
+      {
+        "episode": 15,
+        "layout": "E",
+        "palette": "estudio_blueprint"
+      }
+    ],
+    "no_consecutive_same_pair": true
+  },
+  "identity_dual": {
+    "anchors": [
+      "same stylized face",
+      "short dark hair",
+      "navy blue suit",
+      "white shirt",
+      "navy blue tie",
+      "circular gold KB pin on the character's left lapel"
+    ],
+    "avatar_3d": {
+      "measured_colors": {
+        "skin_lit": "#D6A083",
+        "skin_shadow": "#976247",
+        "hair": "#211913",
+        "suit": "#242C3D",
+        "shirt": "#E5E4E0",
+        "tie": "#252F46",
+        "pin": "#CAA065"
+      },
+      "uses": [
+        "profile 800x800+",
+        "banner 2560x1440",
+        "thumbnail 1280x720",
+        "intro/outro seal",
+        "medal 120x120 in layouts"
+      ],
+      "expressions": [
+        "seguro_ejecutivo",
+        "asombro_revelacion",
+        "analisis_intriga"
+      ],
+      "known_issues": [
+        "suit/background contrast 1.28:1 → add cyan rim light",
+        "pin too small (~36px of 1024) → ~6% of width"
+      ]
+    },
+    "alter_ego_25d": {
+      "sheet": {
+        "size": [
+          5120,
+          1536
+        ],
+        "cells": 5,
+        "cell": [
+          1024,
+          1536
+        ],
+        "background": "#F4EFE6",
+        "outline_px": 6,
+        "inner_line_px": 3,
+        "outline_color": "#141B2B",
+        "shading": "3-tone cel, light upper-left",
+        "palette": {
+          "skin": [
+            "#D6A083",
+            "#B97B5C",
+            "#EBC2A6"
+          ],
+          "hair": [
+            "#211913",
+            "#120D0A",
+            "#3A2D24"
+          ],
+          "suit": [
+            "#1F3A6B",
+            "#162A4F",
+            "#2F5190"
+          ],
+          "shirt": [
+            "#F1F3F7",
+            "#C9D0DC"
+          ],
+          "tie": [
+            "#1B2B52",
+            "#121C38"
+          ],
+          "pin": [
+            "#D9A93A",
+            "#3A2A06"
+          ]
+        }
+      },
+      "views": [
+        "frontal",
+        "tres_cuartos",
+        "perfil_caminata",
+        "espalda",
+        "revelacion"
+      ],
+      "beat_map": {
+        "01_gancho": {
+          "primary": "frontal",
+          "alt": "tres_cuartos"
+        },
+        "02_contexto": {
+          "primary": "tres_cuartos",
+          "alt": "perfil_caminata"
+        },
+        "03_obstaculo_giro": {
+          "primary": "espalda",
+          "alt": "perfil_caminata"
+        },
+        "04_payoff_bucle": {
+          "primary": "revelacion",
+          "alt": "frontal",
+          "last_frame": "frontal"
+        }
+      },
+      "rules": [
+        "max 2 views per beat",
+        "never mirror horizontally",
+        "fixed scale per layout",
+        "avatar 3D and alter ego never both large"
+      ]
+    }
+  },
+  "banner_youtube": {
+    "canvas": [
+      2560,
+      1440
+    ],
+    "safe_mobile": [
+      507,
+      509,
+      2053,
+      932
+    ],
+    "safe_desktop": [
+      0,
+      509,
+      2560,
+      932
+    ],
+    "avatar_bust": [
+      560,
+      509,
+      900,
+      1100
+    ],
+    "emblema": [
+      980,
+      590,
+      1160,
+      770
+    ],
+    "wordmark": [
+      1200,
+      600,
+      2040,
+      740
+    ],
+    "tagline": [
+      1200,
+      770,
+      2053,
+      900
+    ],
+    "decorativos": "solo fuera de [507..2053] con opacidad 0.16"
+  },
+  "thumbnail_16x9": {
+    "canvas": [
+      1280,
+      720
+    ],
+    "avatar_bust": [
+      20,
+      60,
+      560,
+      720
+    ],
+    "prop_ancla": [
+      700,
+      290,
+      1160,
+      640
+    ],
+    "palabras": [
+      560,
+      30,
+      1240,
+      270
+    ],
+    "fecha": [
+      700,
+      650,
+      1160,
+      710
+    ],
+    "marca": [
+      40,
+      610,
+      136,
+      706
+    ],
+    "reglas": "tercios x=427/853, y=240/480; objeto en la intersección derecha; rostro ≥45% de la altura; ≤3 palabras; 1 fecha"
+  },
+  "qa_thresholds": {
+    "burned_luma_gte": 245,
+    "burned_max_pct": 45,
+    "black_luma_lte": 12,
+    "black_max_pct": 96,
+    "practice_targets": {
+      "burned_pct_lt": 8,
+      "black_pct_lt": 20
+    },
+    "vignette_floor": "#09101C",
+    "loop_frame_diff_lt": 1.0,
+    "baseline_measured": {
+      "logo_kronobrand.jpg": {
+        "pct_ge_245": 0.94,
+        "pct_le_12": 0.48
+      },
+      "avatar_3d_kronobrand.jpg": {
+        "pct_ge_245": 0.0,
+        "pct_le_12": 0.5
+      },
+      "banner_youtube_kronobrand.jpg": {
+        "pct_ge_245": 0.82,
+        "pct_le_12": 0.49
+      }
+    }
+  },
+  "assets": {
+    "logo_svg": "assets/logo_kronobrand.svg",
+    "watermark_svg": "assets/watermark_150x150.svg"
+  }
+}

@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""
+cloud_autopilot.py — Orquestador Principal 24/7 de Proyecto KronoBrand ($0.00 USD).
+Invocado por .github/workflows/kronobrand_autopilot.yml o manualmente en pruebas piloto.
+Cadena completa sin intervención humana:
+  script_engine -> render_episode -> qa_validator -> upload_youtube -> topic_ledger.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from qa_validator import validate_episode
+from render_episode import render_episode
+from script_engine import LEDGER_PATH, ROOT_DIR, generate_episode_script, load_json, save_json
+from upload_youtube import upload_to_youtube
+
+
+def update_ledger(script: dict, upload_res: dict) -> None:
+    ledger = load_json(LEDGER_PATH) if LEDGER_PATH.exists() else {}
+    ledger["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    used_brands = list(ledger.get("used_brands", []))
+    if script["brand"] not in used_brands:
+        used_brands.append(script["brand"])
+    ledger["used_brands"] = used_brands
+
+    used_titles = list(ledger.get("used_titles", []))
+    if script["youtube_title"] not in used_titles:
+        used_titles.append(script["youtube_title"])
+    ledger["used_titles"] = used_titles
+
+    if upload_res.get("url"):
+        used_urls = list(ledger.get("used_urls", []))
+        used_urls.append(upload_res["url"])
+        ledger["used_urls"] = used_urls
+
+    sector = script["sector"]
+    ledger["last_sector"] = sector
+    ledger["last_layout"] = script.get("visual_theme", "")
+    counters = dict(ledger.get("series_counters", {}))
+    counters[sector] = int(counters.get(sector, 0)) + 1
+    ledger["series_counters"] = counters
+    save_json(LEDGER_PATH, ledger)
+
+
+def run_autopilot(
+    mode: str = "short",
+    episode_id: str | None = None,
+    dry_run: bool = False,
+    fps: int = 24,
+) -> dict:
+    render_mode = "short" if mode == "qa_only" else mode
+    ep_tag = f"ep{episode_id.zfill(2)}" if episode_id else datetime.now(timezone.utc).strftime("auto_%Y%m%d")
+    out_dir = ROOT_DIR / "episodes" / f"{ep_tag}_{render_mode}"
+    script_path = out_dir / "script.json"
+
+    # 1. Script & retention audit
+    script = generate_episode_script(episode_id=episode_id, mode=render_mode, output_path=script_path)
+
+    # 2. Render MP4 + Thumbnail
+    meta = render_episode(script_path=script_path, output_dir=out_dir, fps=fps)
+
+    # 3. Post-render QA Gate
+    qa_report = validate_episode(
+        video_path=Path(meta["video_path"]),
+        script_path=script_path,
+        mode=render_mode,
+        report_path=out_dir / "qa_report.json",
+    )
+    if not qa_report["passed"]:
+        raise RuntimeError(f"QA Gate FALLIDO: {qa_report['errors']}")
+
+    # 4. Scheduled Upload (skipped on qa_only or dry_run)
+    upload_res = upload_to_youtube(
+        video_path=Path(meta["video_path"]),
+        script_path=script_path,
+        thumbnail_path=Path(meta["thumbnail_path"]),
+        dry_run=(dry_run or mode == "qa_only"),
+    )
+
+    if upload_res.get("uploaded"):
+        update_ledger(script, upload_res)
+
+    summary = {
+        "status": "SUCCESS",
+        "episode_id": script["episode_id"],
+        "brand": script["brand"],
+        "mode": mode,
+        "video_path": meta["video_path"],
+        "thumbnail_path": meta["thumbnail_path"],
+        "qa_passed": qa_report["passed"],
+        "duration_sec": qa_report["duration_sec"],
+        "audio_mean_db": qa_report["audio_mean_db"],
+        "upload": upload_res,
+    }
+    return summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="KronoBrand Cloud Autopilot 24/7")
+    parser.add_argument("--mode", default="short", choices=["short", "long", "qa_only"])
+    parser.add_argument("--episode", default=None, help="ID de episodio específico (ej. 07)")
+    parser.add_argument("--dry-run", action="store_true", help="No subir a YouTube ni marcar usado")
+    parser.add_argument("--fps", type=int, default=24)
+    args = parser.parse_args()
+
+    try:
+        summary = run_autopilot(
+            mode=args.mode,
+            episode_id=args.episode,
+            dry_run=args.dry_run,
+            fps=args.fps,
+        )
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
+    except Exception as exc:
+        print(json.dumps({"status": "FAILED", "error": str(exc)}, indent=2, ensure_ascii=False), file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
