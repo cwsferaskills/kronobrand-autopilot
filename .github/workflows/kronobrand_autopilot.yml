@@ -12,8 +12,8 @@ on:
         required: false
         default: ""
   # Activar cuando los Secrets de YouTube OAuth estén cargados en GitHub:
-  # schedule:
-  #   - cron: "0 17 * * *"   # 12:00 PM UTC-5 (Ecuador) — Short diario automático
+  schedule:
+    - cron: "0 17 * * *"   # 12:00 PM UTC-5 (Ecuador) — Short diario automático
 
 jobs:
   run_kronobrand:
