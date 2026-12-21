@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Modo de ejecución (short | long | qa_only)"
+        description: "Modo de ejecución (short | medium | long | qa_only)"
         required: false
         default: "short"
       episode:
-        description: "ID de episodio opcional (ej. 01–15). Vacío = elegido por analíticas diarias."
+        description: "ID de episodio opcional (ej. 01–15). Vacío = elegido dinámicamente por analíticas."
         required: false
         default: ""
       publish:
@@ -17,9 +17,10 @@ on:
         required: false
         default: true
   schedule:
-    - cron: "0 17 * * *"   # Diario 12:00 PM UTC-5 (Ecuador) — Short #1 pico mediodía + analíticas
-    - cron: "0 0 * * *"    # Diario 19:00 PM UTC-5 (Ecuador) — Short #2 pico noche incremental
-    - cron: "0 15 * * 0"   # Domingos 10:00 AM UTC-5 (Ecuador) — Episodio especial semanal
+    - cron: "0 17 * * *"   # Diario 12:00 PM UTC-5 (Ecuador) — Short #1 + monitoreo analíticas
+    - cron: "0 0 * * *"    # Diario 19:00 PM UTC-5 (Ecuador) — Short #2 pico noche
+    - cron: "0 23 * * 3"   # Miércoles 18:00 PM UTC-5 (Ecuador) — Video Mediano 16:9 (3–5 min)
+    - cron: "0 15 * * 0"   # Domingos 10:00 AM UTC-5 (Ecuador) — Documental Largo 16:9 (8–10 min)
 
 jobs:
   run_kronobrand:
@@ -46,24 +47,36 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r pipeline/requirements.txt
 
-      - name: Execute KronoBrand Autonomous Growth Autopilot
+      - name: Execute KronoBrand Autonomous Multi-Format Autopilot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
           KRONOBRAND_MODE: ${{ inputs.mode || 'short' }}
           KRONOBRAND_EPISODE: ${{ inputs.episode || '' }}
           KRONOBRAND_PUBLISH: ${{ inputs.publish }}
         run: |
-          ARGS="--mode $KRONOBRAND_MODE"
+          MODE="$KRONOBRAND_MODE"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if [ "$SCHEDULE_CRON" = "0 15 * * 0" ]; then
+              MODE="long"
+            elif [ "$SCHEDULE_CRON" = "0 23 * * 3" ]; then
+              MODE="medium"
+            else
+              MODE="short"
+            fi
+          fi
+          ARGS="--mode $MODE"
           if [ -n "$KRONOBRAND_EPISODE" ]; then
             ARGS="$ARGS --episode $KRONOBRAND_EPISODE"
           fi
           if [ "$EVENT_NAME" = "schedule" ] || [ "$KRONOBRAND_PUBLISH" = "true" ]; then
             ARGS="$ARGS --allow-publish"
           fi
+          echo "Running KronoBrand Autopilot with: $ARGS"
           python pipeline/cloud_autopilot.py $ARGS
 
       - name: Persist updated strategy (ledger + daily analytics & growth plan)
