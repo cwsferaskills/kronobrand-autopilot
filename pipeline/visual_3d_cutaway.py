@@ -258,6 +258,25 @@ def _draw_3d_room(
         _draw_wall_sign(rgba, wall_sign_text, AMBER, 415, 255, light_room=False)
         return rgba
 
+    elif room_style == "brick_workshop":
+        # Classic red-brick workshop room (inspired by 7:07 Zaragoza workshop in -6x-sy6qsK0)
+        for y in range(horizon_y):
+            c = _lerp((108, 54, 42), (138, 72, 56), y / float(horizon_y))
+            draw.line([(0, y), (width, y)], fill=c)
+        for row, by in enumerate(range(60, horizon_y, 44)):
+            draw.line([(0, by), (width, by)], fill=(86, 44, 34), width=2)
+            off = 45 if row % 2 else 0
+            for bx in range(off, width, 96):
+                draw.line([(bx, by), (bx, by + 44)], fill=(86, 44, 34), width=2)
+        for y in range(horizon_y, height):
+            t = (y - horizon_y) / float(height - horizon_y)
+            c = _lerp((152, 140, 124), (108, 98, 86), t)
+            draw.line([(0, y), (width, y)], fill=c)
+        draw.line([(0, horizon_y), (width, horizon_y)], fill=(48, 34, 26), width=5)
+        rgba = _apply_spotlight_and_vignette(img, (width // 2, int(horizon_y * 0.65)), 460, (255, 232, 185), 95, 110)
+        _draw_wall_sign(rgba, wall_sign_text, AMBER, 415, 255, light_room=False)
+        return rgba
+
     else:
         # shipyard_dusk — Massive Hyundai Ulsan Shipyard drydock at dramatic sunset
         sea_y = int(height * 0.50)
@@ -475,7 +494,7 @@ def _draw_viral_captions(
             cur_x += wb[2] - wb[0]
 
 
-def create_themed_backdrop(width: int, height: int, theme: str, scene_type: str) -> Image.Image:
+def create_themed_backdrop(width: int, height: int, theme: str, scene_type: str, plate_text: str = "") -> Image.Image:
     """Creates full-bleed 3D room backdrop per exact 1-to-1 scene_type (no HUD boxes)."""
     mapping = {
         "bank_desk_intro": ("london_bank", "LONDRES · 1973"),
@@ -483,16 +502,21 @@ def create_themed_backdrop(width: int, height: int, theme: str, scene_type: str)
         "bank_boardroom": ("london_bank", "LONDRES · 1973"),
         "empty_coast": ("ulsan_coast", "ULSAN · PLAYA VACÍA"),
         "empty_coast_blueprint": ("ulsan_coast", "ULSAN · PLAYA VACÍA"),
-        "bank_rejected": ("london_bank", "BANCOS DE LONDRES"),
+        "bank_rejected": ("london_bank", "RECHAZADO"),
         "banknote_500_table": ("london_bank", "BILLETE DE 500 WON"),
         "turtle_ship_museum": ("museum_cream", "GEOBUKSEON · SIGLO XVI"),
         "turtle_ship_cutaway": ("museum_cream", "GEOBUKSEON · SIGLO XVI"),
+        "museum_prop_showcase": ("museum_cream", "ARCHIVO KRONOBRAND"),
+        "garage_workbench": ("brick_workshop", "TALLER DE ORIGEN"),
+        "garage_prop_closeup": ("brick_workshop", "EL PRIMER PASO"),
         "shipyard_approved": ("shipyard_dusk", "HYUNDAI HEAVY INDUSTRIES"),
         "shipyard_loop": ("shipyard_dusk", "HYUNDAI · KRONOBRAND"),
         "shipyard_empire": ("shipyard_dusk", "HYUNDAI HEAVY INDUSTRIES"),
+        "empire_showcase": ("shipyard_dusk", "EL IMPERIO GLOBAL"),
+        "empire_loop": ("shipyard_dusk", "KRONOBRAND"),
     }
     room_style, default_sign = mapping.get(scene_type, ("museum_cream", "KRONOBRAND"))
-    return _draw_3d_room(width, height, room_style, default_sign)
+    return _draw_3d_room(width, height, room_style, plate_text or default_sign)
 
 
 def _apply_ken_burns(img: Image.Image, progress: float, zoom_range: float = 0.05) -> Image.Image:
@@ -578,13 +602,36 @@ def compose_frame(
         frame.alpha_composite(sprite, (nx, ny))
         _draw_museum_pedestal_with_turtle_ship(frame, 680 if is_short else 1280, floor_y + 100, beat_progress)
 
-    elif scene_type in ("shipyard_approved", "shipyard_empire"):
-        # Shot 7: EXACT SYNC with "firmó el crédito... levantando el mayor astillero del planeta"
-        _draw_supertanker_in_drydock(frame, int(h * 0.64), beat_progress)
-        # Green/amber "CRÉDITO APROBADO" diegetic badge on upper right of shipyard sky
+    elif scene_type == "garage_workbench":
+        narr_h = int(h * 0.54) if is_short else int(h * 0.70)
+        sprite = narrator_engine.get_pose(beat.get("pose", "frontal"), narr_h)
+        frame.alpha_composite(sprite, (105 if is_short else 240, floor_y - int(narr_h * 0.76) + bob))
+        _draw_foreground_bank_desk(frame, int(h * 0.61), script.get("brand", "ORIGEN").upper(), AMBER)
+
+    elif scene_type == "garage_prop_closeup":
+        _draw_foreground_bank_desk(frame, int(h * 0.56), script.get("anchor_prop_label", "OBJETO ANCLA")[:18], AMBER)
+        narr_h = int(h * 0.52) if is_short else int(h * 0.68)
+        sprite = narrator_engine.get_pose("tres_cuartos", narr_h)
+        frame.alpha_composite(sprite, (110 if is_short else 240, floor_y - int(narr_h * 0.76) + bob))
+
+    elif scene_type == "museum_prop_showcase":
+        narr_h = int(h * 0.52) if is_short else int(h * 0.68)
+        sprite = narrator_engine.get_pose("revelacion", narr_h)
+        nx = 120 if is_short else 260
+        ny = floor_y - narr_h + 110
+        _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+        frame.alpha_composite(sprite, (nx, ny))
+        _draw_museum_pedestal_with_turtle_ship(frame, 680 if is_short else 1280, floor_y + 100, beat_progress)
+
+    elif scene_type in ("shipyard_approved", "shipyard_empire", "empire_showcase"):
+        if script.get("brand", "").lower() == "hyundai":
+            _draw_supertanker_in_drydock(frame, int(h * 0.64), beat_progress)
+            badge_lbl = "CRÉDITO APROBADO"
+        else:
+            badge_lbl = f"IMPERIO {script.get('brand', '').upper()}"[:18]
         draw = ImageDraw.Draw(frame)
         draw.rounded_rectangle([500 if is_short else 1280, 355, 890 if is_short else 1720, 425], radius=10, fill=(20, 62, 48, 235), outline=AMBER, width=4)
-        draw.text((525 if is_short else 1310, 372), "CRÉDITO APROBADO", font=load_font("display", 32), fill=(*AMBER_BRIGHT, 255))
+        draw.text((525 if is_short else 1310, 372), badge_lbl, font=load_font("display", 32), fill=(*AMBER_BRIGHT, 255))
         narr_h = int(h * 0.50) if is_short else int(h * 0.66)
         sprite = narrator_engine.get_pose("revelacion", narr_h)
         nx = 120 if is_short else 220
@@ -593,8 +640,8 @@ def compose_frame(
         frame.alpha_composite(sprite, (nx, ny))
 
     else:
-        # Shot 8: shipyard_loop — Closing seamless loop
-        _draw_supertanker_in_drydock(frame, int(h * 0.64), beat_progress)
+        if script.get("brand", "").lower() == "hyundai":
+            _draw_supertanker_in_drydock(frame, int(h * 0.64), beat_progress)
         pose = "frontal" if global_progress > 0.94 else "perfil_caminata"
         narr_h = int(h * 0.54) if is_short else int(h * 0.70)
         sprite = narrator_engine.get_pose(pose, narr_h)

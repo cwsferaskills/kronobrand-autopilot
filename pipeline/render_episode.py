@@ -276,10 +276,16 @@ def render_episode(
     narrator_engine = Narrator25DEngine()
     avatar_badge = narrator_engine.get_avatar_badge(diameter=134 if is_short else 150)
 
-    # Pre-render backdrop per beat for fast procedural rendering
+    # Pre-render backdrop per beat using each beat's exact in_world_plate
     theme = script.get("visual_theme", "dusk_harbor")
     backdrops = {
-        beat["id"]: create_themed_backdrop(width, height, theme, beat.get("scene_type", "blueprint_studio"))
+        beat["id"]: create_themed_backdrop(
+            width,
+            height,
+            theme,
+            beat.get("scene_type", "museum_prop_showcase"),
+            plate_text=beat.get("in_world_plate", ""),
+        )
         for beat in script["beats"]
     }
 
