@@ -8,7 +8,7 @@ on:
         required: false
         default: "short"
       episode:
-        description: "ID de episodio opcional (ej. 01, 04, 07, 10, 15). Vacío = siguiente del calendario."
+        description: "ID de episodio opcional (ej. 01–15). Vacío = elegido por analíticas diarias."
         required: false
         default: ""
       publish:
@@ -17,7 +17,8 @@ on:
         required: false
         default: true
   schedule:
-    - cron: "0 17 * * *"   # Diario 12:00 PM UTC-5 (Ecuador) — Short automático tras QA Gate
+    - cron: "0 17 * * *"   # Diario 12:00 PM UTC-5 (Ecuador) — Short #1 pico mediodía + analíticas
+    - cron: "0 0 * * *"    # Diario 19:00 PM UTC-5 (Ecuador) — Short #2 pico noche incremental
     - cron: "0 15 * * 0"   # Domingos 10:00 AM UTC-5 (Ecuador) — Episodio especial semanal
 
 jobs:
@@ -45,7 +46,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r pipeline/requirements.txt
 
-      - name: Execute KronoBrand Cloud Autopilot
+      - name: Execute KronoBrand Autonomous Growth Autopilot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -65,12 +66,12 @@ jobs:
           fi
           python pipeline/cloud_autopilot.py $ARGS
 
-      - name: Persist updated topic_ledger.json
+      - name: Persist updated strategy (ledger + daily analytics & growth plan)
         run: |
           git config user.name "kronobrand-autopilot[bot]"
           git config user.email "cwsolorzano@gmail.com"
-          if ! git diff --quiet strategy/topic_ledger.json; then
-            git add strategy/topic_ledger.json
-            git commit -m "chore(ledger): update published episode state"
+          git add strategy/topic_ledger.json strategy/analytics_history.json strategy/daily_growth_plan.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(strategy): update ledger & daily analytics growth plan"
             git push
           fi
