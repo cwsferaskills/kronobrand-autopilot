@@ -24,10 +24,16 @@ from upload_youtube import upload_to_youtube
 def update_ledger(script: dict, upload_res: dict) -> None:
     ledger = load_json(LEDGER_PATH) if LEDGER_PATH.exists() else {}
     ledger["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    used_brands = list(ledger.get("used_brands", []))
-    if script["brand"] not in used_brands:
-        used_brands.append(script["brand"])
-    ledger["used_brands"] = used_brands
+    if script.get("mode") in ("medium", "long"):
+        used_longs = list(ledger.get("used_long_brands", []))
+        if script["brand"] not in used_longs:
+            used_longs.append(script["brand"])
+        ledger["used_long_brands"] = used_longs
+    else:
+        used_brands = list(ledger.get("used_brands", []))
+        if script["brand"] not in used_brands:
+            used_brands.append(script["brand"])
+        ledger["used_brands"] = used_brands
 
     used_titles = list(ledger.get("used_titles", []))
     if script["youtube_title"] not in used_titles:
@@ -60,8 +66,8 @@ def run_autopilot(
     out_dir = ROOT_DIR / "episodes" / f"{ep_tag}_{render_mode}"
     script_path = out_dir / "script.json"
 
-    # 0. Analytics-Driven Growth Planner (updates strategy/daily_growth_plan.json & analytics_history.json)
-    growth_plan = build_incremental_growth_plan(PILOT_CATALOG)
+    # 0. Analytics-Driven Growth Planner (monitors ALL published videos & plans next topic dynamically)
+    growth_plan = build_incremental_growth_plan(PILOT_CATALOG, target_mode=render_mode)
 
     # 1. Script & retention audit (uses recommended_next_episode_id when episode_id is None)
     script = generate_episode_script(episode_id=episode_id, mode=render_mode, output_path=script_path)
@@ -113,7 +119,7 @@ def run_autopilot(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="KronoBrand Cloud Autopilot 24/7")
-    parser.add_argument("--mode", default="short", choices=["short", "long", "qa_only"])
+    parser.add_argument("--mode", default="short", choices=["short", "medium", "long", "qa_only"])
     parser.add_argument("--episode", default=None, help="ID de episodio específico (ej. 07)")
     parser.add_argument("--dry-run", action="store_true", help="No subir a YouTube ni marcar usado")
     parser.add_argument("--allow-publish", action="store_true", help="Requerido explícitamente tras aprobación manual de Christian")

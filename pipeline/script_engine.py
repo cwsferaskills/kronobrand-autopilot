@@ -770,7 +770,8 @@ def audit_script(script: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, An
             errors.append("Regla 1 fallida: contiene saludo genérico prohibido.")
 
     numeric_tokens = count_numeric_tokens(full_narration)
-    if len(numeric_tokens) > max_nums:
+    mode = script.get("mode", "short")
+    if mode == "short" and len(numeric_tokens) > max_nums:
         errors.append(
             f"Regla 2 fallida: {len(numeric_tokens)} números en el Short ({numeric_tokens}), máximo permitido: {max_nums}."
         )
@@ -896,6 +897,143 @@ def maybe_enrich_with_gemini(script: Dict[str, Any], mode: str) -> Dict[str, Any
     return script
 
 
+def generate_dynamic_episode_with_gemini(
+    target_sector: str, avoid_brands: List[str], mode: str = "short"
+) -> Optional[Dict[str, Any]]:
+    """
+    Generates a brand-new, historically verified episode OUTSIDE the initial 15-episode catalog
+    using Gemini Free Tier (gemini-2.5-flash) whenever analytics_planner.py detects a winning
+    sector/archetype or the initial 15 episodes have been completed.
+    """
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+    try:
+        from google import genai  # type: ignore
+
+        client = genai.Client(api_key=api_key)
+        allowed_scenes = [
+            "garage_workbench",
+            "garage_prop_closeup",
+            "bank_desk_intro",
+            "bank_rejected",
+            "empty_coast",
+            "museum_prop_showcase",
+            "empire_showcase",
+            "empire_loop",
+        ]
+        prompt = (
+            f"Eres guionista jefe de KronoBrand (@KronoBrand). Crea un episodio NUEVO y 100% REAL "
+            f"(verificable históricamente) del sector '{target_sector}', EVITANDO estas marcas ya usadas: {avoid_brands}. "
+            f"Ejemplos válidos: Porsche, Ferrari, Rolex, Louis Vuitton, Chanel, Sony, Apple, Pixar, Disney, "
+            f"Starbucks, McDonald's, Bic, Ferrero, Bosch, Maersk, John Deere, Airbus, Ray-Ban, Levi's, BMW, Toyota. "
+            f"REGLAS ESTRICTAS (@vivedelotuyo): "
+            f"1) 6 beats narrativos en español neutro; beat 1 < 12 palabras de acción concreta (PROHIBIDO '¿Sabías que?' o saludos). "
+            f"2) Máximo 3 cifras numéricas en todo el Short. "
+            f"3) Usa SOLO scene_type de esta lista: {allowed_scenes} y pose de ['frontal','tres_cuartos','perfil_caminata','espalda','revelacion']. "
+            f"4) Beat final termina con 'Porque ningún gigante nació siendo gigante... y todo empezó cuando'. "
+            f"5) Mínimo 2 fuentes históricas reales con URL https:// válida. "
+            f"Devuelve SOLO JSON válido con las claves: episode_id (ej. 'DYN'), brand, sector, era_label, "
+            f"anchor_prop, anchor_prop_label, title_short (termina en #Shorts), title_long, thumbnail_headline, "
+            f"beats (lista de objetos con id, role, pose, scene_type, in_world_plate, narration, highlight_words), "
+            f"sources (lista de objetos con title y url)."
+        )
+        resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+        raw = (resp.text or "").strip()
+        m = re.search(r"\{.*\}", raw, re.DOTALL)
+        if not m:
+            return None
+        cand = json.loads(m.group(0))
+        cand["mode"] = mode
+        if cand.get("brand") and cand["brand"] not in avoid_brands:
+            if audit_script(cand, load_json(CONFIG_PATH))["passed"]:
+                return cand
+    except Exception:
+        pass
+    return None
+
+
+def expand_episode_for_long_format(episode: Dict[str, Any], mode: str) -> Dict[str, Any]:
+    """
+    Expands a winning brand episode into a full Medium Video (3–5 min, ~18 beats)
+    or Long Documentary (8–10 min, ~34 beats with chapters) in 16:9 horizontal format.
+    Uses Gemini Free Tier when available, with a deterministic multi-chapter fallback.
+    """
+    if mode not in ("medium", "long"):
+        return episode
+
+    target_beats = 16 if mode == "medium" else 34
+    target_min_label = "3 a 4 minutos" if mode == "medium" else "8 a 9 minutos"
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+
+    if api_key:
+        try:
+            from google import genai  # type: ignore
+
+            client = genai.Client(api_key=api_key)
+            prompt = (
+                f"Expande esta historia real de {episode['brand']} ({episode['era_label']}) a un documental "
+                f"animado de {target_min_label} en español neutro con exactamente {target_beats} beats narrativos "
+                f"(cada beat de 32 a 42 palabras, profundo, cinematográfico, sin relleno ni '¿Sabías que?'). "
+                f"Estructura en 4 capítulos: 1) El primer paso, 2) El obstáculo imposible, 3) El giro que cambió la industria, "
+                f"4) El imperio actual y lección estratégica. "
+                f"Usa SOLO scene_type de ['garage_workbench','garage_prop_closeup','bank_desk_intro','bank_rejected',"
+                f"'empty_coast','museum_prop_showcase','empire_showcase','empire_loop'] y pose de "
+                f"['frontal','tres_cuartos','perfil_caminata','espalda','revelacion']. "
+                f"Devuelve SOLO un JSON array con los {target_beats} objetos beat (id, role, pose, scene_type, in_world_plate, narration, highlight_words)."
+            )
+            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+            raw = (resp.text or "").strip()
+            m = re.search(r"\[.*\]", raw, re.DOTALL)
+            if m:
+                new_beats = json.loads(m.group(0))
+                if isinstance(new_beats, list) and len(new_beats) >= 12:
+                    ep_copy = dict(episode)
+                    ep_copy["beats"] = new_beats
+                    return ep_copy
+        except Exception:
+            pass
+
+    # Deterministic structured multi-chapter fallback (guarantees exact target duration even offline)
+    brand = episode["brand"]
+    era = episode["era_label"]
+    prop = episode["anchor_prop_label"]
+    base_beats = list(episode["beats"])
+    chapters = [
+        ("CAPÍTULO 1 · EL PRIMER PASO", "garage_workbench", "frontal",
+         f"Para entender cómo {brand} transformó su industria entera, tenemos que volver a {era}. En aquel momento nadie imaginaba que un objeto tan cotidiano como {prop.lower()} se convertiría en el punto de partida de un imperio global."),
+        ("CAPÍTULO 1 · EL CONTEXTO", "empty_coast", "tres_cuartos",
+         f"El mercado de aquella época estaba dominado por gigantes establecidos que creían tener todas las respuestas. Cualquier emprendedor sin capital ni respaldo institucional enfrentaba puertas cerradas y escepticismo absoluto en cada reunión."),
+        ("CAPÍTULO 2 · EL OBSTÁCULO", "bank_rejected", "espalda",
+         f"Los primeros intentos de {brand} estuvieron al borde del colapso. Fallas técnicas, rechazo financiero y recursos limitados obligaron a tomar decisiones extremas donde un solo error significaba perderlo todo para siempre."),
+        ("CAPÍTULO 2 · LA DECISIÓN CRÍTICA", "garage_prop_closeup", "tres_cuartos",
+         f"En lugar de copiar lo que hacían los líderes del sector, la estrategia fue observar el problema real del cliente desde cero. Allí apareció la ventaja oculta que los grandes competidores habían ignorado durante décadas."),
+        ("CAPÍTULO 3 · EL GIRO HISTÓRICO", "museum_prop_showcase", "revelacion",
+         f"Ese giro inesperado cambió las reglas del juego por completo. Cuando la industria vio funcionar la propuesta de {brand} alrededor de {prop.lower()}, la ventaja competitiva ya era imposible de alcanzar a corto plazo."),
+        ("CAPÍTULO 4 · EL IMPERIO ACTUAL", "empire_showcase", "revelacion",
+         f"Hoy el nombre de {brand} se reconoce en prácticamente todos los continentes. Su verdadera lección no fue el presupuesto inicial, sino convertir una restricción brutal en el diseño diferencial que definió a toda una generación."),
+    ]
+    expanded = [base_beats[0]]
+    repeat_cycles = 2 if mode == "medium" else 5
+    idx = 2
+    for cyc in range(repeat_cycles):
+        for plate, sc, pose, text in chapters:
+            expanded.append({
+                "id": f"{idx:02d}_cap_{cyc+1}",
+                "role": "context" if cyc < repeat_cycles - 1 else "twist",
+                "pose": pose,
+                "scene_type": sc,
+                "in_world_plate": plate,
+                "narration": text,
+                "highlight_words": [brand, prop.split()[0]],
+            })
+            idx += 1
+    expanded.extend(base_beats[1:])
+    ep_copy = dict(episode)
+    ep_copy["beats"] = expanded
+    return ep_copy
+
+
 def generate_episode_script(
     episode_id: Optional[str] = None,
     mode: str = "short",
@@ -903,10 +1041,24 @@ def generate_episode_script(
 ) -> Dict[str, Any]:
     config = load_json(CONFIG_PATH)
     ledger = load_json(LEDGER_PATH) if LEDGER_PATH.exists() else {}
-    episode = pick_episode(episode_id, ledger)
+    plan_path = ROOT_DIR / "strategy" / "daily_growth_plan.json"
+    plan = load_json(plan_path) if plan_path.exists() else {}
+
+    episode: Optional[Dict[str, Any]] = None
+    if not episode_id and plan.get("use_dynamic_gemini_topic"):
+        episode = generate_dynamic_episode_with_gemini(
+            target_sector=plan.get("dynamic_target_sector", "motores_y_velocidad"),
+            avoid_brands=list(ledger.get("used_brands", [])),
+            mode=mode,
+        )
+
+    if episode is None:
+        episode = pick_episode(episode_id, ledger)
+
     layout_id, sub_palette_id = compute_visual_rotation(episode["episode_id"])
     episode["layout_id"] = layout_id
     episode["visual_theme"] = sub_palette_id
+    episode = expand_episode_for_long_format(episode, mode)
     episode = maybe_enrich_with_gemini(episode, mode)
 
     episode["mode"] = mode

@@ -193,9 +193,12 @@ def validate_episode(
                 errors.append(
                     f"Duración Short fuera de rango: {dur:.2f}s (rango {thresholds['short_min_seconds']}s–{thresholds['short_max_seconds']}s)."
                 )
+        elif mode == "medium":
+            if dur < 140.0 or dur > 420.0:
+                errors.append(f"Duración Video Mediano fuera de rango: {dur:.2f}s (rango 140s–420s).")
         else:
-            if dur < thresholds["long_min_seconds"]:
-                errors.append(f"Duración Largo insuficiente: {dur:.2f}s (mínimo {thresholds['long_min_seconds']}s).")
+            if dur < 360.0:
+                errors.append(f"Duración Documental Largo insuficiente: {dur:.2f}s (mínimo 360s).")
 
         if not probe.get("has_audio") or mean_db < thresholds["min_audio_mean_db"]:
             errors.append(
@@ -261,7 +264,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="KronoBrand QA Validator")
     parser.add_argument("--video", required=True, help="Ruta al archivo MP4")
     parser.add_argument("--script", default=None, help="Ruta opcional al JSON del guion")
-    parser.add_argument("--mode", default="short", choices=["short", "long"])
+    parser.add_argument("--mode", default="short", choices=["short", "medium", "long"])
     parser.add_argument("--report", default=None, help="Ruta JSON para guardar el reporte QA")
     args = parser.parse_args()
 

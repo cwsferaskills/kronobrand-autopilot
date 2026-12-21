@@ -252,6 +252,8 @@ def render_episode(
     mode = script.get("mode", "short")
     is_short = mode == "short"
     width, height = (1080, 1920) if is_short else (1920, 1080)
+    # Fast cloud rendering for 3-10 min 16:9 documentaries (6fps input -> 24fps H.264 output via FFmpeg)
+    effective_fps = fps if is_short else min(fps, 6)
 
     build_dir = output_dir / "build"
     frames_dir = build_dir / "frames"
@@ -290,9 +292,9 @@ def render_episode(
     }
 
     # 3. Render frame-by-frame sequence
-    total_frames = max(1, int(round(total_sec * fps)))
+    total_frames = max(1, int(round(total_sec * effective_fps)))
     for f_idx in range(total_frames):
-        t = f_idx / float(fps)
+        t = f_idx / float(effective_fps)
         # Locate active beat
         active_i = len(timings) - 1
         for i, (st, en) in enumerate(timings):
@@ -327,11 +329,13 @@ def render_episode(
                 ffmpeg_bin,
                 "-y",
                 "-framerate",
-                str(fps),
+                str(effective_fps),
                 "-i",
                 str(frames_dir / "frame_%06d.jpg"),
                 "-i",
                 str(master_wav),
+                "-r",
+                "24",
                 "-c:v",
                 "libx264",
                 "-pix_fmt",
@@ -360,7 +364,7 @@ def render_episode(
             output_mp4=final_mp4,
             width=width,
             height=height,
-            fps=fps,
+            fps=effective_fps,
         )
 
     # 5. Generate YouTube Thumbnail
