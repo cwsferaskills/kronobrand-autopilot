@@ -14,9 +14,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from analytics_planner import build_incremental_growth_plan
 from qa_validator import validate_episode
 from render_episode import render_episode
-from script_engine import LEDGER_PATH, ROOT_DIR, generate_episode_script, load_json, save_json
+from script_engine import LEDGER_PATH, PILOT_CATALOG, ROOT_DIR, generate_episode_script, load_json, save_json
 from upload_youtube import upload_to_youtube
 
 
@@ -59,7 +60,10 @@ def run_autopilot(
     out_dir = ROOT_DIR / "episodes" / f"{ep_tag}_{render_mode}"
     script_path = out_dir / "script.json"
 
-    # 1. Script & retention audit
+    # 0. Analytics-Driven Growth Planner (updates strategy/daily_growth_plan.json & analytics_history.json)
+    growth_plan = build_incremental_growth_plan(PILOT_CATALOG)
+
+    # 1. Script & retention audit (uses recommended_next_episode_id when episode_id is None)
     script = generate_episode_script(episode_id=episode_id, mode=render_mode, output_path=script_path)
 
     # 2. Render MP4 + Thumbnail
@@ -94,6 +98,8 @@ def run_autopilot(
         "status": "SUCCESS",
         "episode_id": script["episode_id"],
         "brand": script["brand"],
+        "sector": script["sector"],
+        "strategy_mode": growth_plan.get("strategy_mode"),
         "mode": mode,
         "video_path": meta["video_path"],
         "thumbnail_path": meta["thumbnail_path"],

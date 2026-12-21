@@ -487,6 +487,238 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
             },
         ],
     },
+    {
+        "episode_id": "02",
+        "brand": "Mercedes-Benz",
+        "sector": "motores_y_velocidad",
+        "era_label": "1959 · SINDELFINGEN, ALEMANIA",
+        "anchor_prop": "crumple_zone",
+        "anchor_prop_label": "AUTO CONTRA MURO 1959",
+        "title_short": "El ingeniero que estrelló un Mercedes nuevo a propósito #Shorts",
+        "title_long": "Mercedes-Benz: Cómo estrellar un auto nuevo salvó millones de vidas",
+        "thumbnail_headline": "CHOCÓ PARA SALVAR.",
+        "visual_theme": "estudio_blueprint",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "ALEMANIA · 1959", "narration": "Un ingeniero de Mercedes estrelló un sedán nuevo contra cemento.", "highlight_words": ["Mercedes", "estrelló", "cemento"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "garage_prop_closeup", "in_world_plate": "MITO DEL ACERO", "narration": "En esa época todos creían que un auto más rígido era más seguro.", "highlight_words": ["rígido", "seguro"]},
+            {"id": "03_obstaculo", "role": "context", "pose": "espalda", "scene_type": "bank_rejected", "in_world_plate": "ENERGÍA DEL IMPACTO", "narration": "Béla Barényi demostró lo contrario: si el metal no se deforma, el golpe destruye a los pasajeros.", "highlight_words": ["deforma", "golpe", "pasajeros"]},
+            {"id": "04_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "CARROCERÍA DEFORMABLE", "narration": "Diseñó un frente que se arruga absorbiendo el choque mientras la cabina permanece intacta.", "highlight_words": ["arruga", "cabina", "intacta"]},
+            {"id": "05_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "ESTÁNDAR MUNDIAL", "narration": "Ese choque controlado marcó el estándar de seguridad que salvó millones de vidas.", "highlight_words": ["seguridad", "millones", "vidas"]},
+            {"id": "06_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "MERCEDES · KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo empezó cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "Mercedes-Benz Group — Béla Barényi & the Crumple Zone (1959)", "url": "https://group.mercedes-benz.com/company/tradition/company-history/"},
+            {"title": "Automotive Hall of Fame — Béla Barényi", "url": "https://www.automotivehalloffame.org/honoree/bela-barenyi/"},
+        ],
+    },
+    {
+        "episode_id": "03",
+        "brand": "Audi",
+        "sector": "motores_y_velocidad",
+        "era_label": "1909 · ZWICKAU, ALEMANIA",
+        "anchor_prop": "four_rings",
+        "anchor_prop_label": "CUATRO AROS METÁLICOS",
+        "title_short": "Le prohibieron usar su apellido y creó Audi #Shorts",
+        "title_long": "Audi: La venganza en latín detrás de los cuatro aros",
+        "thumbnail_headline": "SIN APELLIDO. AUDI.",
+        "visual_theme": "atardecer_portuario",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "bank_rejected", "in_world_plate": "ALEMANIA · 1909", "narration": "A August Horch lo sacaron de su propia empresa.", "highlight_words": ["Horch", "sacaron", "empresa"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "bank_rejected", "in_world_plate": "PROHIBICIÓN LEGAL", "narration": "Sus ex socios ganaron una demanda y le prohibieron volver a usar su apellido en autos.", "highlight_words": ["demanda", "prohibieron", "apellido"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "HORCH = AUDI", "narration": "Durante una reunión, el hijo de un socio propuso traducir Horch —que significa escucha— al latín: Audi.", "highlight_words": ["escucha", "latín", "Audi"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "AUTO UNION · 4 AROS", "narration": "Años después unió a cuatro rivales alemanes bajo un solo emblema: los famosos cuatro aros.", "highlight_words": ["cuatro", "rivales", "aros"]},
+            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "AUDI · KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo nació cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "Audi MediaCenter — History of the Four Rings & August Horch", "url": "https://www.audi-mediacenter.com/en/history"},
+            {"title": "Encyclopaedia Britannica — Audi AG", "url": "https://www.britannica.com/money/Audi-AG"},
+        ],
+    },
+    {
+        "episode_id": "05",
+        "brand": "Adidas vs Puma",
+        "sector": "moda_calzado_y_lujo",
+        "era_label": "1948 · HERZOGENAURACH",
+        "anchor_prop": "split_factory",
+        "anchor_prop_label": "FÁBRICA DIVIDIDA",
+        "title_short": "Dos hermanos dividieron un pueblo y crearon Adidas y Puma #Shorts",
+        "title_long": "Adidas vs Puma: La guerra familiar que partió un pueblo en dos",
+        "thumbnail_headline": "DOS HERMANOS. GUERRA.",
+        "visual_theme": "boveda_obsidiana",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "ALEMANIA · 1948", "narration": "Dos hermanos alemanes partieron una sola fábrica en dos rivales.", "highlight_words": ["hermanos", "partieron", "rivales"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "garage_prop_closeup", "in_world_plate": "HERMANOS DASSLER", "narration": "Adi y Rudolf Dassler fabricaban zapatos deportivos juntos hasta que una pelea los separó para siempre.", "highlight_words": ["Dassler", "pelea", "separó"]},
+            {"id": "03_obstaculo", "role": "context", "pose": "espalda", "scene_type": "bank_rejected", "in_world_plate": "PUEBLO DIVIDIDO", "narration": "Cada uno levantó su planta al otro lado del río; hasta sus empleados tenían prohibido hablarse.", "highlight_words": ["río", "prohibido", "hablarse"]},
+            {"id": "04_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "ADIDAS VS PUMA", "narration": "Adi unió su apodo y apellido en Adidas; Rudolf fundó Puma para competirle en cada estadio.", "highlight_words": ["Adidas", "Puma", "estadio"]},
+            {"id": "05_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "RIVALIDAD MUNDIAL", "narration": "Aquella disputa familiar creó la rivalidad deportiva más feroz de todo el siglo.", "highlight_words": ["rivalidad", "deportiva", "feroz"]},
+            {"id": "06_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo estalló cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "Adidas Group — History & Founding (1949)", "url": "https://www.adidas-group.com/en/about/history/"},
+            {"title": "PUMA Corporate — History of Rudolf Dassler", "url": "https://about.puma.com/en/this-is-puma/history"},
+        ],
+    },
+    {
+        "episode_id": "06",
+        "brand": "Zara",
+        "sector": "moda_calzado_y_lujo",
+        "era_label": "1975 · LA CORUÑA, ESPAÑA",
+        "anchor_prop": "store_letters",
+        "anchor_prop_label": "LETRERO ZORBA → ZARA",
+        "title_short": "Un bar en Galicia obligó a cambiar el nombre de Zara #Shorts",
+        "title_long": "Zara: El accidente en un letrero que dio nombre al imperio Inditex",
+        "thumbnail_headline": "NO ERA ZARA.",
+        "visual_theme": "archivo_pergamino",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "GALICIA · 1975", "narration": "Amancio abrió su primera tienda con un nombre ya ocupado.", "highlight_words": ["Amancio", "primera", "tienda"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "bank_rejected", "in_world_plate": "ZORBA · EL BAR", "narration": "Quería llamarla Zorba por su película favorita, pero un bar vecino ya tenía ese registro.", "highlight_words": ["Zorba", "bar", "registro"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "LETRAS DEL MOLDE", "narration": "Como ya había encargado los moldes de las letras, reordenó las que tenía disponibles hasta formar Zara.", "highlight_words": ["moldes", "reordenó", "Zara"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO INDITEX", "narration": "Ese ahorro de último minuto bautizó a la mayor cadena de moda rápida del planeta.", "highlight_words": ["moda", "planeta"]},
+            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "ZARA · KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo empezó cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "Inditex Official — History of Zara (1975)", "url": "https://www.inditex.com/itxcomweb/en/group/history"},
+            {"title": "Encyclopaedia Britannica — Zara & Amancio Ortega", "url": "https://www.britannica.com/money/Zara-clothing-company"},
+        ],
+    },
+    {
+        "episode_id": "08",
+        "brand": "Caterpillar",
+        "sector": "industria_cielo_y_mar",
+        "era_label": "1904 · CALIFORNIA, EE.UU.",
+        "anchor_prop": "wooden_tracks",
+        "anchor_prop_label": "ORUGAS DE MADERA",
+        "title_short": "El barro de California inventó a Caterpillar #Shorts",
+        "title_long": "Caterpillar: Cómo unos tablones con cadena conquistaron el barro",
+        "thumbnail_headline": "BARRO Y ORUGAS.",
+        "visual_theme": "amanecer_ambar",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "empty_coast", "in_world_plate": "CALIFORNIA · 1904", "narration": "Los tractores de vapor se hundían enteros en el barro.", "highlight_words": ["tractores", "hundían", "barro"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "garage_workbench", "in_world_plate": "RUEDAS GIGANTES", "narration": "Benjamin Holt intentó ponerles ruedas gigantescas, pero seguían atascándose en las fincas blandas.", "highlight_words": ["ruedas", "atascándose"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "CADENA DE TABLONES", "narration": "Reemplazó las ruedas por tablones de madera unidos en cadena; al verlo avanzar, alguien gritó: parece una oruga.", "highlight_words": ["tablones", "cadena", "oruga"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "CATERPILLAR GLOBAL", "narration": "Holt registró ese apodo y levantó el imperio de maquinaria pesada más famoso del mundo.", "highlight_words": ["apodo", "maquinaria", "mundo"]},
+            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "CAT · KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo arrancó cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "Caterpillar Inc. — Heritage & Benjamin Holt (1904)", "url": "https://www.caterpillar.com/en/company/history.html"},
+            {"title": "Encyclopaedia Britannica — Caterpillar Inc.", "url": "https://www.britannica.com/money/Caterpillar-Inc"},
+        ],
+    },
+    {
+        "episode_id": "09",
+        "brand": "Boeing",
+        "sector": "industria_cielo_y_mar",
+        "era_label": "1916 · SEATTLE, EE.UU.",
+        "anchor_prop": "spruce_wing",
+        "anchor_prop_label": "ALAS DE ABETO Y LINO",
+        "title_short": "Un maderero construyó Boeing en un cobertizo rojo #Shorts",
+        "title_long": "Boeing: Del cobertizo rojo de madera a dominar los cielos",
+        "thumbnail_headline": "ALAS DE MADERA.",
+        "visual_theme": "estudio_blueprint",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "empty_coast", "in_world_plate": "SEATTLE · 1916", "narration": "Un empresario maderero probó un hidroavión y prometió superarlo.", "highlight_words": ["maderero", "hidroavión", "superarlo"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "garage_workbench", "in_world_plate": "EL COBERTIZO ROJO", "narration": "William Boeing compró un pequeño cobertizo rojo junto al agua y usó madera de abeto y tela de lino.", "highlight_words": ["cobertizo", "madera", "lino"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "PRIMER VUELO B&W", "narration": "Junto a un ingeniero naval construyó su primer avión desde cero cuando casi nadie confiaba en volar.", "highlight_words": ["primer", "avión", "volar"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO BOEING", "narration": "Aquel taller artesanal junto al río levantó los cimientos de la aviación comercial moderna.", "highlight_words": ["aviación", "comercial", "moderna"]},
+            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "BOEING · KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo despegó cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "Boeing — History & The Red Barn (1916)", "url": "https://www.boeing.com/history"},
+            {"title": "Museum of Flight — William Boeing & Red Barn", "url": "https://www.museumofflight.org/exhibits-and-events/exhibits/red-barn"},
+        ],
+    },
+    {
+        "episode_id": "11",
+        "brand": "LEGO",
+        "sector": "entretenimiento_y_tecnologia",
+        "era_label": "1932 · BILLUND, DINAMARCA",
+        "anchor_prop": "wooden_duck",
+        "anchor_prop_label": "PATO DE MADERA",
+        "title_short": "Un incendio destruyó su taller y así nació LEGO #Shorts",
+        "title_long": "LEGO: Del pato de madera al ladrillo que conquistó el mundo",
+        "thumbnail_headline": "CENIZAS Y LADRILLOS.",
+        "visual_theme": "archivo_pergamino",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "DINAMARCA · 1932", "narration": "Un carpintero danés perdió su taller y talló juguetes.", "highlight_words": ["carpintero", "taller", "juguetes"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "bank_rejected", "in_world_plate": "TRES INCENDIOS", "narration": "Ole Kirk Christiansen sufrió incendios y la Gran Depresión, pero se negó a bajar la calidad.", "highlight_words": ["incendios", "calidad"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "LEG GODT · JUGAR BIEN", "narration": "Unió dos palabras danesas —leg godt, jugar bien— y apostó todo al ladrillo plástico encajable.", "highlight_words": ["jugar", "bien", "ladrillo"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO LEGO", "narration": "Cada pieza fabricada hace décadas sigue encajando hoy con las nuevas en todo el planeta.", "highlight_words": ["encajando", "planeta"]},
+            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "LEGO · KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo empezó cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "LEGO Group — The LEGO History (Founded 1932)", "url": "https://www.lego.com/en-us/history"},
+            {"title": "Encyclopaedia Britannica — LEGO Group", "url": "https://www.britannica.com/money/LEGO"},
+        ],
+    },
+    {
+        "episode_id": "12",
+        "brand": "Netflix",
+        "sector": "entretenimiento_y_tecnologia",
+        "era_label": "1997 · CALIFORNIA, EE.UU.",
+        "anchor_prop": "red_envelope",
+        "anchor_prop_label": "SOBRE ROJO DE CORREO",
+        "title_short": "Un sobre rojo por correo destruyó a Blockbuster #Shorts",
+        "title_long": "Netflix: Cómo un simple sobre rojo cambió el cine para siempre",
+        "thumbnail_headline": "SIN MULTAS. NETFLIX.",
+        "visual_theme": "boveda_obsidiana",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "bank_desk_intro", "in_world_plate": "CALIFORNIA · 1997", "narration": "Dos emprendedores enviaron un disco por correo para probar algo.", "highlight_words": ["disco", "correo", "probar"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "bank_rejected", "in_world_plate": "MULTAS DE ALQUILER", "narration": "Todos odiaban pagar recargos por devolver tarde una película; Blockbuster incluso rechazó comprarlos.", "highlight_words": ["recargos", "Blockbuster", "rechazó"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "SUSCRIPCIÓN SIN MULTAS", "narration": "Eliminaron las multas con sobres rojos por correo y años después dieron el salto al streaming directo.", "highlight_words": ["sobres", "rojos", "streaming"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO NETFLIX", "narration": "Un simple sobre postal terminó reemplazando las tiendas físicas de video en todo el mundo.", "highlight_words": ["reemplazando", "mundo"]},
+            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "NETFLIX · KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo cambió cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "Netflix About — Company History (1997)", "url": "https://about.netflix.com/en"},
+            {"title": "Encyclopaedia Britannica — Netflix Inc.", "url": "https://www.britannica.com/money/Netflix-Inc"},
+        ],
+    },
+    {
+        "episode_id": "13",
+        "brand": "Coca-Cola",
+        "sector": "imperios_de_consumo",
+        "era_label": "1886 · ATLANTA, EE.UU.",
+        "anchor_prop": "pharmacy_glass",
+        "anchor_prop_label": "VASO DE FARMACIA 1886",
+        "title_short": "El primer año Coca-Cola vendía apenas nueve vasos al día #Shorts",
+        "title_long": "Coca-Cola: Del jarabe de farmacia al icono más reconocido del planeta",
+        "thumbnail_headline": "9 VASOS AL DÍA.",
+        "visual_theme": "amanecer_ambar",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "ATLANTA · 1886", "narration": "Un farmacéutico en Atlanta preparó un jarabe contra jaquecas.", "highlight_words": ["farmacéutico", "Atlanta", "jarabe"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "bank_rejected", "in_world_plate": "PRIMER AÑO LENTO", "narration": "Durante su primer año vendía apenas nueve vasos diarios en una pequeña fuente de soda.", "highlight_words": ["nueve", "vasos", "diarios"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "LOGO MANUSCRITO", "narration": "Su contador sugirió el nombre y dibujó a mano la tipografía cursiva que jamás ha cambiado.", "highlight_words": ["contador", "cursiva", "cambiado"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "COCA-COLA GLOBAL", "narration": "Un jarabe modesto de esquina se convirtió en la bebida más reconocida de todo el planeta.", "highlight_words": ["bebida", "reconocida", "planeta"]},
+            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo empezó cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "The Coca-Cola Company — History (Founded 1886)", "url": "https://www.coca-colacompany.com/about-us/history"},
+            {"title": "Encyclopaedia Britannica — The Coca-Cola Company", "url": "https://www.britannica.com/money/The-Coca-Cola-Company"},
+        ],
+    },
+    {
+        "episode_id": "14",
+        "brand": "Red Bull",
+        "sector": "imperios_de_consumo",
+        "era_label": "1984 · BANGKOK / AUSTRIA",
+        "anchor_prop": "thai_bottle",
+        "anchor_prop_label": "FRASCO TAILANDÉS",
+        "title_short": "El truco de la basura que hizo viral a Red Bull #Shorts",
+        "title_long": "Red Bull: De un tónico en Bangkok al rey del marketing mundial",
+        "thumbnail_headline": "LATAS EN BASURA.",
+        "visual_theme": "atardecer_portuario",
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "bank_desk_intro", "in_world_plate": "BANGKOK · 1984", "narration": "Dietrich probó un tónico tailandés contra el jet lag.", "highlight_words": ["Dietrich", "tónico", "tailandés"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "bank_rejected", "in_world_plate": "NADIE LA CONOCÍA", "narration": "Al llevarla a Europa los estudios de mercado dijeron que el sabor no le gustaría a nadie.", "highlight_words": ["Europa", "sabor", "nadie"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "MARKETING DE GUERRILLA", "narration": "En lugar de rendirse, llenaron basureros fuera de clubes en Londres con latas vacías para simular moda.", "highlight_words": ["basureros", "Londres", "latas"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO RED BULL", "narration": "Todos quisieron probar la bebida misteriosa y nació la categoría energética más rentable del mundo.", "highlight_words": ["bebida", "energética", "mundo"]},
+            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "RED BULL · KRONOBRAND", "narration": "Porque ningún gigante nació siendo gigante... y todo despegó cuando", "highlight_words": ["ningún", "gigante"]},
+        ],
+        "sources": [
+            {"title": "Red Bull Company — History & Founding (1987)", "url": "https://www.redbull.com/int-en/energydrink/company-profile"},
+            {"title": "Encyclopaedia Britannica — Red Bull GmbH", "url": "https://www.britannica.com/money/Red-Bull-GmbH"},
+        ],
+    },
 ]
 
 
@@ -605,6 +837,23 @@ def pick_episode(episode_id: Optional[str], ledger: Dict[str, Any]) -> Dict[str,
             if item["episode_id"] == norm:
                 return dict(item)
         raise ValueError(f"Episodio {episode_id} no encontrado en el catálogo piloto.")
+
+    # Prefer recommendation from analytics_planner.py (strategy/daily_growth_plan.json)
+    plan_path = ROOT_DIR / "strategy" / "daily_growth_plan.json"
+    if plan_path.exists():
+        try:
+            plan = load_json(plan_path)
+            rec_id = str(plan.get("recommended_next_episode_id", "")).zfill(2)
+            used = set(ledger.get("used_brands", []))
+            for item in PILOT_CATALOG:
+                if item["episode_id"] == rec_id and item["brand"] not in used:
+                    chosen = dict(item)
+                    layout_id, sub_palette_id = compute_visual_rotation(chosen["episode_id"])
+                    chosen["layout_id"] = layout_id
+                    chosen["visual_theme"] = sub_palette_id
+                    return chosen
+        except Exception:
+            pass
 
     used = set(ledger.get("used_brands", []))
     last_sector = ledger.get("last_sector", "")
