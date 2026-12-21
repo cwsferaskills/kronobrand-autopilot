@@ -1,20 +1,23 @@
 {
   "updated_at": "2026-12-21",
   "used_brands": [
-    "Hyundai"
+    "Hyundai",
+    "Lamborghini"
   ],
   "used_titles": [
-    "El billete arrugado que creó un imperio naval #Shorts"
+    "El billete arrugado que creó un imperio naval #Shorts",
+    "El embrague roto que hizo nacer a Lamborghini #Shorts"
   ],
   "used_urls": [
     "https://www.youtube.com/watch?v=FtG3Akk1rz0",
     "https://www.youtube.com/watch?v=SATJ8L3y59Q",
-    "https://www.youtube.com/watch?v=5_w6GzSEgTM"
+    "https://www.youtube.com/watch?v=5_w6GzSEgTM",
+    "https://www.youtube.com/watch?v=kSMxrSgIOZk"
   ],
-  "last_sector": "industria_cielo_y_mar",
-  "last_layout": "atardecer_portuario",
+  "last_sector": "motores_y_velocidad",
+  "last_layout": "amanecer_ambar",
   "series_counters": {
-    "motores_y_velocidad": 0,
+    "motores_y_velocidad": 1,
     "moda_calzado_y_lujo": 0,
     "industria_cielo_y_mar": 3,
     "entretenimiento_y_tecnologia": 0,

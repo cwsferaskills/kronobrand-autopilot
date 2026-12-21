@@ -1,0 +1,45 @@
+{
+  "snapshots": [
+    {
+      "timestamp_utc": "2026-12-21T03:44:54.976374+00:00",
+      "published_count": 3,
+      "avg_viral_score": 160.67,
+      "sector_avg_scores": {
+        "industria_cielo_y_mar": 160.67
+      },
+      "videos": [
+        {
+          "video_id": "FtG3Akk1rz0",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Hyundai",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 0
+        },
+        {
+          "video_id": "SATJ8L3y59Q",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Unknown",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 0
+        },
+        {
+          "video_id": "5_w6GzSEgTM",
+          "views": 482,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Unknown",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 482
+        }
+      ]
+    }
+  ],
+  "updated_at": "2026-12-21T03:44:54.976374+00:00"
+}
