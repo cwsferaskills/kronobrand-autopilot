@@ -124,31 +124,52 @@ def analyze_frame_luminance(frame_path: Path) -> Tuple[float, float, float]:
 
 def audit_scene_text_alignment(script_data: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Verifies 1-to-1 semantic synchronization between each beat's narration/captions
-    and its assigned visual scene_type so props never appear on the wrong scene.
+    Verifies 1-to-1 semantic synchronization, brand-specific prop uniqueness (anti-template),
+    and complete modern-day conclusion (forbids dangling unfinished endings).
     """
     mismatches: List[str] = []
+    brand = script_data.get("brand", "").lower()
     scene_rules = [
         ("barco tortuga", {"turtle_ship_museum", "turtle_ship_cutaway"}),
         ("500 won", {"banknote_500_table", "bank_desk_intro", "banknote_closeup_desk"}),
         ("billete", {"banknote_500_table", "bank_desk_intro", "banknote_closeup_desk"}),
+        ("embrague", {"italian_garage_clutch"}),
+        ("doce cilindros", {"v12_blueprint_design"}),
+        ("waflera", {"kitchen_waffle_1971"}),
         ("rechazaron", {"bank_rejected"}),
         ("playa vacía", {"empty_coast", "empty_coast_blueprint"}),
         ("mayor astillero", {"shipyard_approved", "shipyard_empire"}),
     ]
+    beats = script_data.get("beats", [])
     beats_checked = []
-    for beat in script_data.get("beats", []):
+    distinct_scenes = set()
+    for beat in beats:
         txt = beat.get("narration", "").lower()
         sc = beat.get("scene_type", "")
+        distinct_scenes.add(sc)
         beats_checked.append({"id": beat.get("id"), "scene_type": sc, "narration": beat.get("narration")})
         for kw, allowed in scene_rules:
             if kw in txt and sc not in allowed:
                 mismatches.append(
                     f"Beat '{beat.get('id')}' menciona '{kw}' pero usa escena '{sc}' (esperado: {sorted(allowed)})."
                 )
+        # Anti-template cross-brand leak check: never use Hyundai scenes in non-Hyundai episodes
+        if brand != "hyundai" and sc in {"banknote_500_table", "turtle_ship_museum", "shipyard_approved"}:
+            mismatches.append(f"Fuga de plantilla: escena exclusiva de Hyundai '{sc}' usada en '{script_data.get('brand')}'.")
+
+    if len(distinct_scenes) < 3:
+        mismatches.append(f"Escasa variedad visual: solo {len(distinct_scenes)} escenarios distintos (mínimo 3).")
+
+    # Complete modern-day conclusion check (forbid dangling unfinished endings like '...cuando')
+    if beats:
+        last_txt = beats[-1].get("narration", "").strip().lower()
+        if last_txt.endswith("cuando") or last_txt.endswith("..."):
+            mismatches.append(f"Cierre inconcluso prohibido en último beat: '{beats[-1].get('narration')}'.")
+
     return {
         "passed": len(mismatches) == 0,
         "beats_count": len(beats_checked),
+        "distinct_scenes": len(distinct_scenes),
         "mismatches": mismatches,
         "beat_scene_map": beats_checked,
     }
