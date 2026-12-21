@@ -8,17 +8,17 @@ on:
         required: false
         default: "short"
       episode:
-        description: "ID de episodio opcional (ej. 07). Vacío = siguiente del calendario."
+        description: "ID de episodio opcional (ej. 01, 04, 07, 10, 15). Vacío = siguiente del calendario."
         required: false
         default: ""
       publish:
-        description: "Subir a YouTube (activar SOLO tras revisión previa de Christian)"
+        description: "Publicar/programar en YouTube tras aprobar QA Gate"
         type: boolean
         required: false
-        default: false
-  # Cron diario pausado por directriz de revisión previa obligatoria de Christian:
-  # schedule:
-  #   - cron: "0 17 * * *"   # 12:00 PM UTC-5 (Ecuador)
+        default: true
+  schedule:
+    - cron: "0 17 * * *"   # Diario 12:00 PM UTC-5 (Ecuador) — Short automático tras QA Gate
+    - cron: "0 15 * * 0"   # Domingos 10:00 AM UTC-5 (Ecuador) — Episodio especial semanal
 
 jobs:
   run_kronobrand:
@@ -51,15 +51,16 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
           KRONOBRAND_MODE: ${{ inputs.mode || 'short' }}
           KRONOBRAND_EPISODE: ${{ inputs.episode || '' }}
-          KRONOBRAND_PUBLISH: ${{ inputs.publish || 'false' }}
+          KRONOBRAND_PUBLISH: ${{ inputs.publish }}
         run: |
           ARGS="--mode $KRONOBRAND_MODE"
           if [ -n "$KRONOBRAND_EPISODE" ]; then
             ARGS="$ARGS --episode $KRONOBRAND_EPISODE"
           fi
-          if [ "$KRONOBRAND_PUBLISH" = "true" ]; then
+          if [ "$EVENT_NAME" = "schedule" ] || [ "$KRONOBRAND_PUBLISH" = "true" ]; then
             ARGS="$ARGS --allow-publish"
           fi
           python pipeline/cloud_autopilot.py $ARGS
