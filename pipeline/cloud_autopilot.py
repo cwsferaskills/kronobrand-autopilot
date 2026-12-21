@@ -52,6 +52,7 @@ def run_autopilot(
     episode_id: str | None = None,
     dry_run: bool = False,
     fps: int = 24,
+    allow_publish: bool = False,
 ) -> dict:
     render_mode = "short" if mode == "qa_only" else mode
     ep_tag = f"ep{episode_id.zfill(2)}" if episode_id else datetime.now(timezone.utc).strftime("auto_%Y%m%d")
@@ -71,15 +72,19 @@ def run_autopilot(
         mode=render_mode,
         report_path=out_dir / "qa_report.json",
     )
+    # Limpiar carpeta temporal build/ tras QA para mantener Google Drive depurado
+    import shutil
+    shutil.rmtree(out_dir / "build", ignore_errors=True)
     if not qa_report["passed"]:
         raise RuntimeError(f"QA Gate FALLIDO: {qa_report['errors']}")
 
-    # 4. Scheduled Upload (skipped on qa_only or dry_run)
+    # 4. Regla de aprobación previa de Christian: NUNCA subir ni publicar automáticamente
+    # sin el flag explícito --allow-publish tras revisión humana.
     upload_res = upload_to_youtube(
         video_path=Path(meta["video_path"]),
         script_path=script_path,
         thumbnail_path=Path(meta["thumbnail_path"]),
-        dry_run=(dry_run or mode == "qa_only"),
+        dry_run=(dry_run or mode == "qa_only" or not allow_publish),
     )
 
     if upload_res.get("uploaded"):
@@ -105,6 +110,7 @@ def main() -> None:
     parser.add_argument("--mode", default="short", choices=["short", "long", "qa_only"])
     parser.add_argument("--episode", default=None, help="ID de episodio específico (ej. 07)")
     parser.add_argument("--dry-run", action="store_true", help="No subir a YouTube ni marcar usado")
+    parser.add_argument("--allow-publish", action="store_true", help="Requerido explícitamente tras aprobación manual de Christian")
     parser.add_argument("--fps", type=int, default=24)
     args = parser.parse_args()
 
@@ -114,6 +120,7 @@ def main() -> None:
             episode_id=args.episode,
             dry_run=args.dry_run,
             fps=args.fps,
+            allow_publish=args.allow_publish,
         )
         print(json.dumps(summary, indent=2, ensure_ascii=False))
     except Exception as exc:

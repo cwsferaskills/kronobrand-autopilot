@@ -122,6 +122,38 @@ def analyze_frame_luminance(frame_path: Path) -> Tuple[float, float, float]:
     return overexposed, dark, mean_lum
 
 
+def audit_scene_text_alignment(script_data: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Verifies 1-to-1 semantic synchronization between each beat's narration/captions
+    and its assigned visual scene_type so props never appear on the wrong scene.
+    """
+    mismatches: List[str] = []
+    scene_rules = [
+        ("barco tortuga", {"turtle_ship_museum", "turtle_ship_cutaway"}),
+        ("500 won", {"banknote_500_table", "bank_desk_intro", "banknote_closeup_desk"}),
+        ("billete", {"banknote_500_table", "bank_desk_intro", "banknote_closeup_desk"}),
+        ("rechazaron", {"bank_rejected"}),
+        ("playa vacía", {"empty_coast", "empty_coast_blueprint"}),
+        ("mayor astillero", {"shipyard_approved", "shipyard_empire"}),
+    ]
+    beats_checked = []
+    for beat in script_data.get("beats", []):
+        txt = beat.get("narration", "").lower()
+        sc = beat.get("scene_type", "")
+        beats_checked.append({"id": beat.get("id"), "scene_type": sc, "narration": beat.get("narration")})
+        for kw, allowed in scene_rules:
+            if kw in txt and sc not in allowed:
+                mismatches.append(
+                    f"Beat '{beat.get('id')}' menciona '{kw}' pero usa escena '{sc}' (esperado: {sorted(allowed)})."
+                )
+    return {
+        "passed": len(mismatches) == 0,
+        "beats_count": len(beats_checked),
+        "mismatches": mismatches,
+        "beat_scene_map": beats_checked,
+    }
+
+
 def validate_episode(
     video_path: Path,
     script_path: Path | None = None,
@@ -194,11 +226,15 @@ def validate_episode(
             errors.append("No se pudieron extraer fotogramas para auto-inspección visual.")
 
     script_audit = None
+    scene_sync_audit = None
     if script_path and script_path.exists():
         script_data = load_json(script_path)
         script_audit = audit_script(script_data, config)
         if not script_audit["passed"]:
             errors.extend(script_audit["errors"])
+        scene_sync_audit = audit_scene_text_alignment(script_data)
+        if not scene_sync_audit["passed"]:
+            errors.extend(scene_sync_audit["mismatches"])
 
     report = {
         "passed": len(errors) == 0,
@@ -210,6 +246,7 @@ def validate_episode(
         "audio_mean_db": round(mean_db, 2),
         "frames_inspected": frame_metrics,
         "script_audit": script_audit,
+        "scene_sync_audit": scene_sync_audit,
         "errors": errors,
     }
 

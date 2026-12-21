@@ -313,14 +313,18 @@ def _draw_banknote_500_won(
     draw.rounded_rectangle([x0, y0, x1, y1], radius=16, fill=(236, 224, 196, 255), outline=(24, 30, 42, 255), width=6)
     draw.rounded_rectangle([x0 + 16, y0 + 16, x1 - 16, y1 - 16], radius=10, outline=(138, 102, 54, 255), width=3)
 
-    f_big = load_font("display", max(36, int(bh * 0.28)))
-    f_mono = load_font("mono", max(20, int(bh * 0.11)))
-    draw.text((x0 + 30, y0 + 22), "500", font=f_big, fill=(32, 46, 72, 255))
-    draw.text((x1 - int(bw * 0.30), y1 - int(bh * 0.24)), "500 WON", font=f_mono, fill=(148, 72, 18, 255))
-    draw.text((x0 + 30, y1 - int(bh * 0.21)), "BANK OF KOREA · 1973", font=f_mono, fill=(68, 76, 90, 255))
+    f_big = load_font("display", max(28, int(bh * 0.24)))
+    f_mono = load_font("mono", max(16, int(bh * 0.095)))
+    draw.text((x0 + 26, y0 + 18), "500", font=f_big, fill=(32, 46, 72, 255))
+    w_txt = "500 WON"
+    wb = draw.textbbox((0, 0), w_txt, font=f_mono)
+    draw.text((x1 - (wb[2] - wb[0]) - 26, y0 + 24), w_txt, font=f_mono, fill=(148, 72, 18, 255))
+    b_txt = "BANK OF KOREA · 1973"
+    bb = draw.textbbox((0, 0), b_txt, font=f_mono)
+    draw.text((cx - (bb[2] - bb[0]) // 2, y1 - (bb[3] - bb[1]) - 22), b_txt, font=f_mono, fill=(68, 76, 90, 255))
 
-    # Central engraved oval with Geobukseon turtle ship
-    erx, ery = int(bw * 0.23), int(bh * 0.30)
+    # Central engraved oval with Geobukseon turtle ship (cleanly spaced away from text)
+    erx, ery = int(bw * 0.20), int(bh * 0.25)
     draw.ellipse([cx - erx, cy - ery + tilt_px, cx + erx, cy + ery + tilt_px], fill=(214, 198, 168, 255), outline=(36, 52, 76, 255), width=4)
     # Turtle ship silhouette inside note
     draw.polygon(
@@ -472,11 +476,19 @@ def _draw_viral_captions(
 
 
 def create_themed_backdrop(width: int, height: int, theme: str, scene_type: str) -> Image.Image:
-    """Creates full-bleed 3D room backdrop per scene_type (no HUD boxes)."""
+    """Creates full-bleed 3D room backdrop per exact 1-to-1 scene_type (no HUD boxes)."""
     mapping = {
+        "bank_desk_intro": ("london_bank", "LONDRES · 1973"),
+        "banknote_closeup_desk": ("london_bank", "LONDRES · 1973"),
         "bank_boardroom": ("london_bank", "LONDRES · 1973"),
-        "empty_coast_blueprint": ("ulsan_coast", "ULSAN · COREA 1973"),
-        "turtle_ship_cutaway": ("museum_cream", "GEOBUKSEON · 500 WON"),
+        "empty_coast": ("ulsan_coast", "ULSAN · PLAYA VACÍA"),
+        "empty_coast_blueprint": ("ulsan_coast", "ULSAN · PLAYA VACÍA"),
+        "bank_rejected": ("london_bank", "BANCOS DE LONDRES"),
+        "banknote_500_table": ("london_bank", "BILLETE DE 500 WON"),
+        "turtle_ship_museum": ("museum_cream", "GEOBUKSEON · SIGLO XVI"),
+        "turtle_ship_cutaway": ("museum_cream", "GEOBUKSEON · SIGLO XVI"),
+        "shipyard_approved": ("shipyard_dusk", "HYUNDAI HEAVY INDUSTRIES"),
+        "shipyard_loop": ("shipyard_dusk", "HYUNDAI · KRONOBRAND"),
         "shipyard_empire": ("shipyard_dusk", "HYUNDAI HEAVY INDUSTRIES"),
     }
     room_style, default_sign = mapping.get(scene_type, ("museum_cream", "KRONOBRAND"))
@@ -506,99 +518,95 @@ def compose_frame(
     global_progress: float,
 ) -> Image.Image:
     """
-    Composes a full-bleed 2.5D animated documentary frame matching -6x-sy6qsK0:
-    - Rapid 2-shot cut per beat (8 total cinematic camera angles per Short!)
-    - Large grounded 2.5D character (50%–65% height) with floor shadow
-    - Physical 3D props in-world (pedestal showcase, bank desk, hero banknote, supertanker)
-    - Viral floating uppercase captions with thick black outline (ZERO boxes)
+    Composes a full-bleed 2.5D animated documentary frame with EXACT 1-to-1 sync
+    between spoken narration, viral captions, and visual scene (ZERO scene-text drift):
+    - 100% Alter Ego Stickman 2.5D (ZERO 3D Avatar inside Shorts)
+    - Grounded 50%–62% character with floor shadow
+    - Dedicated scene per exact narrative beat
     """
     w, h = backdrop.size
     is_short = h > w
-    scene_type = beat.get("scene_type", "museum_cream")
-    # Split each beat into 2 distinct camera angles (sub-shot A: 0.0..0.52, sub-shot B: 0.52..1.0)
-    sub_shot = 0 if beat_progress < 0.52 else 1
-    sub_prog = (beat_progress / 0.52) if sub_shot == 0 else ((beat_progress - 0.52) / 0.48)
+    scene_type = beat.get("scene_type", "turtle_ship_museum")
 
     frame = backdrop.copy()
     floor_y = int(h * 0.72) if is_short else int(h * 0.80)
+    bob = int(round(math.sin(global_progress * math.tau * 5.0) * 5))
 
-    if scene_type == "bank_boardroom":
-        if sub_shot == 0:
-            # Shot 1: Medium shot of narrator behind mahogany bank desk presenting the 500 Won note
-            narr_h = int(h * 0.56) if is_short else int(h * 0.72)
-            sprite = narrator_engine.get_pose("frontal", narr_h)
-            bob = int(round(math.sin(global_progress * math.tau * 5.0) * 6))
-            frame.alpha_composite(sprite, (95 if is_short else 240, floor_y - int(narr_h * 0.78) + bob))
-            _draw_foreground_bank_desk(frame, int(h * 0.61), "1973 · LONDRES", AMBER)
-            _draw_banknote_500_won(frame, 360 if is_short else 720, int(h * 0.59), 340, 175, tilt_px=bob // 2)
-        else:
-            # Shot 2: Dramatic hero close-up of the crumpled 500 Won banknote on the bank table
-            _draw_foreground_bank_desk(frame, int(h * 0.54), "PRÉSTAMO", AMBER)
-            tilt = int(round(math.sin(sub_prog * math.tau) * 8))
-            _draw_banknote_500_won(frame, w // 2 - 40 if is_short else w // 2, int(h * 0.46), 720 if is_short else 780, 360, tilt_px=tilt)
+    if scene_type in ("bank_desk_intro", "bank_boardroom"):
+        # Shot 1: Stickman 2.5D behind mahogany bank desk holding/presenting the 500 Won banknote
+        narr_h = int(h * 0.54) if is_short else int(h * 0.70)
+        sprite = narrator_engine.get_pose("frontal", narr_h)
+        frame.alpha_composite(sprite, (105 if is_short else 240, floor_y - int(narr_h * 0.76) + bob))
+        _draw_foreground_bank_desk(frame, int(h * 0.61), "LONDRES", AMBER)
+        _draw_banknote_500_won(frame, 265 if is_short else 660, int(h * 0.65), 340, 175, tilt_px=bob // 2)
 
-    elif scene_type == "empty_coast_blueprint":
-        if sub_shot == 0:
-            # Shot 3: Wide establishing shot on the empty Ulsan shore — narrator 52% height pointing at empty sea
-            narr_h = int(h * 0.52) if is_short else int(h * 0.68)
-            sprite = narrator_engine.get_pose("tres_cuartos", narr_h)
-            nx = 120 if is_short else 260
-            ny = floor_y - narr_h + 120
-            _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
-            frame.alpha_composite(sprite, (nx, ny))
-        else:
-            # Shot 4: Back at the London bank desk — RECHAZADO crimson stamp + narrator observing
-            frame = _draw_3d_room(w, h, "london_bank", "BANCOS DE LONDRES").copy()
-            narr_h = int(h * 0.54) if is_short else int(h * 0.70)
-            sprite = narrator_engine.get_pose("espalda", narr_h)
-            frame.alpha_composite(sprite, (100 if is_short else 220, floor_y - int(narr_h * 0.76)))
-            _draw_foreground_bank_desk(frame, int(h * 0.60), "RECHAZADO", CRIMSON)
+    elif scene_type == "banknote_closeup_desk":
+        # Shot 2: Close-up of the bank table & 500 Won banknote facing the British banker
+        _draw_foreground_bank_desk(frame, int(h * 0.58), "1973", AMBER)
+        tilt = int(round(math.sin(beat_progress * math.tau) * 6))
+        _draw_banknote_500_won(frame, w // 2 - 40 if is_short else w // 2, int(h * 0.45), 720 if is_short else 780, 360, tilt_px=tilt)
 
-    elif scene_type == "turtle_ship_cutaway":
-        if sub_shot == 0:
-            # Shot 5: Iconic -6x-sy6qsK0 museum room — narrator 52% height gesturing toward illuminated glass case!
-            narr_h = int(h * 0.52) if is_short else int(h * 0.68)
-            sprite = narrator_engine.get_pose("revelacion", narr_h)
-            nx = 120 if is_short else 260
-            ny = floor_y - narr_h + 110
-            _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
-            frame.alpha_composite(sprite, (nx, ny))
-            _draw_museum_pedestal_with_turtle_ship(frame, 680 if is_short else 1280, floor_y + 100, sub_prog)
-        else:
-            # Shot 6: Hero close-up on the 500 Won banknote revealing the Geobukseon turtle ship
-            tilt = int(round(math.sin(sub_prog * math.tau) * 8))
-            _draw_banknote_500_won(frame, w // 2 - 40 if is_short else w // 2, int(h * 0.48), 760, 390, tilt_px=tilt)
+    elif scene_type in ("empty_coast", "empty_coast_blueprint"):
+        # Shot 3: Empty Ulsan sandy beach & sea — Stickman 2.5D pointing at the empty shore
+        narr_h = int(h * 0.52) if is_short else int(h * 0.68)
+        sprite = narrator_engine.get_pose("tres_cuartos", narr_h)
+        nx = 120 if is_short else 260
+        ny = floor_y - narr_h + 120
+        _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+        frame.alpha_composite(sprite, (nx, ny))
+
+    elif scene_type == "bank_rejected":
+        # Shot 4: London bank desk stamped RECHAZADO — Stickman 2.5D looking at rejection
+        narr_h = int(h * 0.54) if is_short else int(h * 0.70)
+        sprite = narrator_engine.get_pose("espalda", narr_h)
+        frame.alpha_composite(sprite, (100 if is_short else 220, floor_y - int(narr_h * 0.76)))
+        _draw_foreground_bank_desk(frame, int(h * 0.60), "RECHAZADO", CRIMSON)
+
+    elif scene_type == "banknote_500_table":
+        # Shot 5: EXACT SYNC with "puso aquel billete de 500 won sobre la mesa"
+        _draw_foreground_bank_desk(frame, int(h * 0.56), "500 WON", AMBER)
+        tilt = int(round(math.sin(beat_progress * math.tau) * 6))
+        _draw_banknote_500_won(frame, w // 2 - 40 if is_short else w // 2, int(h * 0.46), 740 if is_short else 800, 380, tilt_px=tilt)
+
+    elif scene_type in ("turtle_ship_museum", "turtle_ship_cutaway"):
+        # Shot 6: EXACT SYNC with "un barco tortuga blindado construido por Corea hace cuatro siglos"
+        narr_h = int(h * 0.52) if is_short else int(h * 0.68)
+        sprite = narrator_engine.get_pose("revelacion", narr_h)
+        nx = 120 if is_short else 260
+        ny = floor_y - narr_h + 110
+        _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+        frame.alpha_composite(sprite, (nx, ny))
+        _draw_museum_pedestal_with_turtle_ship(frame, 680 if is_short else 1280, floor_y + 100, beat_progress)
+
+    elif scene_type in ("shipyard_approved", "shipyard_empire"):
+        # Shot 7: EXACT SYNC with "firmó el crédito... levantando el mayor astillero del planeta"
+        _draw_supertanker_in_drydock(frame, int(h * 0.64), beat_progress)
+        # Green/amber "CRÉDITO APROBADO" diegetic badge on upper right of shipyard sky
+        draw = ImageDraw.Draw(frame)
+        draw.rounded_rectangle([500 if is_short else 1280, 355, 890 if is_short else 1720, 425], radius=10, fill=(20, 62, 48, 235), outline=AMBER, width=4)
+        draw.text((525 if is_short else 1310, 372), "CRÉDITO APROBADO", font=load_font("display", 32), fill=(*AMBER_BRIGHT, 255))
+        narr_h = int(h * 0.50) if is_short else int(h * 0.66)
+        sprite = narrator_engine.get_pose("revelacion", narr_h)
+        nx = 120 if is_short else 220
+        ny = floor_y - narr_h + 125
+        _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+        frame.alpha_composite(sprite, (nx, ny))
 
     else:
-        if sub_shot == 0:
-            # Shot 7: Massive Hyundai supertanker in Ulsan drydock + narrator presenting victory
-            _draw_supertanker_in_drydock(frame, int(h * 0.64), sub_prog)
-            narr_h = int(h * 0.50) if is_short else int(h * 0.66)
-            sprite = narrator_engine.get_pose("revelacion", narr_h)
-            nx = 120 if is_short else 220
-            ny = floor_y - narr_h + 125
-            _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
-            frame.alpha_composite(sprite, (nx, ny))
-        else:
-            # Shot 8: Closing loop medium shot — narrator walking/frontal in front of shipyard sunset
-            _draw_supertanker_in_drydock(frame, int(h * 0.64), sub_prog)
-            pose = "frontal" if global_progress > 0.94 else "perfil_caminata"
-            narr_h = int(h * 0.55) if is_short else int(h * 0.70)
-            sprite = narrator_engine.get_pose(pose, narr_h)
-            nx = int(140 + (1.0 - min(1.0, sub_prog)) * 40) if is_short else 360
-            ny = floor_y - narr_h + 115
-            _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
-            frame.alpha_composite(sprite, (nx, ny))
+        # Shot 8: shipyard_loop — Closing seamless loop
+        _draw_supertanker_in_drydock(frame, int(h * 0.64), beat_progress)
+        pose = "frontal" if global_progress > 0.94 else "perfil_caminata"
+        narr_h = int(h * 0.54) if is_short else int(h * 0.70)
+        sprite = narrator_engine.get_pose(pose, narr_h)
+        nx = int(125 + (1.0 - min(1.0, beat_progress)) * 35) if is_short else 360
+        ny = floor_y - narr_h + 115
+        _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+        frame.alpha_composite(sprite, (nx, ny))
 
     # Apply subtle documentary Ken Burns camera motion BEFORE drawing crisp captions
-    frame = _apply_ken_burns(frame, sub_prog, zoom_range=0.045)
+    frame = _apply_ken_burns(frame, beat_progress, zoom_range=0.04)
 
-    # Subtle KronoBrand Avatar 3D circular stamp in top-right safe corner (clean, non-intrusive)
-    b_diam = 96 if is_short else 112
-    b_img = avatar_badge.resize((b_diam, b_diam), Image.Resampling.LANCZOS)
-    frame.alpha_composite(b_img, (SAFE_X_MAX - b_diam - 8 if is_short else w - b_diam - 60, SAFE_Y_MIN + 8 if is_short else 48))
-
-    # Viral -6x-sy6qsK0 floating captions (zero box, bold uppercase + thick dark stroke)
+    # Identidad Dual estricta: DENTRO de Shorts y Documentales SOLO aparece el Alter Ego Stickman 2.5D
     if global_progress <= 0.975:
         _draw_viral_captions(
             frame,
