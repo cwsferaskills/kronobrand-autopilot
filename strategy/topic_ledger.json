@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "used_brands": [
     "Hyundai"
   ],
@@ -8,14 +8,15 @@
   ],
   "used_urls": [
     "https://www.youtube.com/watch?v=FtG3Akk1rz0",
-    "https://www.youtube.com/watch?v=SATJ8L3y59Q"
+    "https://www.youtube.com/watch?v=SATJ8L3y59Q",
+    "https://www.youtube.com/watch?v=5_w6GzSEgTM"
   ],
   "last_sector": "industria_cielo_y_mar",
   "last_layout": "atardecer_portuario",
   "series_counters": {
     "motores_y_velocidad": 0,
     "moda_calzado_y_lujo": 0,
-    "industria_cielo_y_mar": 2,
+    "industria_cielo_y_mar": 3,
     "entretenimiento_y_tecnologia": 0,
     "imperios_de_consumo": 0
   }
