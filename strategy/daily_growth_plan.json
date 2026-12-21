@@ -1,16 +1,20 @@
 {
-  "updated_at": "2026-12-21T03:44:54.976374+00:00",
-  "strategy_mode": "exploit_high_retention",
-  "target_benchmark_viral_score": 184.77,
-  "recommended_next_episode_id": "01",
-  "recommended_brand": "Lamborghini",
-  "recommended_sector": "motores_y_velocidad",
+  "updated_at": "2026-12-21T11:54:21.593398+00:00",
+  "target_mode": "short",
+  "strategy_mode": "explore_new_sector",
+  "use_dynamic_gemini_topic": false,
+  "dynamic_target_sector": "industria_cielo_y_mar",
+  "winning_sector": "industria_cielo_y_mar",
+  "top_performing_brand": "Hyundai",
+  "target_benchmark_viral_score": 1000.0,
+  "recommended_next_episode_id": "04",
+  "recommended_brand": "Nike",
+  "recommended_sector": "moda_calzado_y_lujo",
+  "avoid_brands": [
+    "Hyundai",
+    "Lamborghini"
+  ],
   "queue_next_5": [
-    {
-      "episode_id": "01",
-      "brand": "Lamborghini",
-      "sector": "motores_y_velocidad"
-    },
     {
       "episode_id": "04",
       "brand": "Nike",
@@ -30,13 +34,11 @@
       "episode_id": "05",
       "brand": "Adidas vs Puma",
       "sector": "moda_calzado_y_lujo"
+    },
+    {
+      "episode_id": "13",
+      "brand": "Coca-Cola",
+      "sector": "imperios_de_consumo"
     }
-  ],
-  "incremental_levers": [
-    "Apertura de acción concreta en <12 palabras con conflicto o apuesta improbable.",
-    "Objeto físico ancla visible desde el segundo 0 en habitación 3D full-bleed.",
-    "6–8 cortes rápidos 1-a-1 (1 beat = 1 escena) con Alter Ego Stickman 2.5D.",
-    "Giro reservado al penúltimo beat + bucle narrativo que dispara rewatches.",
-    "Rotación estricta de sectores (cero sectores consecutivos repetidos)."
   ]
 }
