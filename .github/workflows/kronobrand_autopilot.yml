@@ -78,12 +78,13 @@ jobs:
           fi
           echo "Running KronoBrand Autopilot with: $ARGS"
           python pipeline/cloud_autopilot.py $ARGS
+          python pipeline/community_manager.py || true
 
       - name: Persist updated strategy (ledger + daily analytics & growth plan)
         run: |
           git config user.name "kronobrand-autopilot[bot]"
           git config user.email "cwsolorzano@gmail.com"
-          git add strategy/topic_ledger.json strategy/analytics_history.json strategy/daily_growth_plan.json 2>/dev/null || true
+          git add strategy/*.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(strategy): update ledger & daily analytics growth plan"
             git push
