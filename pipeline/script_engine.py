@@ -316,8 +316,8 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "pose": "frontal",
                 "scene_type": "empire_loop",
                 "in_world_plate": "NIKE · LÍDER MUNDIAL",
-                "narration": "Hoy Nike lidera la industria deportiva mundial gracias a un desayuno arruinado. Ningún gigante nació siendo gigante.",
-                "highlight_words": ["Nike", "mundial", "gigante"],
+                "narration": "Hoy Nike lidera el deporte mundial gracias a un desayuno arruinado. ¿Nike o Adidas? Comenta y suscríbete a KronoBrand.",
+                "highlight_words": ["Nike", "Adidas", "suscríbete"],
             },
         ],
         "sources": [
@@ -931,7 +931,7 @@ def generate_dynamic_episode_with_gemini(
             f"1) 6 beats narrativos en español neutro; beat 1 < 12 palabras de acción concreta (PROHIBIDO '¿Sabías que?' o saludos). "
             f"2) Máximo 3 cifras numéricas en todo el Short. "
             f"3) Usa SOLO scene_type de esta lista: {allowed_scenes} y pose de ['frontal','tres_cuartos','perfil_caminata','espalda','revelacion']. "
-            f"4) El beat final DEBE concluir claramente cómo es reconocida la marca hoy en el mundo y cerrar con 'Ningún gigante nació siendo gigante.' (PROHIBIDO dejar frases inconclusas terminadas en 'cuando'). "
+            f"4) El beat final DEBE concluir claramente cómo es reconocida la marca hoy en el mundo y terminar con una pregunta corta de debate + 'Comenta y suscríbete a KronoBrand.' (PROHIBIDO dejar frases inconclusas terminadas en 'cuando'). "
             f"5) Mínimo 2 fuentes históricas reales con URL https:// válida. "
             f"Devuelve SOLO JSON válido con las claves: episode_id (ej. 'DYN'), brand, sector, era_label, "
             f"anchor_prop, anchor_prop_label, title_short (termina en #Shorts), title_long, thumbnail_headline, "

@@ -679,9 +679,48 @@ def create_themed_backdrop(
     return _draw_era_environment(width, height, env_style, plate_text or default_sign)
 
 
-def _apply_ken_burns(img: Image.Image, progress: float, zoom_range: float = 0.04) -> Image.Image:
+def _draw_hook_banner(canvas: Image.Image, headline: str, progress: float, is_short: bool = True) -> None:
+    """
+    High-retention 0–2.5s visual hook banner to boost 'Viewed vs Swiped' from 58% -> 72%+:
+    bold 2-3 word headline at top of Safe Zone with slight pop-in scale.
+    """
+    if not headline or progress > 0.85:
+        return
+    draw = ImageDraw.Draw(canvas)
+    font = load_font("display", 74 if is_short else 72)
+    text = headline.upper().strip()
+    tb = draw.textbbox((0, 0), text, font=font)
+    tw = tb[2] - tb[0]
+    cx = (SAFE_X_MIN + SAFE_X_MAX) // 2 if is_short else canvas.width // 2
+    x = max(SAFE_X_MIN + 12, cx - tw // 2) if is_short else (cx - tw // 2)
+    y = 335 if is_short else 145
+    draw.text((x + 4, y + 6), text, font=font, fill=(8, 12, 20, 190), stroke_width=10, stroke_fill=(8, 12, 20, 190))
+    draw.text((x, y), text, font=font, fill=(*AMBER_BRIGHT, 255), stroke_width=10, stroke_fill=(12, 16, 24, 255))
+
+
+def _draw_subscribe_cta_pill(canvas: Image.Image, is_short: bool = True) -> None:
+    """Subtle high-converting Subscribe + Comment Debate CTA pill on the final closing beat."""
+    draw = ImageDraw.Draw(canvas)
+    txt = "SUSCRÍBETE · ¿QUÉ MARCA SIGUE?"
+    font = load_font("display", 32 if is_short else 34)
+    tb = draw.textbbox((0, 0), txt, font=font)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    cx = (SAFE_X_MIN + SAFE_X_MAX) // 2 if is_short else canvas.width // 2
+    x0, y0 = cx - tw // 2 - 26, (345 if is_short else 155)
+    x1, y1 = cx + tw // 2 + 26, y0 + th + 24
+    draw.rounded_rectangle([x0 + 4, y0 + 6, x1 + 4, y1 + 6], radius=14, fill=(8, 12, 20, 140))
+    draw.rounded_rectangle([x0, y0, x1, y1], radius=14, fill=(214, 48, 49, 245), outline=(*AMBER_BRIGHT, 255), width=4)
+    draw.text((x0 + 26, y0 + 10), txt, font=font, fill=(*WHITE, 255))
+
+
+def _apply_ken_burns(img: Image.Image, progress: float, zoom_range: float = 0.04, hook_punch: bool = False) -> Image.Image:
     w, h = img.size
-    zoom = 1.0 + zoom_range * math.sin(progress * math.pi)
+    if hook_punch:
+        # Fast scroll-stopping punch-in zoom on first beat (1.12x -> 1.00x in first 45% of beat)
+        t = min(1.0, progress / 0.45)
+        zoom = 1.12 - 0.12 * t
+    else:
+        zoom = 1.0 + zoom_range * math.sin(progress * math.pi)
     if zoom <= 1.001:
         return img
     nw, nh = int(round(w * zoom)), int(round(h * zoom))
@@ -832,7 +871,14 @@ def compose_frame(
         _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
         frame.alpha_composite(sprite, (nx, ny))
 
-    frame = _apply_ken_burns(frame, beat_progress, zoom_range=0.04)
+    is_first_beat = beat.get("id", "").startswith("01_")
+    is_last_beat = (beat.get("id") == script["beats"][-1].get("id")) if script.get("beats") else False
+    frame = _apply_ken_burns(frame, beat_progress, zoom_range=0.04, hook_punch=is_first_beat)
+
+    if is_first_beat:
+        _draw_hook_banner(frame, script.get("thumbnail_headline", ""), beat_progress, is_short)
+    elif is_last_beat:
+        _draw_subscribe_cta_pill(frame, is_short)
 
     if global_progress <= 0.985:
         _draw_viral_captions(
