@@ -277,6 +277,78 @@ def _draw_era_environment(width: int, height: int, env_style: str, wall_sign_tex
         _draw_wall_sign(rgba, wall_sign_text, AMBER, 420, 245, light_room=True)
         return rgba
 
+    elif env_style == "oregon_track_1971":
+        # 1971 University of Oregon Hayward Field running track — crisp morning sky, Pacific NW pine trees, red clay/synthetic lanes
+        sky_y = int(height * 0.44)
+        for y in range(sky_y):
+            draw.line([(0, y), (width, y)], fill=_lerp((64, 128, 186), (176, 212, 232), y / float(sky_y)))
+        # Pacific Northwest evergreen pine silhouette ridge
+        for tx in range(30, width, 110):
+            draw.polygon([(tx, sky_y - 120), (tx - 58, sky_y + 10), (tx + 58, sky_y + 10)], fill=(34, 72, 52))
+        # Stadium bleachers rail
+        draw.rectangle([0, sky_y, width, horizon_y], fill=(92, 108, 122))
+        draw.line([(0, sky_y + 22), (width, sky_y + 22)], fill=(224, 230, 236), width=5)
+        # Iconic terracotta-red Oregon running track with white perspective lane lines
+        for y in range(horizon_y, height):
+            t = (y - horizon_y) / float(height - horizon_y)
+            draw.line([(0, y), (width, y)], fill=_lerp((184, 68, 48), (132, 44, 32), t))
+        draw.line([(0, horizon_y), (width, horizon_y)], fill=WHITE, width=6)
+        for i in range(-4, 5):
+            draw.line([(width // 2 + i * 115, horizon_y), (width // 2 + i * 340, height)], fill=(238, 234, 226), width=4)
+        rgba = _apply_spotlight_and_vignette(img, (width // 2, sky_y - 20), 460, (255, 246, 220), 85, 85)
+        _draw_wall_sign(rgba, wall_sign_text, (234, 88, 12), 420, 245, light_room=True)
+        return rgba
+
+    elif env_style == "nike_design_studio_1971":
+        # Athletic shoe design studio — warm slate & energetic athletic orange grid
+        for y in range(horizon_y):
+            draw.line([(0, y), (width, y)], fill=_lerp((36, 42, 52), (56, 62, 74), y / float(horizon_y)))
+        for gx in range(0, width, 64):
+            draw.line([(gx, 0), (gx, horizon_y)], fill=(74, 82, 94), width=1)
+        for gy in range(0, horizon_y, 64):
+            draw.line([(0, gy), (width, gy)], fill=(74, 82, 94), width=1)
+        draw.rectangle([0, int(horizon_y * 0.72), width, horizon_y], fill=(234, 88, 12))
+        for y in range(horizon_y, height):
+            draw.line([(0, y), (width, y)], fill=_lerp((64, 68, 76), (34, 38, 44), (y - horizon_y) / float(height - horizon_y)))
+        draw.line([(0, horizon_y), (width, horizon_y)], fill=AMBER_BRIGHT, width=5)
+        rgba = _apply_spotlight_and_vignette(img, (width // 2 + 60, 500), 480, (255, 214, 150), 95, 100)
+        _draw_wall_sign(rgba, wall_sign_text, (234, 88, 12), 420, 245, light_room=False)
+        return rgba
+
+    elif env_style == "nike_stadium_modern":
+        # Modern Olympic championship stadium at twilight — bright stadium floodlights, royal blue track & energetic orange accents
+        sky_y = int(height * 0.48)
+        for y in range(sky_y):
+            draw.line([(0, y), (width, y)], fill=_lerp((18, 28, 56), (48, 66, 112), y / float(sky_y)))
+        # Stadium floodlight towers left & right
+        for fx in (140, width - 140):
+            draw.line([(fx, sky_y + 40), (fx, 210)], fill=(140, 154, 174), width=10)
+            draw.rectangle([fx - 46, 175, fx + 46, 222], fill=(246, 248, 252), outline=INK, width=4)
+        # Crowd stands silhouette band
+        draw.rectangle([0, sky_y, width, horizon_y], fill=(28, 38, 64))
+        # Championship Olympic blue running track foreground
+        for y in range(horizon_y, height):
+            t = (y - horizon_y) / float(height - horizon_y)
+            draw.line([(0, y), (width, y)], fill=_lerp((28, 92, 168), (18, 58, 114), t))
+        draw.line([(0, horizon_y), (width, horizon_y)], fill=(249, 115, 22), width=7)
+        for i in range(-4, 5):
+            draw.line([(width // 2 + i * 115, horizon_y), (width // 2 + i * 330, height)], fill=(180, 216, 248), width=3)
+        rgba = _apply_spotlight_and_vignette(img, (width // 2, 340), 520, (220, 238, 255), 100, 105)
+        _draw_wall_sign(rgba, wall_sign_text, (249, 115, 22), 420, 245, light_room=False)
+        return rgba
+
+    elif env_style == "crisis_office_generic":
+        # Neutral editorial crisis/challenge room (distinct from Hyundai's mahogany London bank)
+        for y in range(horizon_y):
+            draw.line([(0, y), (width, y)], fill=_lerp((54, 62, 74), (78, 86, 98), y / float(horizon_y)))
+        draw.rectangle([0, int(horizon_y * 0.62), width, horizon_y], fill=(44, 50, 60))
+        for y in range(horizon_y, height):
+            draw.line([(0, y), (width, y)], fill=_lerp((112, 116, 124), (70, 74, 82), (y - horizon_y) / float(height - horizon_y)))
+        draw.line([(0, horizon_y), (width, horizon_y)], fill=CRIMSON, width=5)
+        rgba = _apply_spotlight_and_vignette(img, (width // 2, 460), 460, (255, 220, 200), 85, 110)
+        _draw_wall_sign(rgba, wall_sign_text, CRIMSON, 420, 245, light_room=False)
+        return rgba
+
     elif env_style == "kyoto_shoji_1889":
         # 1889 Kyoto wood & shoji screen workshop (Nintendo Hanafuda)
         for y in range(horizon_y):
@@ -478,18 +550,53 @@ def _draw_ferrari_red_car_1963(canvas: Image.Image, cx: int, floor_y: int) -> No
         draw.ellipse([wx - 24, base_y - 48, wx + 24, base_y], fill=(208, 212, 218, 255), outline=INK, width=3)
 
 
-def _draw_waffle_iron_prop(canvas: Image.Image, cx: int, cy: int, size: int) -> None:
-    """Nike 1971 anchor prop: Open metallic kitchen waffle iron with liquid rubber grid."""
+def _draw_waffle_iron_prop(canvas: Image.Image, cx: int, cy: int, size: int, ruined: bool = False) -> None:
+    """Nike 1971 anchor prop: Open metallic kitchen waffle iron with liquid rubber grid (or ruined smoke)."""
     draw = ImageDraw.Draw(canvas)
     r = size // 2
     _draw_ground_shadow(canvas, cx + 8, cy + r - 8, r + 14, 22, alpha=100)
     draw.rounded_rectangle([cx - r, cy - r + 20, cx + r, cy + r], radius=24, fill=(182, 190, 198, 255), outline=INK, width=6)
-    # Waffle square grid inside
     g0, g1 = cx - r + 26, cy - r + 46
     step = (size - 52) // 4
     for row in range(4):
         for col in range(4):
-            draw.rectangle([g0 + col * step + 4, g1 + row * step + 4, g0 + (col + 1) * step - 4, g1 + (row + 1) * step - 4], fill=(42, 46, 52, 255), outline=AMBER, width=2)
+            sq_col = (26, 26, 30, 255) if ruined else (54, 42, 34, 255)
+            out_col = CRIMSON if ruined else AMBER
+            draw.rectangle([g0 + col * step + 4, g1 + row * step + 4, g0 + (col + 1) * step - 4, g1 + (row + 1) * step - 4], fill=sq_col, outline=out_col, width=3)
+    if ruined:
+        # Puffs of smoke rising from the sealed rubber waffle iron
+        for sx, sy, sr in [(cx - 50, cy - r - 10, 34), (cx + 10, cy - r - 36, 42), (cx + 68, cy - r - 18, 30)]:
+            draw.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=(120, 126, 134, 175), outline=INK, width=3)
+        draw.rounded_rectangle([cx - 120, cy - 28, cx + 120, cy + 32], radius=10, fill=(48, 14, 16, 235), outline=CRIMSON, width=5)
+        draw.text((cx - 94, cy - 16), "ARRUINADA", font=load_font("display", 32), fill=CRIMSON)
+
+
+def _draw_waffle_sole_shoe(canvas: Image.Image, cx: int, cy: int, scale: float = 1.0) -> None:
+    """Nike 1971 iconic Waffle Trainer running shoe + raised square waffle-traction studs."""
+    draw = ImageDraw.Draw(canvas)
+    w2 = int(260 * scale)
+    h2 = int(115 * scale)
+    _draw_ground_shadow(canvas, cx, cy + h2 - 8, w2 + 12, 24, alpha=115)
+    # Shoe upper body (athletic royal blue & vibrant orange swoosh-inspired racing stripe)
+    upper = [
+        (cx - w2, cy + 28),
+        (cx - int(w2 * 0.85), cy - int(h2 * 0.65)),
+        (cx - int(w2 * 0.20), cy - int(h2 * 0.72)),
+        (cx + int(w2 * 0.35), cy - int(h2 * 0.18)),
+        (cx + w2, cy + 8),
+        (cx + w2, cy + 48),
+        (cx - w2, cy + 48),
+    ]
+    draw.polygon(upper, fill=(28, 78, 168, 255), outline=INK, width=6)
+    # Energetic orange racing side slash
+    slash = [(cx - int(w2 * 0.55), cy + 12), (cx + int(w2 * 0.45), cy - 18), (cx + int(w2 * 0.55), cy + 4), (cx - int(w2 * 0.48), cy + 34)]
+    draw.polygon(slash, fill=(249, 115, 22, 255), outline=INK, width=3)
+    # White midsole
+    draw.rectangle([cx - w2, cy + 48, cx + w2, cy + 74], fill=(244, 240, 232, 255), outline=INK, width=5)
+    # Iconic WAFFLE traction rubber studs along bottom!
+    stud_w = int(34 * scale)
+    for sx in range(cx - w2 + 12, cx + w2 - stud_w, int(48 * scale)):
+        draw.rectangle([sx, cy + 74, sx + stud_w, cy + 96], fill=AMBER_BRIGHT, outline=INK, width=4)
 
 
 def _draw_hanafuda_card_prop(canvas: Image.Image, cx: int, cy: int, w_card: int, h_card: int) -> None:
@@ -664,11 +771,16 @@ def create_themed_backdrop(
         "turtle_ship_museum": ("museum_cream", "GEOBUKSEON · SIGLO XVI"),
         "shipyard_approved": ("shipyard_dusk", "HYUNDAI HEAVY INDUSTRIES"),
         "shipyard_loop": ("shipyard_dusk", "HYUNDAI · HOY"),
-        # Nike 1971 · Oregón
+        # Nike 1971 · Oregón (5 escenarios 100% exclusivos — CERO escenas de Hyundai)
         "kitchen_waffle_1971": ("american_kitchen_1971", "OREGÓN · 1971"),
+        "oregon_track_1971": ("oregon_track_1971", "PISTA DE ATLETISMO · 1971"),
+        "kitchen_waffle_ruined_1971": ("american_kitchen_1971", "PRIMER INTENTO · 1971"),
+        "waffle_sole_blueprint_1971": ("nike_design_studio_1971", "SUELA WAFFLE"),
+        "nike_stadium_modern": ("nike_stadium_modern", "NIKE · LÍDER MUNDIAL"),
         # Nintendo 1889 · Kioto
         "kyoto_hanafuda_1889": ("kyoto_shoji_1889", "KIOTO · 1889"),
-        # Multi-industry fallbacks with brand-specific props
+        # Multi-industry clean scenes
+        "crisis_office": ("crisis_office_generic", "EL OBSTÁCULO"),
         "garage_workbench": ("italian_garage_1963", "TALLER DE ORIGEN"),
         "garage_prop_closeup": ("engineering_blueprint_1963", "OBJETO ANCLA"),
         "museum_prop_showcase": ("museum_cream", "ARCHIVO HISTÓRICO"),
@@ -830,7 +942,44 @@ def compose_frame(
         sprite = narrator_engine.get_pose(beat.get("pose", "frontal"), narr_h)
         frame.alpha_composite(sprite, (95 if is_short else 220, floor_y - int(narr_h * 0.76) + bob))
         _draw_wooden_bench(frame, int(h * 0.61), wood_top=(216, 186, 140), wood_front=(164, 134, 96))
-        _draw_waffle_iron_prop(frame, 640 if is_short else 1240, int(h * 0.56), 240)
+        _draw_waffle_iron_prop(frame, 640 if is_short else 1240, int(h * 0.55), 270, ruined=False)
+
+    elif scene_type == "oregon_track_1971":
+        _draw_waffle_sole_shoe(frame, 660 if is_short else 1260, floor_y - 90, scale=0.82)
+        narr_h = int(h * 0.52) if is_short else int(h * 0.68)
+        sprite = narrator_engine.get_pose("tres_cuartos", narr_h)
+        nx, ny = 105 if is_short else 240, floor_y - narr_h + 120
+        _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+        frame.alpha_composite(sprite, (nx, ny))
+
+    elif scene_type == "kitchen_waffle_ruined_1971":
+        narr_h = int(h * 0.52) if is_short else int(h * 0.68)
+        sprite = narrator_engine.get_pose("espalda", narr_h)
+        frame.alpha_composite(sprite, (95 if is_short else 220, floor_y - int(narr_h * 0.76)))
+        _draw_wooden_bench(frame, int(h * 0.60), wood_top=(216, 186, 140), wood_front=(164, 134, 96))
+        _draw_waffle_iron_prop(frame, 620 if is_short else 1220, int(h * 0.53), 310, ruined=True)
+
+    elif scene_type == "waffle_sole_blueprint_1971":
+        _draw_waffle_sole_shoe(frame, 635 if is_short else 1220, int(h * 0.45), scale=1.02)
+        narr_h = int(h * 0.50) if is_short else int(h * 0.66)
+        sprite = narrator_engine.get_pose("revelacion", narr_h)
+        nx, ny = 95 if is_short else 220, floor_y - narr_h + 125
+        _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+        frame.alpha_composite(sprite, (nx, ny))
+
+    elif scene_type == "nike_stadium_modern":
+        _draw_waffle_sole_shoe(frame, 645 if is_short else 1260, floor_y - 105, scale=0.95)
+        narr_h = int(h * 0.50) if is_short else int(h * 0.66)
+        sprite = narrator_engine.get_pose(beat.get("pose", "revelacion"), narr_h)
+        nx, ny = 95 if is_short else 220, floor_y - narr_h + 125
+        _draw_ground_shadow(frame, nx + sprite.width // 2, ny + narr_h - 14, int(sprite.width * 0.42), 26)
+        frame.alpha_composite(sprite, (nx, ny))
+
+    elif scene_type == "crisis_office":
+        narr_h = int(h * 0.54) if is_short else int(h * 0.70)
+        sprite = narrator_engine.get_pose("espalda", narr_h)
+        frame.alpha_composite(sprite, (100 if is_short else 220, floor_y - int(narr_h * 0.76)))
+        _draw_desk_dossier(frame, int(h * 0.60), "OBSTÁCULO", CRIMSON)
 
     elif scene_type == "kyoto_hanafuda_1889":
         narr_h = int(h * 0.52) if is_short else int(h * 0.68)

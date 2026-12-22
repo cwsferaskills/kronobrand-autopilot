@@ -153,9 +153,26 @@ def audit_scene_text_alignment(script_data: Dict[str, Any]) -> Dict[str, Any]:
                 mismatches.append(
                     f"Beat '{beat.get('id')}' menciona '{kw}' pero usa escena '{sc}' (esperado: {sorted(allowed)})."
                 )
-        # Anti-template cross-brand leak check: never use Hyundai scenes in non-Hyundai episodes
-        if brand != "hyundai" and sc in {"banknote_500_table", "turtle_ship_museum", "shipyard_approved"}:
-            mismatches.append(f"Fuga de plantilla: escena exclusiva de Hyundai '{sc}' usada en '{script_data.get('brand')}'.")
+        # STRICT Anti-Template Cross-Brand Exclusivity Gate (NEVER pass if a brand uses another brand's scenes!)
+        hyundai_only = {
+            "bank_desk_intro", "banknote_closeup_desk", "banknote_500_table",
+            "empty_coast", "bank_rejected", "turtle_ship_museum",
+            "shipyard_approved", "shipyard_loop",
+        }
+        lambo_only = {
+            "italian_courtyard_ferrari", "italian_garage_clutch",
+            "maranello_confrontation", "v12_blueprint_design", "lamborghini_showroom_modern",
+        }
+        nike_only = {
+            "kitchen_waffle_1971", "oregon_track_1971",
+            "kitchen_waffle_ruined_1971", "waffle_sole_blueprint_1971", "nike_stadium_modern",
+        }
+        if brand != "hyundai" and sc in hyundai_only:
+            mismatches.append(f"PROHIBIDO — Fuga de matriz Hyundai ('{sc}') usada en '{script_data.get('brand')}'.")
+        if brand != "lamborghini" and sc in lambo_only:
+            mismatches.append(f"PROHIBIDO — Fuga de matriz Lamborghini ('{sc}') usada en '{script_data.get('brand')}'.")
+        if brand != "nike" and sc in nike_only:
+            mismatches.append(f"PROHIBIDO — Fuga de matriz Nike ('{sc}') usada en '{script_data.get('brand')}'.")
 
     if len(distinct_scenes) < 3:
         mismatches.append(f"Escasa variedad visual: solo {len(distinct_scenes)} escenarios distintos (mínimo 3).")
