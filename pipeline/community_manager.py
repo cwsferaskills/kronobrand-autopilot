@@ -136,13 +136,25 @@ def run_community_sync() -> Dict[str, Any]:
                 part="snippet", videoId=vid, maxResults=20, order="time"
             ).execute()
         except Exception as exc:
+            err_txt = str(exc).lower()
+            if "videonotfound" in err_txt or "404" in err_txt or "commentsdisabled" in err_txt:
+                continue
             return {
                 "status": "scope_pending",
                 "reason": f"Requiere scope youtube.force-ssl en YOUTUBE_REFRESH_TOKEN ({type(exc).__name__})",
                 "replies_sent": replies_sent,
             }
 
-        for item in resp.get("items", []):
+        items = resp.get("items", [])
+        # If no comment from KronoBrand exists yet on this live video, post the opening debate comment!
+        has_own_comment = any(
+            "kronobrand" in it["snippet"]["topLevelComment"]["snippet"].get("authorDisplayName", "").lower()
+            for it in items
+        )
+        if not has_own_comment:
+            post_debate_comment(vid, brand)
+
+        for item in items:
             cid = item["id"]
             if cid in replied_set:
                 continue
