@@ -175,7 +175,91 @@
           "viral_score": 676
         }
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-22T00:49:33.124227+00:00",
+      "target_mode": "short",
+      "published_count": 6,
+      "avg_viral_score": 153.17,
+      "winning_sector": "industria_cielo_y_mar",
+      "top_video": {
+        "video_id": "5YigBMfXYao",
+        "views": 919,
+        "likes": 0,
+        "engagement_pct": 0.0,
+        "status": "ok",
+        "brand": "Brand_5",
+        "sector": "industria_cielo_y_mar",
+        "viral_score": 919
+      },
+      "sector_avg_scores": {
+        "industria_cielo_y_mar": 229.75,
+        "motores_y_velocidad": 0.0,
+        "moda_calzado_y_lujo": 0.0
+      },
+      "videos": [
+        {
+          "video_id": "FtG3Akk1rz0",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Hyundai",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 0
+        },
+        {
+          "video_id": "SATJ8L3y59Q",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Lamborghini",
+          "sector": "motores_y_velocidad",
+          "viral_score": 0
+        },
+        {
+          "video_id": "5_w6GzSEgTM",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Nike",
+          "sector": "moda_calzado_y_lujo",
+          "viral_score": 0
+        },
+        {
+          "video_id": "kSMxrSgIOZk",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Brand_4",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 0
+        },
+        {
+          "video_id": "5YigBMfXYao",
+          "views": 919,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Brand_5",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 919
+        },
+        {
+          "video_id": "DTfrX4pdyUU",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Brand_6",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 0
+        }
+      ]
     }
   ],
-  "updated_at": "2026-12-21T23:24:21.833198+00:00"
+  "updated_at": "2026-12-22T00:49:33.124227+00:00"
 }
