@@ -1,31 +1,22 @@
 {
-  "updated_at": "2026-12-22T05:00:50.912911+00:00",
+  "updated_at": "2026-12-22T21:47:27.104118+00:00",
   "target_mode": "short",
   "strategy_mode": "exploit_high_retention",
-  "use_dynamic_gemini_topic": false,
-  "dynamic_target_sector": "industria_cielo_y_mar",
+  "use_dynamic_gemini_topic": true,
+  "dynamic_target_sector": "motores_y_velocidad",
   "winning_sector": "industria_cielo_y_mar",
   "top_performing_brand": "Brand_8",
-  "target_benchmark_viral_score": 11.07,
-  "recommended_next_episode_id": "08",
-  "recommended_brand": "Caterpillar",
-  "recommended_sector": "industria_cielo_y_mar",
+  "target_benchmark_viral_score": 13.67,
+  "recommended_next_episode_id": "10",
+  "recommended_brand": "Nintendo",
+  "recommended_sector": "entretenimiento_y_tecnologia",
   "avoid_brands": [
     "Hyundai",
     "Lamborghini",
-    "Nike"
+    "Nike",
+    "Caterpillar"
   ],
   "queue_next_5": [
-    {
-      "episode_id": "08",
-      "brand": "Caterpillar",
-      "sector": "industria_cielo_y_mar"
-    },
-    {
-      "episode_id": "09",
-      "brand": "Boeing",
-      "sector": "industria_cielo_y_mar"
-    },
     {
       "episode_id": "10",
       "brand": "Nintendo",
@@ -37,8 +28,18 @@
       "sector": "imperios_de_consumo"
     },
     {
+      "episode_id": "05",
+      "brand": "Adidas vs Puma",
+      "sector": "moda_calzado_y_lujo"
+    },
+    {
       "episode_id": "13",
       "brand": "Coca-Cola",
+      "sector": "imperios_de_consumo"
+    },
+    {
+      "episode_id": "14",
+      "brand": "Red Bull",
       "sector": "imperios_de_consumo"
     }
   ]

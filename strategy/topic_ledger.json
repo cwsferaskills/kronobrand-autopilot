@@ -4,13 +4,15 @@
     "Hyundai",
     "Lamborghini",
     "Nike",
-    "Caterpillar"
+    "Caterpillar",
+    "Nintendo"
   ],
   "used_titles": [
     "El billete arrugado que creó un imperio naval #Shorts",
     "El embrague roto que hizo nacer a Lamborghini #Shorts",
     "La waflera arruinada que lanzó a Nike al mundo #Shorts",
-    "El barro de California inventó a Caterpillar #Shorts"
+    "El barro de California inventó a Caterpillar #Shorts",
+    "Un siglo antes de Mario, Nintendo hacía esto #Shorts"
   ],
   "used_urls": [
     "https://www.youtube.com/watch?v=FtG3Akk1rz0",
@@ -21,15 +23,16 @@
     "https://www.youtube.com/watch?v=DTfrX4pdyUU",
     "https://www.youtube.com/watch?v=6LN9KYGQe88",
     "https://www.youtube.com/watch?v=jrBuGN-WrE0",
-    "https://www.youtube.com/watch?v=pMtkVTR1hyM"
+    "https://www.youtube.com/watch?v=pMtkVTR1hyM",
+    "https://www.youtube.com/watch?v=vVnNQCTbcyE"
   ],
-  "last_sector": "industria_cielo_y_mar",
-  "last_layout": "boveda_obsidiana",
+  "last_sector": "entretenimiento_y_tecnologia",
+  "last_layout": "amanecer_ambar",
   "series_counters": {
     "motores_y_velocidad": 2,
     "moda_calzado_y_lujo": 3,
     "industria_cielo_y_mar": 4,
-    "entretenimiento_y_tecnologia": 0,
+    "entretenimiento_y_tecnologia": 1,
     "imperios_de_consumo": 0
   }
 }
