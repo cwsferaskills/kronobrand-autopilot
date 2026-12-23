@@ -1,18 +1,20 @@
 {
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "used_brands": [
     "Hyundai",
     "Lamborghini",
     "Nike",
     "Caterpillar",
-    "Nintendo"
+    "Nintendo",
+    "IKEA"
   ],
   "used_titles": [
     "El billete arrugado que creó un imperio naval #Shorts",
     "El embrague roto que hizo nacer a Lamborghini #Shorts",
     "La waflera arruinada que lanzó a Nike al mundo #Shorts",
     "El barro de California inventó a Caterpillar #Shorts",
-    "Un siglo antes de Mario, Nintendo hacía esto #Shorts"
+    "Un siglo antes de Mario, Nintendo hacía esto #Shorts",
+    "La mesa que no cabía en un auto inventó IKEA #Shorts"
   ],
   "used_urls": [
     "https://www.youtube.com/watch?v=FtG3Akk1rz0",
@@ -24,15 +26,16 @@
     "https://www.youtube.com/watch?v=6LN9KYGQe88",
     "https://www.youtube.com/watch?v=jrBuGN-WrE0",
     "https://www.youtube.com/watch?v=pMtkVTR1hyM",
-    "https://www.youtube.com/watch?v=vVnNQCTbcyE"
+    "https://www.youtube.com/watch?v=vVnNQCTbcyE",
+    "https://www.youtube.com/watch?v=INMhg8pcAjw"
   ],
-  "last_sector": "entretenimiento_y_tecnologia",
-  "last_layout": "amanecer_ambar",
+  "last_sector": "imperios_de_consumo",
+  "last_layout": "estudio_blueprint",
   "series_counters": {
     "motores_y_velocidad": 2,
     "moda_calzado_y_lujo": 3,
     "industria_cielo_y_mar": 4,
     "entretenimiento_y_tecnologia": 1,
-    "imperios_de_consumo": 0
+    "imperios_de_consumo": 1
   }
 }
