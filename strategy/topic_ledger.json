@@ -6,7 +6,8 @@
     "Nike",
     "Caterpillar",
     "Nintendo",
-    "IKEA"
+    "IKEA",
+    "Boeing"
   ],
   "used_titles": [
     "El billete arrugado que creó un imperio naval #Shorts",
@@ -14,7 +15,8 @@
     "La waflera arruinada que lanzó a Nike al mundo #Shorts",
     "El barro de California inventó a Caterpillar #Shorts",
     "Un siglo antes de Mario, Nintendo hacía esto #Shorts",
-    "La mesa que no cabía en un auto inventó IKEA #Shorts"
+    "La mesa que no cabía en un auto inventó IKEA #Shorts",
+    "Un maderero construyó Boeing en un cobertizo rojo #Shorts"
   ],
   "used_urls": [
     "https://www.youtube.com/watch?v=FtG3Akk1rz0",
@@ -27,14 +29,15 @@
     "https://www.youtube.com/watch?v=jrBuGN-WrE0",
     "https://www.youtube.com/watch?v=pMtkVTR1hyM",
     "https://www.youtube.com/watch?v=vVnNQCTbcyE",
-    "https://www.youtube.com/watch?v=INMhg8pcAjw"
+    "https://www.youtube.com/watch?v=INMhg8pcAjw",
+    "https://www.youtube.com/watch?v=291EE-5U7wg"
   ],
-  "last_sector": "imperios_de_consumo",
-  "last_layout": "estudio_blueprint",
+  "last_sector": "industria_cielo_y_mar",
+  "last_layout": "archivo_pergamino",
   "series_counters": {
     "motores_y_velocidad": 2,
     "moda_calzado_y_lujo": 3,
-    "industria_cielo_y_mar": 4,
+    "industria_cielo_y_mar": 5,
     "entretenimiento_y_tecnologia": 1,
     "imperios_de_consumo": 1
   }

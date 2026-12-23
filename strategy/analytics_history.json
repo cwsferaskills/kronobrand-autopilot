@@ -884,7 +884,143 @@
           "viral_score": 24
         }
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-23T21:50:16.574705+00:00",
+      "target_mode": "short",
+      "published_count": 11,
+      "avg_viral_score": 78.45,
+      "winning_sector": "industria_cielo_y_mar",
+      "top_video": {
+        "video_id": "INMhg8pcAjw",
+        "views": 685,
+        "likes": 0,
+        "engagement_pct": 0.0,
+        "status": "ok",
+        "brand": "Brand_11",
+        "sector": "industria_cielo_y_mar",
+        "viral_score": 685
+      },
+      "sector_avg_scores": {
+        "industria_cielo_y_mar": 123.29,
+        "motores_y_velocidad": 0.0,
+        "moda_calzado_y_lujo": 0.0,
+        "entretenimiento_y_tecnologia": 0.0,
+        "imperios_de_consumo": 0.0
+      },
+      "videos": [
+        {
+          "video_id": "FtG3Akk1rz0",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Hyundai",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 0
+        },
+        {
+          "video_id": "SATJ8L3y59Q",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Lamborghini",
+          "sector": "motores_y_velocidad",
+          "viral_score": 0
+        },
+        {
+          "video_id": "5_w6GzSEgTM",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Nike",
+          "sector": "moda_calzado_y_lujo",
+          "viral_score": 0
+        },
+        {
+          "video_id": "kSMxrSgIOZk",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Caterpillar",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 0
+        },
+        {
+          "video_id": "5YigBMfXYao",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Nintendo",
+          "sector": "entretenimiento_y_tecnologia",
+          "viral_score": 0
+        },
+        {
+          "video_id": "DTfrX4pdyUU",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "IKEA",
+          "sector": "imperios_de_consumo",
+          "viral_score": 0
+        },
+        {
+          "video_id": "6LN9KYGQe88",
+          "views": 0,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Brand_7",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 0
+        },
+        {
+          "video_id": "jrBuGN-WrE0",
+          "views": 110,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Brand_8",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 110
+        },
+        {
+          "video_id": "pMtkVTR1hyM",
+          "views": 30,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Brand_9",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 30
+        },
+        {
+          "video_id": "vVnNQCTbcyE",
+          "views": 38,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Brand_10",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 38
+        },
+        {
+          "video_id": "INMhg8pcAjw",
+          "views": 685,
+          "likes": 0,
+          "engagement_pct": 0.0,
+          "status": "ok",
+          "brand": "Brand_11",
+          "sector": "industria_cielo_y_mar",
+          "viral_score": 685
+        }
+      ]
     }
   ],
-  "updated_at": "2026-12-23T04:17:08.494638+00:00"
+  "updated_at": "2026-12-23T21:50:16.574705+00:00"
 }
