@@ -8,9 +8,9 @@
     "Nintendo",
     "IKEA",
     "Boeing",
-    "LEGO",
-    "Adidas vs Puma"
+    "LEGO"
   ],
+  "used_long_brands": [],
   "used_titles": [
     "El billete arrugado que creó un imperio naval #Shorts",
     "El embrague roto que hizo nacer a Lamborghini #Shorts",
@@ -19,37 +19,91 @@
     "Un siglo antes de Mario, Nintendo hacía esto #Shorts",
     "La mesa que no cabía en un auto inventó IKEA #Shorts",
     "Un maderero construyó Boeing en un cobertizo rojo #Shorts",
-    "Adidas vs Puma: La guerra familiar que partió un pueblo en dos",
-    "Un incendio destruyó su taller y así nació LEGO #Shorts",
-    "Dos hermanos dividieron un pueblo y crearon Adidas y Puma #Shorts"
+    "Un incendio destruyó su taller y así nació LEGO #Shorts"
   ],
   "used_urls": [
-    "https://www.youtube.com/watch?v=FtG3Akk1rz0",
-    "https://www.youtube.com/watch?v=SATJ8L3y59Q",
-    "https://www.youtube.com/watch?v=5_w6GzSEgTM",
-    "https://www.youtube.com/watch?v=kSMxrSgIOZk",
-    "https://www.youtube.com/watch?v=5YigBMfXYao",
-    "https://www.youtube.com/watch?v=DTfrX4pdyUU",
-    "https://www.youtube.com/watch?v=6LN9KYGQe88",
-    "https://www.youtube.com/watch?v=jrBuGN-WrE0",
-    "https://www.youtube.com/watch?v=pMtkVTR1hyM",
-    "https://www.youtube.com/watch?v=vVnNQCTbcyE",
-    "https://www.youtube.com/watch?v=INMhg8pcAjw",
-    "https://www.youtube.com/watch?v=291EE-5U7wg",
-    "https://www.youtube.com/watch?v=lwxhPdLQ7uk",
-    "https://www.youtube.com/watch?v=W56Rdw8jwQ0",
-    "https://www.youtube.com/watch?v=AL7trjEd2Mw"
+    "https://www.youtube.com/shorts/5_w6GzSEgTM",
+    "https://www.youtube.com/shorts/5YigBMfXYao",
+    "https://www.youtube.com/shorts/jrBuGN-WrE0",
+    "https://www.youtube.com/shorts/pMtkVTR1hyM",
+    "https://www.youtube.com/shorts/vVnNQCTbcyE",
+    "https://www.youtube.com/shorts/INMhg8pcAjw",
+    "https://www.youtube.com/shorts/291EE-5U7wg",
+    "https://www.youtube.com/shorts/W56Rdw8jwQ0"
   ],
-  "last_sector": "moda_calzado_y_lujo",
+  "published_videos": [
+    {
+      "video_id": "5_w6GzSEgTM",
+      "brand": "Hyundai",
+      "sector": "industria_cielo_y_mar",
+      "mode": "short",
+      "url": "https://www.youtube.com/shorts/5_w6GzSEgTM",
+      "published_at": "2026-12-20"
+    },
+    {
+      "video_id": "5YigBMfXYao",
+      "brand": "Lamborghini",
+      "sector": "motores_y_velocidad",
+      "mode": "short",
+      "url": "https://www.youtube.com/shorts/5YigBMfXYao",
+      "published_at": "2026-12-21"
+    },
+    {
+      "video_id": "jrBuGN-WrE0",
+      "brand": "Nike",
+      "sector": "moda_calzado_y_lujo",
+      "mode": "short",
+      "url": "https://www.youtube.com/shorts/jrBuGN-WrE0",
+      "published_at": "2026-12-21"
+    },
+    {
+      "video_id": "pMtkVTR1hyM",
+      "brand": "Caterpillar",
+      "sector": "industria_cielo_y_mar",
+      "mode": "short",
+      "url": "https://www.youtube.com/shorts/pMtkVTR1hyM",
+      "published_at": "2026-12-22"
+    },
+    {
+      "video_id": "vVnNQCTbcyE",
+      "brand": "Nintendo",
+      "sector": "entretenimiento_y_tecnologia",
+      "mode": "short",
+      "url": "https://www.youtube.com/shorts/vVnNQCTbcyE",
+      "published_at": "2026-12-22"
+    },
+    {
+      "video_id": "INMhg8pcAjw",
+      "brand": "IKEA",
+      "sector": "imperios_de_consumo",
+      "mode": "short",
+      "url": "https://www.youtube.com/shorts/INMhg8pcAjw",
+      "published_at": "2026-12-23"
+    },
+    {
+      "video_id": "291EE-5U7wg",
+      "brand": "Boeing",
+      "sector": "industria_cielo_y_mar",
+      "mode": "short",
+      "url": "https://www.youtube.com/shorts/291EE-5U7wg",
+      "published_at": "2026-12-23"
+    },
+    {
+      "video_id": "W56Rdw8jwQ0",
+      "brand": "LEGO",
+      "sector": "entretenimiento_y_tecnologia",
+      "mode": "short",
+      "url": "https://www.youtube.com/shorts/W56Rdw8jwQ0",
+      "published_at": "2026-12-24"
+    }
+  ],
+  "last_sector": "entretenimiento_y_tecnologia",
   "last_layout": "archivo_pergamino",
   "series_counters": {
-    "motores_y_velocidad": 2,
-    "moda_calzado_y_lujo": 5,
-    "industria_cielo_y_mar": 5,
+    "motores_y_velocidad": 1,
+    "moda_calzado_y_lujo": 1,
+    "industria_cielo_y_mar": 3,
     "entretenimiento_y_tecnologia": 2,
     "imperios_de_consumo": 1
-  },
-  "used_long_brands": [
-    "Adidas vs Puma"
-  ]
+  }
 }
