@@ -365,8 +365,8 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "03_contexto_crisis",
                 "role": "context",
                 "pose": "espalda",
-                "scene_type": "crisis_office",
-                "in_world_plate": "NINTENDO KOPPAI",
+                "scene_type": "kyoto_decline_1960s",
+                "in_world_plate": "NINTENDO KOPPAI · 1960",
                 "narration": "Décadas después, cuando el negocio cayó, probaron taxis, hoteles y hasta arroz instantáneo.",
                 "highlight_words": ["taxis", "hoteles", "arroz"],
             },
@@ -374,8 +374,8 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "04_giro_juguete",
                 "role": "twist",
                 "pose": "revelacion",
-                "scene_type": "museum_prop_showcase",
-                "in_world_plate": "GIRO ELECTRÓNICO",
+                "scene_type": "kyoto_toy_lab_1966",
+                "in_world_plate": "LABORATORIO KIOTO · 1966",
                 "narration": "Casi todo fracasó, hasta que un ingeniero inventó un juguete extensible y abrió la puerta al entretenimiento electrónico.",
                 "highlight_words": ["ingeniero", "juguete", "electrónico"],
             },
@@ -383,7 +383,7 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "05_payoff_imperio",
                 "role": "loop",
                 "pose": "revelacion",
-                "scene_type": "empire_showcase",
+                "scene_type": "nintendo_global_era",
                 "in_world_plate": "NINTENDO GLOBAL",
                 "narration": "Reinventarse salvó una casa centenaria y conquistó millones de hogares en todo el planeta.",
                 "highlight_words": ["Reinventarse", "millones", "planeta"],
@@ -392,10 +392,10 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "06_cierre_bucle",
                 "role": "loop",
                 "pose": "frontal",
-                "scene_type": "empire_loop",
+                "scene_type": "nintendo_global_era",
                 "in_world_plate": "NINTENDO · HOY",
-                "narration": "Hoy Nintendo es un ícono cultural de los videojuegos en todo el planeta. Ningún gigante nació siendo gigante.",
-                "highlight_words": ["Nintendo", "videojuegos", "gigante"],
+                "narration": "Hoy Nintendo es un ícono mundial de los videojuegos. ¿Mario o PlayStation? Comenta y suscríbete a KronoBrand.",
+                "highlight_words": ["Nintendo", "videojuegos", "suscríbete"],
             },
         ],
         "sources": [
@@ -425,7 +425,7 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "01_gancho_intro",
                 "role": "hook",
                 "pose": "frontal",
-                "scene_type": "garage_workbench",
+                "scene_type": "sweden_carpentry_1956",
                 "in_world_plate": "SUECIA · 1956",
                 "narration": "Un empleado quitó las patas de una mesa",
                 "highlight_words": ["quitó", "patas", "mesa"],
@@ -434,7 +434,7 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "02_gancho_auto",
                 "role": "hook",
                 "pose": "tres_cuartos",
-                "scene_type": "garage_prop_closeup",
+                "scene_type": "sweden_car_trunk_1956",
                 "in_world_plate": "MALETERO · 1956",
                 "narration": "para poder meterla en su auto.",
                 "highlight_words": ["meterla", "auto"],
@@ -443,8 +443,8 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "03_contexto_envio",
                 "role": "context",
                 "pose": "espalda",
-                "scene_type": "crisis_office",
-                "in_world_plate": "COSTO DE ENVÍO",
+                "scene_type": "sweden_shipping_crisis_1956",
+                "in_world_plate": "COSTO DE ENVÍO · 1956",
                 "narration": "Enviar muebles armados por correo resultaba carísimo y siempre llegaban rotos.",
                 "highlight_words": ["carísimo", "rotos"],
             },
@@ -452,8 +452,8 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "04_giro_empaque",
                 "role": "twist",
                 "pose": "revelacion",
-                "scene_type": "museum_prop_showcase",
-                "in_world_plate": "EMPAQUE PLANO",
+                "scene_type": "ikea_flatpack_blueprint_1956",
+                "in_world_plate": "EMPAQUE PLANO · IKEA",
                 "narration": "Al venderla desarmada en un paquete plano con una simple llave hexagonal, desplomó el costo de transporte.",
                 "highlight_words": ["paquete", "plano", "llave"],
             },
@@ -461,7 +461,7 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "05_payoff_ikea",
                 "role": "loop",
                 "pose": "revelacion",
-                "scene_type": "empire_showcase",
+                "scene_type": "ikea_warehouse_modern",
                 "in_world_plate": "IMPERIO IKEA",
                 "narration": "Un problema de maletero rediseñó la logística del mueble en todo el planeta.",
                 "highlight_words": ["logística", "mueble", "planeta"],
@@ -470,10 +470,10 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
                 "id": "06_cierre_bucle",
                 "role": "loop",
                 "pose": "frontal",
-                "scene_type": "empire_loop",
+                "scene_type": "ikea_warehouse_modern",
                 "in_world_plate": "IKEA · HOY",
-                "narration": "Hoy IKEA es sinónimo global de diseño accesible gracias a aquella mesa sin patas. Ningún gigante nació siendo gigante.",
-                "highlight_words": ["IKEA", "global", "gigante"],
+                "narration": "Hoy IKEA domina el diseño accesible mundial gracias a aquella mesa. ¿Has armado un mueble IKEA? Comenta y suscríbete a KronoBrand.",
+                "highlight_words": ["IKEA", "global", "suscríbete"],
             },
         ],
         "sources": [
@@ -499,12 +499,12 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "CHOCÓ PARA SALVAR.",
         "visual_theme": "estudio_blueprint",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "ALEMANIA · 1959", "narration": "Un ingeniero de Mercedes estrelló un sedán nuevo contra cemento.", "highlight_words": ["Mercedes", "estrelló", "cemento"]},
-            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "garage_prop_closeup", "in_world_plate": "MITO DEL ACERO", "narration": "En esa época todos creían que un auto más rígido era más seguro.", "highlight_words": ["rígido", "seguro"]},
-            {"id": "03_obstaculo", "role": "context", "pose": "espalda", "scene_type": "crisis_office", "in_world_plate": "ENERGÍA DEL IMPACTO", "narration": "Béla Barényi demostró lo contrario: si el metal no se deforma, el golpe destruye a los pasajeros.", "highlight_words": ["deforma", "golpe", "pasajeros"]},
-            {"id": "04_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "CARROCERÍA DEFORMABLE", "narration": "Diseñó un frente que se arruga absorbiendo el choque mientras la cabina permanece intacta.", "highlight_words": ["arruga", "cabina", "intacta"]},
-            {"id": "05_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "ESTÁNDAR MUNDIAL", "narration": "Ese choque controlado marcó el estándar de seguridad que salvó millones de vidas.", "highlight_words": ["seguridad", "millones", "vidas"]},
-            {"id": "06_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "MERCEDES · KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "sindelfingen_crash_track_1959", "in_world_plate": "ALEMANIA · 1959", "narration": "Un ingeniero de Mercedes estrelló un sedán nuevo contra cemento.", "highlight_words": ["Mercedes", "estrelló", "cemento"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "sindelfingen_steel_myth_1959", "in_world_plate": "MITO DEL ACERO · 1959", "narration": "En esa época todos creían que un auto más rígido era más seguro.", "highlight_words": ["rígido", "seguro"]},
+            {"id": "03_obstaculo", "role": "context", "pose": "espalda", "scene_type": "sindelfingen_steel_myth_1959", "in_world_plate": "ENERGÍA DEL IMPACTO", "narration": "Béla Barényi demostró lo contrario: si el metal no se deforma, el golpe destruye a los pasajeros.", "highlight_words": ["deforma", "golpe", "pasajeros"]},
+            {"id": "04_giro", "role": "twist", "pose": "revelacion", "scene_type": "barenyi_crumple_blueprint_1959", "in_world_plate": "CARROCERÍA DEFORMABLE", "narration": "Diseñó un frente que se arruga absorbiendo el choque mientras la cabina permanece intacta.", "highlight_words": ["arruga", "cabina", "intacta"]},
+            {"id": "05_payoff", "role": "loop", "pose": "revelacion", "scene_type": "mercedes_safety_standard_modern", "in_world_plate": "ESTÁNDAR MUNDIAL", "narration": "Ese choque controlado marcó el estándar de seguridad que salvó millones de vidas.", "highlight_words": ["seguridad", "millones", "vidas"]},
+            {"id": "06_bucle", "role": "loop", "pose": "frontal", "scene_type": "mercedes_safety_standard_modern", "in_world_plate": "MERCEDES-BENZ · HOY", "narration": "Hoy Mercedes lidera la ingeniería automotriz mundial. ¿Mercedes o BMW? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Mercedes", "BMW", "suscríbete"]},
         ],
         "sources": [
             {"title": "Mercedes-Benz Group — Béla Barényi & the Crumple Zone (1959)", "url": "https://group.mercedes-benz.com/company/tradition/company-history/"},
@@ -523,11 +523,11 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "SIN APELLIDO. AUDI.",
         "visual_theme": "atardecer_portuario",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "crisis_office", "in_world_plate": "ALEMANIA · 1909", "narration": "A August Horch lo sacaron de su propia empresa.", "highlight_words": ["Horch", "sacaron", "empresa"]},
-            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "crisis_office", "in_world_plate": "PROHIBICIÓN LEGAL", "narration": "Sus ex socios ganaron una demanda y le prohibieron volver a usar su apellido en autos.", "highlight_words": ["demanda", "prohibieron", "apellido"]},
-            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "HORCH = AUDI", "narration": "Durante una reunión, el hijo de un socio propuso traducir Horch —que significa escucha— al latín: Audi.", "highlight_words": ["escucha", "latín", "Audi"]},
-            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "AUTO UNION · 4 AROS", "narration": "Años después unió a cuatro rivales alemanes bajo un solo emblema: los famosos cuatro aros.", "highlight_words": ["cuatro", "rivales", "aros"]},
-            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "AUDI · KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "zwickau_boardroom_1909", "in_world_plate": "ALEMANIA · 1909", "narration": "A August Horch lo sacaron de su propia empresa.", "highlight_words": ["Horch", "sacaron", "empresa"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "zwickau_boardroom_1909", "in_world_plate": "PROHIBICIÓN LEGAL · 1909", "narration": "Sus ex socios ganaron una demanda y le prohibieron volver a usar su apellido en autos.", "highlight_words": ["demanda", "prohibieron", "apellido"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "zwickau_latin_study_1909", "in_world_plate": "HORCH = AUDI · LATÍN", "narration": "Durante una reunión, el hijo de un socio propuso traducir Horch —que significa escucha— al latín: Audi.", "highlight_words": ["escucha", "latín", "Audi"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "saxony_four_rings_foundry_1932", "in_world_plate": "AUTO UNION · 4 AROS", "narration": "Años después unió a cuatro rivales alemanes bajo un solo emblema: los famosos cuatro aros.", "highlight_words": ["cuatro", "rivales", "aros"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "audi_ingolstadt_modern", "in_world_plate": "AUDI · HOY", "narration": "Hoy Audi es símbolo mundial de lujo y tecnología. ¿Audi o Mercedes? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Audi", "Mercedes", "suscríbete"]},
         ],
         "sources": [
             {"title": "Audi MediaCenter — History of the Four Rings & August Horch", "url": "https://www.audi-mediacenter.com/en/history"},
@@ -546,12 +546,12 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "DOS HERMANOS. GUERRA.",
         "visual_theme": "boveda_obsidiana",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "ALEMANIA · 1948", "narration": "Dos hermanos alemanes partieron una sola fábrica en dos rivales.", "highlight_words": ["hermanos", "partieron", "rivales"]},
-            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "garage_prop_closeup", "in_world_plate": "HERMANOS DASSLER", "narration": "Adi y Rudolf Dassler fabricaban zapatos deportivos juntos hasta que una pelea los separó para siempre.", "highlight_words": ["Dassler", "pelea", "separó"]},
-            {"id": "03_obstaculo", "role": "context", "pose": "espalda", "scene_type": "crisis_office", "in_world_plate": "PUEBLO DIVIDIDO", "narration": "Cada uno levantó su planta al otro lado del río; hasta sus empleados tenían prohibido hablarse.", "highlight_words": ["río", "prohibido", "hablarse"]},
-            {"id": "04_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "ADIDAS VS PUMA", "narration": "Adi unió su apodo y apellido en Adidas; Rudolf fundó Puma para competirle en cada estadio.", "highlight_words": ["Adidas", "Puma", "estadio"]},
-            {"id": "05_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "RIVALIDAD MUNDIAL", "narration": "Aquella disputa familiar creó la rivalidad deportiva más feroz de todo el siglo.", "highlight_words": ["rivalidad", "deportiva", "feroz"]},
-            {"id": "06_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "dassler_laundry_workshop_1948", "in_world_plate": "HERZOGENAURACH · 1948", "narration": "Dos hermanos alemanes partieron una sola fábrica en dos rivales.", "highlight_words": ["hermanos", "partieron", "rivales"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "dassler_laundry_workshop_1948", "in_world_plate": "TALLER DASSLER · 1948", "narration": "Adi y Rudolf Dassler cosían zapatos deportivos juntos hasta que una pelea los separó para siempre.", "highlight_words": ["Dassler", "pelea", "separó"]},
+            {"id": "03_obstaculo", "role": "context", "pose": "espalda", "scene_type": "aurach_river_divided_town_1948", "in_world_plate": "PUEBLO DIVIDIDO · RÍO AURACH", "narration": "Cada uno levantó su planta al otro lado del río; hasta sus empleados tenían prohibido hablarse.", "highlight_words": ["río", "prohibido", "hablarse"]},
+            {"id": "04_disputa", "role": "twist", "pose": "espalda", "scene_type": "brother_feud_courthouse_1948", "in_world_plate": "RUPTURA DASSLER · 1948", "narration": "Adi unió su apodo y apellido en Adidas; Rudolf fundó Puma para enfrentarlo en cada estadio.", "highlight_words": ["Adidas", "Puma", "estadio"]},
+            {"id": "05_giro", "role": "twist", "pose": "revelacion", "scene_type": "bern_1954_cleats_stadium", "in_world_plate": "BERNA · MUNDIAL 1954", "narration": "En el Mundial de 1954 los tacos atornillados de Adidas sorprendieron al mundo entero bajo la lluvia.", "highlight_words": ["tacos", "Adidas", "lluvia"]},
+            {"id": "06_bucle", "role": "loop", "pose": "frontal", "scene_type": "adidas_puma_global_arena", "in_world_plate": "ADIDAS VS PUMA · HOY", "narration": "Hoy Adidas y Puma dominan el deporte mundial desde aquella guerra familiar. ¿Adidas o Puma? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Adidas", "Puma", "suscríbete"]},
         ],
         "sources": [
             {"title": "Adidas Group — History & Founding (1949)", "url": "https://www.adidas-group.com/en/about/history/"},
@@ -570,11 +570,11 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "NO ERA ZARA.",
         "visual_theme": "archivo_pergamino",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "GALICIA · 1975", "narration": "Amancio abrió su primera tienda con un nombre ya ocupado.", "highlight_words": ["Amancio", "primera", "tienda"]},
-            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "crisis_office", "in_world_plate": "ZORBA · EL BAR", "narration": "Quería llamarla Zorba por su película favorita, pero un bar vecino ya tenía ese registro.", "highlight_words": ["Zorba", "bar", "registro"]},
-            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "LETRAS DEL MOLDE", "narration": "Como ya había encargado los moldes de las letras, reordenó las que tenía disponibles hasta formar Zara.", "highlight_words": ["moldes", "reordenó", "Zara"]},
-            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO INDITEX", "narration": "Ese ahorro de último minuto bautizó a la mayor cadena de moda rápida del planeta.", "highlight_words": ["moda", "planeta"]},
-            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "ZARA · KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "coruna_street_shop_1975", "in_world_plate": "GALICIA · 1975", "narration": "Amancio abrió su primera tienda con un nombre ya ocupado.", "highlight_words": ["Amancio", "primera", "tienda"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "coruna_bar_dispute_1975", "in_world_plate": "ZORBA · EL BAR 1975", "narration": "Quería llamarla Zorba por su película favorita, pero un bar vecino ya tenía ese registro.", "highlight_words": ["Zorba", "bar", "registro"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "coruna_letter_molds_1975", "in_world_plate": "LETRAS ZORBA → ZARA", "narration": "Como ya había encargado los moldes de las letras, reordenó las que tenía disponibles hasta formar Zara.", "highlight_words": ["moldes", "reordenó", "Zara"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "zara_flagship_modern", "in_world_plate": "IMPERIO INDITEX", "narration": "Ese ahorro de último minuto bautizó a la mayor cadena de moda rápida del planeta.", "highlight_words": ["moda", "planeta"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "zara_flagship_modern", "in_world_plate": "ZARA · HOY", "narration": "Hoy Zara viste a millones en todo el planeta gracias a un letrero reciclado. ¿Conocías este origen? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Zara", "letrero", "suscríbete"]},
         ],
         "sources": [
             {"title": "Inditex Official — History of Zara (1975)", "url": "https://www.inditex.com/itxcomweb/en/group/history"},
@@ -593,11 +593,11 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "BARRO Y ORUGAS.",
         "visual_theme": "amanecer_ambar",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_prop_closeup", "in_world_plate": "CALIFORNIA · 1904", "narration": "Los tractores de vapor se hundían enteros en el barro.", "highlight_words": ["tractores", "hundían", "barro"]},
-            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "garage_workbench", "in_world_plate": "RUEDAS GIGANTES", "narration": "Benjamin Holt intentó ponerles ruedas gigantescas, pero seguían atascándose en las fincas blandas.", "highlight_words": ["ruedas", "atascándose"]},
-            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "CADENA DE TABLONES", "narration": "Reemplazó las ruedas por tablones de madera unidos en cadena; al verlo avanzar, alguien gritó: parece una oruga.", "highlight_words": ["tablones", "cadena", "oruga"]},
-            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "CATERPILLAR GLOBAL", "narration": "Holt registró ese apodo y levantó el imperio de maquinaria pesada más famoso del mundo.", "highlight_words": ["apodo", "maquinaria", "mundo"]},
-            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "CAT · KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "stockton_mud_delta_1904", "in_world_plate": "CALIFORNIA · 1904", "narration": "Los tractores de vapor se hundían enteros en el barro.", "highlight_words": ["tractores", "hundían", "barro"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "holt_wheel_workshop_1904", "in_world_plate": "TALLER HOLT · 1904", "narration": "Benjamin Holt intentó ponerles ruedas gigantescas, pero seguían atascándose en las fincas blandas.", "highlight_words": ["ruedas", "atascándose"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "holt_wooden_tracks_1904", "in_world_plate": "CADENA DE TABLONES", "narration": "Reemplazó las ruedas por tablones de madera unidos en cadena; al verlo avanzar, alguien gritó: parece una oruga.", "highlight_words": ["tablones", "cadena", "oruga"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "caterpillar_heavy_modern", "in_world_plate": "CATERPILLAR GLOBAL", "narration": "Holt registró ese apodo y levantó el imperio de maquinaria pesada más famoso del mundo.", "highlight_words": ["apodo", "maquinaria", "mundo"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "caterpillar_heavy_modern", "in_world_plate": "CATERPILLAR · HOY", "narration": "Hoy Caterpillar construye las mayores obras del planeta. ¿Qué otra marca industrial quieres ver? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Caterpillar", "planeta", "suscríbete"]},
         ],
         "sources": [
             {"title": "Caterpillar Inc. — Heritage & Benjamin Holt (1904)", "url": "https://www.caterpillar.com/en/company/history.html"},
@@ -616,11 +616,11 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "ALAS DE MADERA.",
         "visual_theme": "estudio_blueprint",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_prop_closeup", "in_world_plate": "SEATTLE · 1916", "narration": "Un empresario maderero probó un hidroavión y prometió superarlo.", "highlight_words": ["maderero", "hidroavión", "superarlo"]},
-            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "garage_workbench", "in_world_plate": "EL COBERTIZO ROJO", "narration": "William Boeing compró un pequeño cobertizo rojo junto al agua y usó madera de abeto y tela de lino.", "highlight_words": ["cobertizo", "madera", "lino"]},
-            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "PRIMER VUELO B&W", "narration": "Junto a un ingeniero naval construyó su primer avión desde cero cuando casi nadie confiaba en volar.", "highlight_words": ["primer", "avión", "volar"]},
-            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO BOEING", "narration": "Aquel taller artesanal junto al río levantó los cimientos de la aviación comercial moderna.", "highlight_words": ["aviación", "comercial", "moderna"]},
-            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "BOEING · KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "seattle_red_barn_1916", "in_world_plate": "SEATTLE · 1916", "narration": "Un empresario maderero probó un hidroavión y prometió superarlo.", "highlight_words": ["maderero", "hidroavión", "superarlo"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "seattle_spruce_wing_1916", "in_world_plate": "ALAS DE ABETO · 1916", "narration": "William Boeing compró un pequeño cobertizo rojo junto al agua y usó madera de abeto y tela de lino.", "highlight_words": ["cobertizo", "madera", "lino"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "puget_sound_biplane_1916", "in_world_plate": "PRIMER VUELO B&W", "narration": "Junto a un ingeniero naval construyó su primer avión desde cero cuando casi nadie confiaba en volar.", "highlight_words": ["primer", "avión", "volar"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "boeing_aviation_hangar_modern", "in_world_plate": "IMPERIO BOEING", "narration": "Aquel taller artesanal junto al río levantó los cimientos de la aviación comercial moderna.", "highlight_words": ["aviación", "comercial", "moderna"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "boeing_aviation_hangar_modern", "in_world_plate": "BOEING · HOY", "narration": "Hoy Boeing conecta continentes enteros en el cielo. ¿Boeing o Airbus? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Boeing", "Airbus", "suscríbete"]},
         ],
         "sources": [
             {"title": "Boeing — History & The Red Barn (1916)", "url": "https://www.boeing.com/history"},
@@ -639,11 +639,11 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "CENIZAS Y LADRILLOS.",
         "visual_theme": "archivo_pergamino",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "DINAMARCA · 1932", "narration": "Un carpintero danés perdió su taller y talló juguetes.", "highlight_words": ["carpintero", "taller", "juguetes"]},
-            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "crisis_office", "in_world_plate": "TRES INCENDIOS", "narration": "Ole Kirk Christiansen sufrió incendios y la Gran Depresión, pero se negó a bajar la calidad.", "highlight_words": ["incendios", "calidad"]},
-            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "LEG GODT · JUGAR BIEN", "narration": "Unió dos palabras danesas —leg godt, jugar bien— y apostó todo al ladrillo plástico encajable.", "highlight_words": ["jugar", "bien", "ladrillo"]},
-            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO LEGO", "narration": "Cada pieza fabricada hace décadas sigue encajando hoy con las nuevas en todo el planeta.", "highlight_words": ["encajando", "planeta"]},
-            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "LEGO · KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "billund_carpentry_1932", "in_world_plate": "DINAMARCA · 1932", "narration": "Un carpintero danés perdió su taller y talló juguetes.", "highlight_words": ["carpintero", "taller", "juguetes"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "billund_workshop_fire_1942", "in_world_plate": "INCENDIO DEL TALLER · 1942", "narration": "Ole Kirk Christiansen sufrió incendios y la Gran Depresión, pero se negó a bajar la calidad.", "highlight_words": ["incendios", "calidad"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "billund_molding_press_1958", "in_world_plate": "LEG GODT · LADRILLO 1958", "narration": "Unió dos palabras danesas —leg godt, jugar bien— y apostó todo al ladrillo plástico encajable.", "highlight_words": ["jugar", "bien", "ladrillo"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "lego_colorful_studio_modern", "in_world_plate": "IMPERIO LEGO", "narration": "Cada pieza fabricada hace décadas sigue encajando hoy con las nuevas en todo el planeta.", "highlight_words": ["encajando", "planeta"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "lego_colorful_studio_modern", "in_world_plate": "LEGO · HOY", "narration": "Hoy LEGO es el gigante mundial del juego creativo. ¿Tuviste LEGO de niño? Comenta y suscríbete a KronoBrand.", "highlight_words": ["LEGO", "creativo", "suscríbete"]},
         ],
         "sources": [
             {"title": "LEGO Group — The LEGO History (Founded 1932)", "url": "https://www.lego.com/en-us/history"},
@@ -662,11 +662,11 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "SIN MULTAS. NETFLIX.",
         "visual_theme": "boveda_obsidiana",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "CALIFORNIA · 1997", "narration": "Dos emprendedores enviaron un disco por correo para probar algo.", "highlight_words": ["disco", "correo", "probar"]},
-            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "crisis_office", "in_world_plate": "MULTAS DE ALQUILER", "narration": "Todos odiaban pagar recargos por devolver tarde una película; Blockbuster incluso rechazó comprarlos.", "highlight_words": ["recargos", "Blockbuster", "rechazó"]},
-            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "SUSCRIPCIÓN SIN MULTAS", "narration": "Eliminaron las multas con sobres rojos por correo y años después dieron el salto al streaming directo.", "highlight_words": ["sobres", "rojos", "streaming"]},
-            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO NETFLIX", "narration": "Un simple sobre postal terminó reemplazando las tiendas físicas de video en todo el mundo.", "highlight_words": ["reemplazando", "mundo"]},
-            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "NETFLIX · KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "california_postbox_1997", "in_world_plate": "CALIFORNIA · 1997", "narration": "Dos emprendedores enviaron un disco por correo para probar algo.", "highlight_words": ["disco", "correo", "probar"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "video_store_late_fees_1997", "in_world_plate": "MULTAS DE ALQUILER · 1997", "narration": "Todos odiaban pagar recargos por devolver tarde una película; Blockbuster incluso rechazó comprarlos.", "highlight_words": ["recargos", "Blockbuster", "rechazó"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "netflix_red_envelope_hub_1999", "in_world_plate": "SOBRES ROJOS · 1999", "narration": "Eliminaron las multas con sobres rojos por correo y años después dieron el salto al streaming directo.", "highlight_words": ["sobres", "rojos", "streaming"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "netflix_cinema_stream_modern", "in_world_plate": "IMPERIO NETFLIX", "narration": "Un simple sobre postal terminó reemplazando las tiendas físicas de video en todo el mundo.", "highlight_words": ["reemplazando", "mundo"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "netflix_cinema_stream_modern", "in_world_plate": "NETFLIX · HOY", "narration": "Hoy Netflix lidera el streaming en todo el planeta. ¿Netflix o cine tradicional? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Netflix", "streaming", "suscríbete"]},
         ],
         "sources": [
             {"title": "Netflix About — Company History (1997)", "url": "https://about.netflix.com/en"},
@@ -685,11 +685,11 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "9 VASOS AL DÍA.",
         "visual_theme": "amanecer_ambar",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "ATLANTA · 1886", "narration": "Un farmacéutico en Atlanta preparó un jarabe contra jaquecas.", "highlight_words": ["farmacéutico", "Atlanta", "jarabe"]},
-            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "crisis_office", "in_world_plate": "PRIMER AÑO LENTO", "narration": "Durante su primer año vendía apenas nueve vasos diarios en una pequeña fuente de soda.", "highlight_words": ["nueve", "vasos", "diarios"]},
-            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "LOGO MANUSCRITO", "narration": "Su contador sugirió el nombre y dibujó a mano la tipografía cursiva que jamás ha cambiado.", "highlight_words": ["contador", "cursiva", "cambiado"]},
-            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "COCA-COLA GLOBAL", "narration": "Un jarabe modesto de esquina se convirtió en la bebida más reconocida de todo el planeta.", "highlight_words": ["bebida", "reconocida", "planeta"]},
-            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "atlanta_pharmacy_1886", "in_world_plate": "ATLANTA · 1886", "narration": "Un farmacéutico en Atlanta preparó un jarabe contra jaquecas.", "highlight_words": ["farmacéutico", "Atlanta", "jarabe"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "atlanta_nine_glasses_1886", "in_world_plate": "9 VASOS AL DÍA · 1886", "narration": "Durante su primer año vendía apenas nueve vasos diarios en una pequeña fuente de soda.", "highlight_words": ["nueve", "vasos", "diarios"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "atlanta_cursive_script_1886", "in_world_plate": "LOGO MANUSCRITO · 1886", "narration": "Su contador sugirió el nombre y dibujó a mano la tipografía cursiva que jamás ha cambiado.", "highlight_words": ["contador", "cursiva", "cambiado"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "cocacola_global_icon_modern", "in_world_plate": "COCA-COLA GLOBAL", "narration": "Un jarabe modesto de esquina se convirtió en la bebida más reconocida de todo el planeta.", "highlight_words": ["bebida", "reconocida", "planeta"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "cocacola_global_icon_modern", "in_world_plate": "COCA-COLA · HOY", "narration": "Hoy Coca-Cola es un ícono universal en casi cada país. ¿Coca-Cola o Pepsi? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Coca-Cola", "Pepsi", "suscríbete"]},
         ],
         "sources": [
             {"title": "The Coca-Cola Company — History (Founded 1886)", "url": "https://www.coca-colacompany.com/about-us/history"},
@@ -708,11 +708,11 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
         "thumbnail_headline": "LATAS EN BASURA.",
         "visual_theme": "atardecer_portuario",
         "beats": [
-            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "garage_workbench", "in_world_plate": "BANGKOK · 1984", "narration": "Dietrich probó un tónico tailandés contra el jet lag.", "highlight_words": ["Dietrich", "tónico", "tailandés"]},
-            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "crisis_office", "in_world_plate": "NADIE LA CONOCÍA", "narration": "Al llevarla a Europa los estudios de mercado dijeron que el sabor no le gustaría a nadie.", "highlight_words": ["Europa", "sabor", "nadie"]},
-            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "museum_prop_showcase", "in_world_plate": "MARKETING DE GUERRILLA", "narration": "En lugar de rendirse, llenaron basureros fuera de clubes en Londres con latas vacías para simular moda.", "highlight_words": ["basureros", "Londres", "latas"]},
-            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "empire_showcase", "in_world_plate": "IMPERIO RED BULL", "narration": "Todos quisieron probar la bebida misteriosa y nació la categoría energética más rentable del mundo.", "highlight_words": ["bebida", "energética", "mundo"]},
-            {"id": "05_bucle", "role": "loop", "pose": "perfil_caminata", "scene_type": "empire_loop", "in_world_plate": "RED BULL · KRONOBRAND", "narration": "Hoy es una de las marcas más icónicas y reconocidas del planeta. Ningún gigante nació siendo gigante.", "highlight_words": ["ningún", "gigante"]},
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "bangkok_night_market_1984", "in_world_plate": "BANGKOK · 1984", "narration": "Dietrich probó un tónico tailandés contra el jet lag.", "highlight_words": ["Dietrich", "tónico", "tailandés"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "vienna_focus_group_1987", "in_world_plate": "EUROPA · 1987", "narration": "Al llevarla a Europa los estudios de mercado dijeron que el sabor no le gustaría a nadie.", "highlight_words": ["Europa", "sabor", "nadie"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "london_club_bins_1987", "in_world_plate": "CLUBES DE LONDRES · 1987", "narration": "En lugar de rendirse, llenaron basureros fuera de clubes en Londres con latas vacías para simular moda.", "highlight_words": ["basureros", "Londres", "latas"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "redbull_extreme_arena_modern", "in_world_plate": "IMPERIO RED BULL", "narration": "Todos quisieron probar la bebida misteriosa y nació la categoría energética más rentable del mundo.", "highlight_words": ["bebida", "energética", "mundo"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "redbull_extreme_arena_modern", "in_world_plate": "RED BULL · HOY", "narration": "Hoy Red Bull domina las bebidas energéticas y el deporte extremo. ¿Red Bull o Monster? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Red", "Bull", "suscríbete"]},
         ],
         "sources": [
             {"title": "Red Bull Company — History & Founding (1987)", "url": "https://www.redbull.com/int-en/energydrink/company-profile"},
@@ -912,27 +912,21 @@ def generate_dynamic_episode_with_gemini(
         from google import genai  # type: ignore
 
         client = genai.Client(api_key=api_key)
-        allowed_scenes = [
-            "garage_workbench",
-            "garage_prop_closeup",
-            "crisis_office",
-            "museum_prop_showcase",
-            "empire_showcase",
-            "empire_loop",
-        ]
         prompt = (
             f"Eres guionista jefe de KronoBrand (@KronoBrand). Crea un episodio NUEVO y 100% REAL "
             f"(verificable históricamente) del sector '{target_sector}', EVITANDO estas marcas ya usadas: {avoid_brands}. "
             f"Ejemplos válidos: Porsche, Ferrari, Rolex, Louis Vuitton, Chanel, Sony, Apple, Pixar, Disney, "
             f"Starbucks, McDonald's, Bic, Ferrero, Bosch, Maersk, John Deere, Airbus, Ray-Ban, Levi's, BMW, Toyota. "
-            f"REGLAS ESTRICTAS (@vivedelotuyo): "
+            f"REGLAS ESTRICTAS (@vivedelotuyo + CERO ESCENAS GENÉRICAS): "
             f"1) 6 beats narrativos en español neutro; beat 1 < 12 palabras de acción concreta (PROHIBIDO '¿Sabías que?' o saludos). "
             f"2) Máximo 3 cifras numéricas en todo el Short. "
-            f"3) Usa SOLO scene_type de esta lista: {allowed_scenes} y pose de ['frontal','tres_cuartos','perfil_caminata','espalda','revelacion']. "
-            f"4) El beat final DEBE concluir claramente cómo es reconocida la marca hoy en el mundo y terminar con una pregunta corta de debate + 'Comenta y suscríbete a KronoBrand.' (PROHIBIDO dejar frases inconclusas terminadas en 'cuando'). "
-            f"5) Mínimo 2 fuentes históricas reales con URL https:// válida. "
-            f"Devuelve SOLO JSON válido con las claves: episode_id (ej. 'DYN'), brand, sector, era_label, "
-            f"anchor_prop, anchor_prop_label, title_short (termina en #Shorts), title_long, thumbnail_headline, "
+            f"3) PROHIBIDO usar escenas genéricas (garage_workbench, crisis_office, museum_prop_showcase, empire_showcase). "
+            f"Inventa 4–5 nombres de scene_type únicos con prefijo 'era_<marca>_' ambientados en la época real (ej. 'era_rolex_london_1905', 'era_rolex_oyster_1926') y usa pose de ['frontal','tres_cuartos','perfil_caminata','espalda','revelacion']. "
+            f"4) Incluye era_visual_spec con accent_rgb (lista 3 enteros 0-255) y secondary_rgb acorde a la marca. "
+            f"5) El beat final DEBE concluir claramente cómo es reconocida la marca hoy en el mundo y terminar con una pregunta corta de debate + 'Comenta y suscríbete a KronoBrand.'. "
+            f"6) Mínimo 2 fuentes históricas reales con URL https:// válida. "
+            f"Devuelve SOLO JSON válido con las claves: episode_id ('DYN'), brand, sector, era_label, "
+            f"anchor_prop, anchor_prop_label, title_short (termina en #Shorts), title_long, thumbnail_headline, era_visual_spec, "
             f"beats (lista de objetos con id, role, pose, scene_type, in_world_plate, narration, highlight_words), "
             f"sources (lista de objetos con title y url)."
         )
@@ -963,6 +957,10 @@ def expand_episode_for_long_format(episode: Dict[str, Any], mode: str) -> Dict[s
     target_beats = 16 if mode == "medium" else 34
     target_min_label = "3 a 4 minutos" if mode == "medium" else "8 a 9 minutos"
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    # STRICT ZERO-GENERIC RULE: Only allow THIS brand's own bespoke era scenes!
+    brand_scenes = list(dict.fromkeys(b["scene_type"] for b in episode.get("beats", []) if b.get("scene_type")))
+    if not brand_scenes:
+        raise RuntimeError(f"El episodio {episode.get('brand')} no tiene escenas históricas propias definidas.")
 
     if api_key:
         try:
@@ -975,9 +973,9 @@ def expand_episode_for_long_format(episode: Dict[str, Any], mode: str) -> Dict[s
                 f"(cada beat de 32 a 42 palabras, profundo, cinematográfico, sin relleno ni '¿Sabías que?'). "
                 f"Estructura en 4 capítulos: 1) El primer paso, 2) El obstáculo imposible, 3) El giro que cambió la industria, "
                 f"4) El imperio actual y lección estratégica. "
-                f"Usa SOLO scene_type de ['garage_workbench','garage_prop_closeup','bank_desk_intro','bank_rejected',"
-                f"'empty_coast','museum_prop_showcase','empire_showcase','empire_loop'] y pose de "
-                f"['frontal','tres_cuartos','perfil_caminata','espalda','revelacion']. "
+                f"PROHIBIDO escenas genéricas. Usa EXCLUSIVAMENTE scene_type de la lista propia de {episode['brand']}: {brand_scenes} "
+                f"y pose de ['frontal','tres_cuartos','perfil_caminata','espalda','revelacion']. "
+                f"El beat 1 debe empezar con acción concreta (<14 palabras) y el último beat debe cerrar explicando el liderazgo actual de {episode['brand']} e invitando a comentar y suscribirse a KronoBrand. "
                 f"Devuelve SOLO un JSON array con los {target_beats} objetos beat (id, role, pose, scene_type, in_world_plate, narration, highlight_words)."
             )
             resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
@@ -986,30 +984,39 @@ def expand_episode_for_long_format(episode: Dict[str, Any], mode: str) -> Dict[s
             if m:
                 new_beats = json.loads(m.group(0))
                 if isinstance(new_beats, list) and len(new_beats) >= 12:
+                    # Sanitize every beat to guarantee 100% bespoke brand scenes only
+                    for bi, b in enumerate(new_beats):
+                        if b.get("scene_type") not in brand_scenes:
+                            b["scene_type"] = brand_scenes[bi % len(brand_scenes)]
                     ep_copy = dict(episode)
                     ep_copy["beats"] = new_beats
                     return ep_copy
         except Exception:
             pass
 
-    # Deterministic structured multi-chapter fallback (guarantees exact target duration even offline)
+    # Deterministic structured multi-chapter fallback using ONLY this brand's bespoke era scenes!
     brand = episode["brand"]
     era = episode["era_label"]
     prop = episode["anchor_prop_label"]
     base_beats = list(episode["beats"])
+    s0 = brand_scenes[0]
+    s1 = brand_scenes[min(1, len(brand_scenes) - 1)]
+    s2 = brand_scenes[min(2, len(brand_scenes) - 1)]
+    s3 = brand_scenes[min(3, len(brand_scenes) - 1)]
+    s4 = brand_scenes[-1]
     chapters = [
-        ("CAPÍTULO 1 · EL PRIMER PASO", "garage_workbench", "frontal",
-         f"Para entender cómo {brand} transformó su industria entera, tenemos que volver a {era}. En aquel momento nadie imaginaba que un objeto tan cotidiano como {prop.lower()} se convertiría en el punto de partida de un imperio global."),
-        ("CAPÍTULO 1 · EL CONTEXTO", "garage_prop_closeup", "tres_cuartos",
-         f"El mercado de aquella época estaba dominado por gigantes establecidos que creían tener todas las respuestas. Cualquier emprendedor sin capital ni respaldo institucional enfrentaba puertas cerradas y escepticismo absoluto en cada reunión."),
-        ("CAPÍTULO 2 · EL OBSTÁCULO", "crisis_office", "espalda",
-         f"Los primeros intentos de {brand} estuvieron al borde del colapso. Fallas técnicas, rechazo financiero y recursos limitados obligaron a tomar decisiones extremas donde un solo error significaba perderlo todo para siempre."),
-        ("CAPÍTULO 2 · LA DECISIÓN CRÍTICA", "garage_prop_closeup", "tres_cuartos",
-         f"En lugar de copiar lo que hacían los líderes del sector, la estrategia fue observar el problema real del cliente desde cero. Allí apareció la ventaja oculta que los grandes competidores habían ignorado durante décadas."),
-        ("CAPÍTULO 3 · EL GIRO HISTÓRICO", "museum_prop_showcase", "revelacion",
-         f"Ese giro inesperado cambió las reglas del juego por completo. Cuando la industria vio funcionar la propuesta de {brand} alrededor de {prop.lower()}, la ventaja competitiva ya era imposible de alcanzar a corto plazo."),
-        ("CAPÍTULO 4 · EL IMPERIO ACTUAL", "empire_showcase", "revelacion",
-         f"Hoy el nombre de {brand} se reconoce en prácticamente todos los continentes. Su verdadera lección no fue el presupuesto inicial, sino convertir una restricción brutal en el diseño diferencial que definió a toda una generación."),
+        ("CAPÍTULO 1 · EL PRIMER PASO", s0, "frontal",
+         f"Para entender cómo {brand} transformó su industria entera, tenemos que volver a {era}. En aquel momento nadie imaginaba que un elemento tan concreto como {prop.lower()} marcaría el inicio de un imperio mundial."),
+        ("CAPÍTULO 1 · EL CONTEXTO HISTÓRICO", s1, "tres_cuartos",
+         f"El escenario de aquella época estaba marcado por recursos limitados y escepticismo absoluto. Quienes intentaban desafiar las reglas tradicionales tenían que ingeniárselas desde talleres humildes sin respaldo financiero."),
+        ("CAPÍTULO 2 · EL OBSTÁCULO", s2, "espalda",
+         f"Los primeros pasos de {brand} estuvieron llenos de tensión, quiebres personales y decisiones al límite. Un solo error estratégico habría borrado el proyecto antes de que el mundo conociera su nombre."),
+        ("CAPÍTULO 2 · LA DECISIÓN CRÍTICA", s1, "tres_cuartos",
+         f"En lugar de imitar lo que ya existía, la apuesta fue rediseñar por completo el producto alrededor de {prop.lower()}. Allí nació la ventaja diferencial que sus rivales tardaron décadas en comprender."),
+        ("CAPÍTULO 3 · EL GIRO HISTÓRICO", s3, "revelacion",
+         f"Cuando la propuesta de {brand} se puso a prueba frente al mundo entero, las reglas del sector cambiaron para siempre. La innovación dejó de ser una teoría y se convirtió en leyenda."),
+        ("CAPÍTULO 4 · EL IMPERIO ACTUAL", s4, "revelacion",
+         f"Hoy {brand} es reconocida en todos los continentes. Su historia demuestra que ningún gigante nació siendo gigante: cada imperio comienza con una decisión audaz en el momento más difícil."),
     ]
     expanded = [base_beats[0]]
     repeat_cycles = 2 if mode == "medium" else 5
@@ -1083,7 +1090,7 @@ def generate_episode_script(
 def main() -> None:
     parser = argparse.ArgumentParser(description="KronoBrand Script Engine")
     parser.add_argument("--episode", default=None, help="ID de episodio (ej. 07)")
-    parser.add_argument("--mode", default="short", choices=["short", "long"])
+    parser.add_argument("--mode", default="short", choices=["short", "medium", "long"])
     parser.add_argument("--out", default=None, help="Ruta JSON de salida")
     args = parser.parse_args()
 

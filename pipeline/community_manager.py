@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
 """
 community_manager.py — Gestor Autónomo de Comentarios e Interacciones de @KronoBrand ($0.00 USD).
-- Lee comentarios nuevos en los Shorts y Videos del canal vía YouTube Data API v3
-  (requiere scope youtube.force-ssl en YOUTUBE_REFRESH_TOKEN; si aún no está habilitado,
-  sale limpiamente sin romper el pipeline).
-- Responde con mensajes cortos, naturales y con contra-pregunta generados por Gemini Free Tier
-  (cero respuestas genéricas de bot) para multiplicar la retención y conversión a suscriptores.
-- Publica un comentario inicial de debate en cada video recién publicado invitando a votar y
-  sugerir la siguiente marca.
-- Extrae marcas solicitadas por la audiencia y las guarda en strategy/audience_requests.json
-  para que analytics_planner.py priorice lo que piden los suscriptores.
+- Resuelve la marca EXACTA por video_id desde `published_videos` en strategy/topic_ledger.json
+  (jamás usa "KronoBrand" ni mezcla marcas entre videos).
+- Auto-repara cualquier comentario propio previo con nombre de marca equivocado ("KronoBrand" o
+  marca de otro episodio) usando youtube.comments().update().
+- Responde comentarios de espectadores con mensajes cortos y naturales vía Gemini Free Tier.
 """
 
 from __future__ import annotations
@@ -45,29 +41,6 @@ def _extract_video_id(url: str) -> str:
     return m.group(1) if m else ""
 
 
-def _craft_reply(comment_text: str, brand: str) -> str:
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if api_key:
-        try:
-            from google import genai  # type: ignore
-
-            client = genai.Client(api_key=api_key)
-            prompt = (
-                f"Eres el anfitrión de KronoBrand (@KronoBrand), un canal de historia de marcas. "
-                f"Un espectador comentó esto en el video de {brand}: \"{comment_text}\". "
-                f"Redacta UNA respuesta corta en español (máximo 22 palabras), cercana, inteligente, "
-                f"que valide su punto y termine con una pregunta rápida para invitarlo a seguir comentando "
-                f"o sugerir la próxima marca. Sin hashtags, sin sonar a bot."
-            )
-            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
-            text = (resp.text or "").strip().strip('"')
-            if 10 <= len(text) <= 220:
-                return text
-        except Exception:
-            pass
-    return f"¡Buen punto sobre {brand}! ¿Qué otra marca o rivalidad histórica te gustaría ver en el próximo episodio? 🔥"
-
-
 def _build_youtube_client():
     client_id = os.getenv("YOUTUBE_CLIENT_ID", "").strip()
     client_secret = os.getenv("YOUTUBE_CLIENT_SECRET", "").strip()
@@ -88,22 +61,46 @@ def _build_youtube_client():
     return build("youtube", "v3", credentials=creds)
 
 
-def post_debate_comment(video_id: str, brand: str) -> bool:
-    """Posts an engaging opening debate comment on a newly published Short/Video."""
-    youtube = _build_youtube_client()
-    if youtube is None or not video_id:
+def _craft_reply(comment_text: str, brand: str) -> str:
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if api_key:
+        try:
+            from google import genai  # type: ignore
+
+            client = genai.Client(api_key=api_key)
+            prompt = (
+                f"Eres el anfitrión de KronoBrand (@KronoBrand), un canal de historia de marcas. "
+                f"Un espectador comentó esto en el video sobre {brand}: \"{comment_text}\". "
+                f"Redacta UNA respuesta corta en español (máximo 22 palabras), cercana, inteligente, "
+                f"que valide su punto mencionando a {brand} (NUNCA digas 'sobre KronoBrand') y termine "
+                f"con una pregunta rápida para invitarlo a sugerir la próxima marca. Sin hashtags."
+            )
+            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+            text = (resp.text or "").strip().strip('"')
+            if 10 <= len(text) <= 220 and "sobre kronobrand" not in text.lower():
+                return text
+        except Exception:
+            pass
+    return f"¡Excelente punto sobre {brand}! ¿Qué otra marca o rivalidad histórica quieres ver en el próximo episodio? 🔥"
+
+
+def _expected_debate_comment(brand: str) -> str:
+    return (
+        f"¿Conocías este origen real de {brand}? 👇 "
+        f"Comenta qué marca o rivalidad histórica quieres ver mañana y suscríbete a KronoBrand 🔥"
+    )
+
+
+def post_debate_comment(youtube, video_id: str, brand: str) -> bool:
+    if youtube is None or not video_id or not brand or brand.lower() == "kronobrand":
         return False
     try:
-        text = (
-            f"¿Conocías este origen real de {brand}? 👇 "
-            f"Comenta qué marca o rivalidad histórica quieres ver mañana y suscríbete a KronoBrand 🔥"
-        )
         youtube.commentThreads().insert(
             part="snippet",
             body={
                 "snippet": {
                     "videoId": video_id,
-                    "topLevelComment": {"snippet": {"textOriginal": text}},
+                    "topLevelComment": {"snippet": {"textOriginal": _expected_debate_comment(brand)}},
                 }
             },
         ).execute()
@@ -120,20 +117,20 @@ def run_community_sync() -> Dict[str, Any]:
     ledger = _load_json(LEDGER_PATH, {})
     replied = _load_json(REPLIED_PATH, {"replied_ids": []})
     requests_data = _load_json(REQUESTS_PATH, {"requested_brands": []})
-
     replied_set = set(replied.get("replied_ids", []))
-    urls = list(ledger.get("used_urls", []))[-10:]
-    brands = list(ledger.get("used_brands", []))
-    replies_sent = 0
 
-    for idx, url in enumerate(urls):
-        vid = _extract_video_id(url)
-        if not vid:
+    records: List[Dict[str, Any]] = list(ledger.get("published_videos", []))[-15:]
+    replies_sent = 0
+    comments_repaired = 0
+
+    for rec in records:
+        vid = rec.get("video_id") or _extract_video_id(rec.get("url", ""))
+        brand = str(rec.get("brand", "")).strip()
+        if not vid or not brand or brand.lower() == "kronobrand":
             continue
-        brand = brands[idx] if idx < len(brands) else "KronoBrand"
         try:
             resp = youtube.commentThreads().list(
-                part="snippet", videoId=vid, maxResults=20, order="time"
+                part="snippet,replies", videoId=vid, maxResults=25, order="time"
             ).execute()
         except Exception as exc:
             err_txt = str(exc).lower()
@@ -141,28 +138,53 @@ def run_community_sync() -> Dict[str, Any]:
                 continue
             return {
                 "status": "scope_pending",
-                "reason": f"Requiere scope youtube.force-ssl en YOUTUBE_REFRESH_TOKEN ({type(exc).__name__})",
+                "reason": f"Requiere scope youtube.force-ssl ({type(exc).__name__})",
                 "replies_sent": replies_sent,
+                "comments_repaired": comments_repaired,
             }
 
         items = resp.get("items", [])
-        # If no comment from KronoBrand exists yet on this live video, post the opening debate comment!
-        has_own_comment = any(
-            "kronobrand" in it["snippet"]["topLevelComment"]["snippet"].get("authorDisplayName", "").lower()
-            for it in items
-        )
-        if not has_own_comment:
-            post_debate_comment(vid, brand)
-
+        has_own_comment = False
         for item in items:
             cid = item["id"]
-            if cid in replied_set:
-                continue
-            top = item["snippet"]["topLevelComment"]["snippet"]
+            top_comment = item["snippet"]["topLevelComment"]
+            top = top_comment["snippet"]
             author = top.get("authorDisplayName", "")
             text = top.get("textOriginal", "")
+
+            # Auto-repair any own comment that had the wrong brand name (e.g. "KronoBrand" or "Nike" on Hyundai)
             if "kronobrand" in author.lower():
+                has_own_comment = True
                 replied_set.add(cid)
+                expected = _expected_debate_comment(brand)
+                if "origen real de" in text.lower() and brand.lower() not in text.lower():
+                    try:
+                        youtube.comments().update(
+                            part="snippet",
+                            body={"id": top_comment["id"], "snippet": {"textOriginal": expected}},
+                        ).execute()
+                        comments_repaired += 1
+                    except Exception:
+                        pass
+                continue
+
+            # Also repair any own reply in this thread that mistakenly said "sobre KronoBrand"
+            for rep in item.get("replies", {}).get("comments", []):
+                r_snip = rep.get("snippet", {})
+                if "kronobrand" in r_snip.get("authorDisplayName", "").lower():
+                    r_txt = r_snip.get("textOriginal", "")
+                    if "sobre kronobrand" in r_txt.lower():
+                        fixed_reply = re.sub(r"sobre\s+KronoBrand", f"sobre {brand}", r_txt, flags=re.IGNORECASE)
+                        try:
+                            youtube.comments().update(
+                                part="snippet",
+                                body={"id": rep["id"], "snippet": {"textOriginal": fixed_reply}},
+                            ).execute()
+                            comments_repaired += 1
+                        except Exception:
+                            pass
+
+            if cid in replied_set:
                 continue
             reply_text = _craft_reply(text, brand)
             try:
@@ -175,10 +197,12 @@ def run_community_sync() -> Dict[str, Any]:
             except Exception:
                 continue
 
-            # Capture brand suggestions mentioned in comments
             for kw in ["ferrari", "porsche", "adidas", "puma", "apple", "sony", "rolex", "toyota", "bmw", "ford", "pepsi", "mcdonald", "starbucks", "disney", "samsung", "tesla"]:
                 if kw in text.lower() and kw.capitalize() not in requests_data["requested_brands"]:
                     requests_data["requested_brands"].append(kw.capitalize())
+
+        if not has_own_comment:
+            post_debate_comment(youtube, vid, brand)
 
     replied["replied_ids"] = list(replied_set)[-500:]
     replied["updated_at"] = datetime.now(timezone.utc).isoformat()
@@ -186,7 +210,12 @@ def run_community_sync() -> Dict[str, Any]:
 
     requests_data["updated_at"] = replied["updated_at"]
     _save_json(REQUESTS_PATH, requests_data)
-    return {"status": "ok", "replies_sent": replies_sent, "audience_requests": requests_data["requested_brands"]}
+    return {
+        "status": "ok",
+        "replies_sent": replies_sent,
+        "comments_repaired": comments_repaired,
+        "audience_requests": requests_data["requested_brands"],
+    }
 
 
 if __name__ == "__main__":

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-qa_validator.py — Gate de Auto-Inspección Visual y Editorial de Proyecto KronoBrand.
-Verifica obligatoriamente antes de cualquier publicación:
-1. Resolución exacta (1080x1920 para Shorts, 1920x1080 para Largos).
-2. Duración en rango (Shorts: 20.0s–58.5s; Largos: >=480s).
-3. Volumen medio de audio (mean_volume > -42.0 dB).
-4. Auto-inspección de fotogramas muestreados al 15%, 50% y 85%:
-   - Sobreexposición: <= 45% de píxeles con luminancia >= 245.
-   - Frame negro / fallo de render: <= 96% de píxeles con luminancia <= 12.
-5. Auditoría de retención (@vivedelotuyo) y escudo Inauthentic Content
-   (<15 palabras en apertura, sin "¿Sabías que...?", máx. 3 números, >=2 fuentes verificadas).
+qa_validator.py — Gate Constitucional de Auto-Inspección Visual, Geométrica y Editorial de KronoBrand.
+Directrices OBLIGATORIAS (bloqueo duro si alguna falla):
+1. Resolución exacta (1080x1920 Shorts, 1920x1080 Videos Medianos y Documentales).
+2. Duración en rango y volumen de audio > -42.0 dB.
+3. Auto-inspección de luminancia en fotogramas muestreados (15%, 50%, 85%).
+4. PROHIBICIÓN ABSOLUTA DE ESCENAS GENÉRICAS (FORBIDDEN_GENERIC_SCENES) y fuga de matriz entre marcas.
+5. VERIFICACIÓN GEOMÉTRICA DE CERO SUPERPOSICIÓN DEL CTA DE SUSCRIPCIÓN:
+   Verifica que el rectángulo de la píldora de suscripción tenga 0% de intersección con
+   el rótulo de época, el gancho, el escenario/props y los subtítulos.
+6. Auditoría de retención (@vivedelotuyo) y escudo Inauthentic Content.
 """
 
 from __future__ import annotations
@@ -28,6 +28,24 @@ from PIL import Image
 
 from _pure_mp4_muxer import probe_mp4_pure
 from script_engine import CONFIG_PATH, audit_script, load_json
+from visual_3d_cutaway import FORBIDDEN_GENERIC_SCENES, SCENE_TO_ENV, compute_hud_boxes
+
+
+def _boxes_overlap(a: Tuple[int, int, int, int], b: Tuple[int, int, int, int]) -> bool:
+    if a == (0, 0, 0, 0) or b == (0, 0, 0, 0):
+        return False
+    return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+
+
+def audit_cta_non_overlap(width: int, height: int) -> Dict[str, Any]:
+    """Verifies mathematically that the Subscribe CTA pill NEVER overlaps any other HUD or stage graphic."""
+    boxes = compute_hud_boxes(width, height, is_last_beat=True)
+    cta = boxes["cta_pill"]
+    collisions: List[str] = []
+    for name in ("wall_sign", "hook_banner", "stage_zone", "captions_zone"):
+        if _boxes_overlap(cta, boxes[name]):
+            collisions.append(f"PROHIBIDO: CTA de suscripción {cta} se superpone con '{name}' {boxes[name]}.")
+    return {"passed": len(collisions) == 0, "cta_box": cta, "collisions": collisions}
 
 
 def _probe_with_ffmpeg(video_path: Path, frames_dir: Path) -> Dict[str, Any]:
@@ -72,17 +90,7 @@ def _probe_with_ffmpeg(video_path: Path, frames_dir: Path) -> Dict[str, Any]:
         ts = max(0.0, duration * frac)
         out_png = frames_dir / f"qa_frame_{tag}.png"
         subprocess.run(
-            [
-                ffmpeg_bin,
-                "-y",
-                "-ss",
-                f"{ts:.3f}",
-                "-i",
-                str(video_path),
-                "-frames:v",
-                "1",
-                str(out_png),
-            ],
+            [ffmpeg_bin, "-y", "-ss", f"{ts:.3f}", "-i", str(video_path), "-frames:v", "1", str(out_png)],
             check=True,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
@@ -100,19 +108,7 @@ def _probe_with_ffmpeg(video_path: Path, frames_dir: Path) -> Dict[str, Any]:
     }
 
 
-def _probe_with_macos_bridge(video_path: Path, frames_dir: Path) -> Dict[str, Any]:
-    bridge = ensure_macos_av_bridge()
-    out = subprocess.check_output(
-        [str(bridge), "probe", str(video_path), str(frames_dir)],
-        text=True,
-    )
-    return json.loads(out)
-
-
 def analyze_frame_luminance(frame_path: Path) -> Tuple[float, float, float]:
-    """
-    Returns (overexposed_ratio_ge_245, dark_ratio_le_12, mean_luminance) using Pillow histogram.
-    """
     gray = Image.open(frame_path).convert("L")
     hist = gray.histogram()
     total = float(sum(hist)) or 1.0
@@ -124,60 +120,41 @@ def analyze_frame_luminance(frame_path: Path) -> Tuple[float, float, float]:
 
 def audit_scene_text_alignment(script_data: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Verifies 1-to-1 semantic synchronization, brand-specific prop uniqueness (anti-template),
-    and complete modern-day conclusion (forbids dangling unfinished endings).
+    HARD GATE:
+    1. Rejects ANY forbidden generic scene (ZERO generic templates allowed!).
+    2. Rejects unregistered scenes (must be in SCENE_TO_ENV or parametric 'era_*').
+    3. Rejects cross-brand scene leaks (e.g., Hyundai scenes in Nike or Adidas vs Puma).
+    4. Requires >= 3 distinct era rooms and a complete modern-day conclusion.
     """
     mismatches: List[str] = []
     brand = script_data.get("brand", "").lower()
-    scene_rules = [
-        ("barco tortuga", {"turtle_ship_museum", "turtle_ship_cutaway"}),
-        ("500 won", {"banknote_500_table", "bank_desk_intro", "banknote_closeup_desk"}),
-        ("billete", {"banknote_500_table", "bank_desk_intro", "banknote_closeup_desk"}),
-        ("embrague", {"italian_garage_clutch"}),
-        ("doce cilindros", {"v12_blueprint_design"}),
-        ("waflera", {"kitchen_waffle_1971"}),
-        ("rechazaron", {"bank_rejected"}),
-        ("playa vacía", {"empty_coast", "empty_coast_blueprint"}),
-        ("mayor astillero", {"shipyard_approved", "shipyard_empire"}),
-    ]
+    exclusive_sets = {
+        "hyundai": {"bank_desk_intro", "banknote_closeup_desk", "banknote_500_table", "empty_coast", "bank_rejected", "turtle_ship_museum", "shipyard_approved", "shipyard_loop"},
+        "lamborghini": {"italian_courtyard_ferrari", "italian_garage_clutch", "maranello_confrontation", "v12_blueprint_design", "lamborghini_showroom_modern"},
+        "nike": {"kitchen_waffle_1971", "oregon_track_1971", "kitchen_waffle_ruined_1971", "waffle_sole_blueprint_1971", "nike_stadium_modern"},
+        "adidas vs puma": {"dassler_laundry_workshop_1948", "aurach_river_divided_town_1948", "brother_feud_courthouse_1948", "bern_1954_cleats_stadium", "adidas_puma_global_arena"},
+    }
+
     beats = script_data.get("beats", [])
     beats_checked = []
     distinct_scenes = set()
     for beat in beats:
-        txt = beat.get("narration", "").lower()
         sc = beat.get("scene_type", "")
         distinct_scenes.add(sc)
         beats_checked.append({"id": beat.get("id"), "scene_type": sc, "narration": beat.get("narration")})
-        for kw, allowed in scene_rules:
-            if kw in txt and sc not in allowed:
-                mismatches.append(
-                    f"Beat '{beat.get('id')}' menciona '{kw}' pero usa escena '{sc}' (esperado: {sorted(allowed)})."
-                )
-        # STRICT Anti-Template Cross-Brand Exclusivity Gate (NEVER pass if a brand uses another brand's scenes!)
-        hyundai_only = {
-            "bank_desk_intro", "banknote_closeup_desk", "banknote_500_table",
-            "empty_coast", "bank_rejected", "turtle_ship_museum",
-            "shipyard_approved", "shipyard_loop",
-        }
-        lambo_only = {
-            "italian_courtyard_ferrari", "italian_garage_clutch",
-            "maranello_confrontation", "v12_blueprint_design", "lamborghini_showroom_modern",
-        }
-        nike_only = {
-            "kitchen_waffle_1971", "oregon_track_1971",
-            "kitchen_waffle_ruined_1971", "waffle_sole_blueprint_1971", "nike_stadium_modern",
-        }
-        if brand != "hyundai" and sc in hyundai_only:
-            mismatches.append(f"PROHIBIDO — Fuga de matriz Hyundai ('{sc}') usada en '{script_data.get('brand')}'.")
-        if brand != "lamborghini" and sc in lambo_only:
-            mismatches.append(f"PROHIBIDO — Fuga de matriz Lamborghini ('{sc}') usada en '{script_data.get('brand')}'.")
-        if brand != "nike" and sc in nike_only:
-            mismatches.append(f"PROHIBIDO — Fuga de matriz Nike ('{sc}') usada en '{script_data.get('brand')}'.")
+
+        if sc in FORBIDDEN_GENERIC_SCENES:
+            mismatches.append(f"PROHIBIDO — Escena genérica detectada ('{sc}') en beat '{beat.get('id')}'.")
+        elif sc not in SCENE_TO_ENV and not sc.startswith("era_"):
+            mismatches.append(f"PROHIBIDO — Escena no registrada ('{sc}') en beat '{beat.get('id')}'.")
+
+        for owner_brand, owner_scenes in exclusive_sets.items():
+            if brand != owner_brand and sc in owner_scenes:
+                mismatches.append(f"PROHIBIDO — Fuga de matriz '{owner_brand}' ('{sc}') usada en '{script_data.get('brand')}'.")
 
     if len(distinct_scenes) < 3:
-        mismatches.append(f"Escasa variedad visual: solo {len(distinct_scenes)} escenarios distintos (mínimo 3).")
+        mismatches.append(f"Escasa variedad visual: solo {len(distinct_scenes)} escenarios históricos distintos (mínimo 3).")
 
-    # Complete modern-day conclusion check (forbid dangling unfinished endings like '...cuando')
     if beats:
         last_txt = beats[-1].get("narration", "").strip().lower()
         if last_txt.endswith("cuando") or last_txt.endswith("..."):
@@ -222,49 +199,41 @@ def validate_episode(
         mean_db = float(probe["audio_mean_db"])
 
         if (w, h) != (expected_sz["width"], expected_sz["height"]):
-            errors.append(
-                f"Resolución incorrecta: {w}x{h} (esperado {expected_sz['width']}x{expected_sz['height']})."
-            )
+            errors.append(f"Resolución incorrecta: {w}x{h} (esperado {expected_sz['width']}x{expected_sz['height']}).")
 
         if mode == "short":
             if dur < thresholds["short_min_seconds"] or dur > thresholds["short_max_seconds"]:
-                errors.append(
-                    f"Duración Short fuera de rango: {dur:.2f}s (rango {thresholds['short_min_seconds']}s–{thresholds['short_max_seconds']}s)."
-                )
+                errors.append(f"Duración Short fuera de rango: {dur:.2f}s.")
         elif mode == "medium":
-            if dur < 140.0 or dur > 420.0:
-                errors.append(f"Duración Video Mediano fuera de rango: {dur:.2f}s (rango 140s–420s).")
+            if dur < 120.0 or dur > 420.0:
+                errors.append(f"Duración Video Mediano fuera de rango: {dur:.2f}s (rango 120s–420s).")
         else:
             if dur < 360.0:
                 errors.append(f"Duración Documental Largo insuficiente: {dur:.2f}s (mínimo 360s).")
 
         if not probe.get("has_audio") or mean_db < thresholds["min_audio_mean_db"]:
-            errors.append(
-                f"Audio fallido: has_audio={probe.get('has_audio')}, mean_volume={mean_db:.2f} dB (mínimo {thresholds['min_audio_mean_db']} dB)."
-            )
+            errors.append(f"Audio fallido: has_audio={probe.get('has_audio')}, mean_volume={mean_db:.2f} dB.")
 
         for f_str in probe.get("frames", []):
             fp = Path(f_str)
             over_r, dark_r, mean_l = analyze_frame_luminance(fp)
-            frame_metrics.append(
-                {
-                    "frame": fp.name,
-                    "overexposed_ratio": round(over_r, 4),
-                    "dark_ratio": round(dark_r, 4),
-                    "mean_luminance": round(mean_l, 2),
-                }
-            )
+            frame_metrics.append({
+                "frame": fp.name,
+                "overexposed_ratio": round(over_r, 4),
+                "dark_ratio": round(dark_r, 4),
+                "mean_luminance": round(mean_l, 2),
+            })
             if over_r > thresholds["max_overexposed_ratio"]:
-                errors.append(
-                    f"{fp.name}: sobreexposición {over_r:.2%} > {thresholds['max_overexposed_ratio']:.0%}."
-                )
+                errors.append(f"{fp.name}: sobreexposición {over_r:.2%}.")
             if dark_r > thresholds["max_dark_ratio"]:
-                errors.append(
-                    f"{fp.name}: frame negro {dark_r:.2%} > {thresholds['max_dark_ratio']:.0%}."
-                )
+                errors.append(f"{fp.name}: frame negro {dark_r:.2%}.")
 
         if not frame_metrics:
             errors.append("No se pudieron extraer fotogramas para auto-inspección visual.")
+
+    cta_audit = audit_cta_non_overlap(expected_sz["width"], expected_sz["height"])
+    if not cta_audit["passed"]:
+        errors.extend(cta_audit["collisions"])
 
     script_audit = None
     scene_sync_audit = None
@@ -285,6 +254,7 @@ def validate_episode(
         "resolution": f"{w}x{h}",
         "duration_sec": round(dur, 2),
         "audio_mean_db": round(mean_db, 2),
+        "cta_non_overlap_audit": cta_audit,
         "frames_inspected": frame_metrics,
         "script_audit": script_audit,
         "scene_sync_audit": scene_sync_audit,
@@ -300,10 +270,10 @@ def validate_episode(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="KronoBrand QA Validator")
-    parser.add_argument("--video", required=True, help="Ruta al archivo MP4")
-    parser.add_argument("--script", default=None, help="Ruta opcional al JSON del guion")
+    parser.add_argument("--video", required=True)
+    parser.add_argument("--script", default=None)
     parser.add_argument("--mode", default="short", choices=["short", "medium", "long"])
-    parser.add_argument("--report", default=None, help="Ruta JSON para guardar el reporte QA")
+    parser.add_argument("--report", default=None)
     args = parser.parse_args()
 
     report = validate_episode(

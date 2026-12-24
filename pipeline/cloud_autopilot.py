@@ -42,8 +42,22 @@ def update_ledger(script: dict, upload_res: dict) -> None:
 
     if upload_res.get("url"):
         used_urls = list(ledger.get("used_urls", []))
-        used_urls.append(upload_res["url"])
+        if upload_res["url"] not in used_urls:
+            used_urls.append(upload_res["url"])
         ledger["used_urls"] = used_urls
+
+        published_videos = list(ledger.get("published_videos", []))
+        vid_id = upload_res.get("video_id", "")
+        if vid_id and not any(v.get("video_id") == vid_id for v in published_videos):
+            published_videos.append({
+                "video_id": vid_id,
+                "brand": script["brand"],
+                "sector": script["sector"],
+                "mode": script.get("mode", "short"),
+                "url": upload_res["url"],
+                "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            })
+        ledger["published_videos"] = published_videos
 
     sector = script["sector"]
     ledger["last_sector"] = sector
