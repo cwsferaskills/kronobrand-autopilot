@@ -10,7 +10,9 @@
     "Boeing",
     "LEGO"
   ],
-  "used_long_brands": [],
+  "used_long_brands": [
+    "Adidas vs Puma"
+  ],
   "used_titles": [
     "El billete arrugado que creó un imperio naval #Shorts",
     "El embrague roto que hizo nacer a Lamborghini #Shorts",
@@ -19,7 +21,8 @@
     "Un siglo antes de Mario, Nintendo hacía esto #Shorts",
     "La mesa que no cabía en un auto inventó IKEA #Shorts",
     "Un maderero construyó Boeing en un cobertizo rojo #Shorts",
-    "Un incendio destruyó su taller y así nació LEGO #Shorts"
+    "Un incendio destruyó su taller y así nació LEGO #Shorts",
+    "Adidas vs Puma: La guerra familiar que partió un pueblo en dos"
   ],
   "used_urls": [
     "https://www.youtube.com/shorts/5_w6GzSEgTM",
@@ -29,7 +32,8 @@
     "https://www.youtube.com/shorts/vVnNQCTbcyE",
     "https://www.youtube.com/shorts/INMhg8pcAjw",
     "https://www.youtube.com/shorts/291EE-5U7wg",
-    "https://www.youtube.com/shorts/W56Rdw8jwQ0"
+    "https://www.youtube.com/shorts/W56Rdw8jwQ0",
+    "https://www.youtube.com/watch?v=N4B7FIqxZvc"
   ],
   "published_videos": [
     {
@@ -95,13 +99,21 @@
       "mode": "short",
       "url": "https://www.youtube.com/shorts/W56Rdw8jwQ0",
       "published_at": "2026-12-24"
+    },
+    {
+      "video_id": "N4B7FIqxZvc",
+      "brand": "Adidas vs Puma",
+      "sector": "moda_calzado_y_lujo",
+      "mode": "medium",
+      "url": "https://www.youtube.com/watch?v=N4B7FIqxZvc",
+      "published_at": "2026-12-24"
     }
   ],
-  "last_sector": "entretenimiento_y_tecnologia",
+  "last_sector": "moda_calzado_y_lujo",
   "last_layout": "archivo_pergamino",
   "series_counters": {
     "motores_y_velocidad": 1,
-    "moda_calzado_y_lujo": 1,
+    "moda_calzado_y_lujo": 2,
     "industria_cielo_y_mar": 3,
     "entretenimiento_y_tecnologia": 2,
     "imperios_de_consumo": 1

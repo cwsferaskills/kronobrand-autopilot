@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-24T21:46:53.746061+00:00",
-  "target_mode": "short",
+  "updated_at": "2026-12-24T22:08:35.632025+00:00",
+  "target_mode": "medium",
   "strategy_mode": "explore_new_sector",
-  "use_dynamic_gemini_topic": true,
-  "dynamic_target_sector": "moda_calzado_y_lujo",
-  "winning_sector": "moda_calzado_y_lujo",
-  "top_performing_brand": "Nike",
-  "target_benchmark_viral_score": 232.14,
+  "use_dynamic_gemini_topic": false,
+  "dynamic_target_sector": "motores_y_velocidad",
+  "winning_sector": "motores_y_velocidad",
+  "top_performing_brand": "Lamborghini",
+  "target_benchmark_viral_score": 935.81,
   "recommended_next_episode_id": "05",
   "recommended_brand": "Adidas vs Puma",
   "recommended_sector": "moda_calzado_y_lujo",
@@ -27,9 +27,9 @@
       "sector": "moda_calzado_y_lujo"
     },
     {
-      "episode_id": "13",
-      "brand": "Coca-Cola",
-      "sector": "imperios_de_consumo"
+      "episode_id": "03",
+      "brand": "Audi",
+      "sector": "motores_y_velocidad"
     },
     {
       "episode_id": "14",
@@ -37,13 +37,13 @@
       "sector": "imperios_de_consumo"
     },
     {
-      "episode_id": "02",
-      "brand": "Mercedes-Benz",
-      "sector": "motores_y_velocidad"
+      "episode_id": "06",
+      "brand": "Zara",
+      "sector": "moda_calzado_y_lujo"
     },
     {
-      "episode_id": "03",
-      "brand": "Audi",
+      "episode_id": "02",
+      "brand": "Mercedes-Benz",
       "sector": "motores_y_velocidad"
     }
   ]
