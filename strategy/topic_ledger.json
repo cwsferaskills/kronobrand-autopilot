@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "used_brands": [
     "Hyundai",
     "Lamborghini",
@@ -10,7 +10,8 @@
     "Boeing",
     "LEGO",
     "Audi",
-    "Adidas vs Puma"
+    "Adidas vs Puma",
+    "Netflix"
   ],
   "used_long_brands": [
     "Adidas vs Puma"
@@ -26,7 +27,8 @@
     "Un incendio destruyó su taller y así nació LEGO #Shorts",
     "Adidas vs Puma: La guerra familiar que partió un pueblo en dos",
     "Le prohibieron usar su apellido y creó Audi #Shorts",
-    "Dos hermanos dividieron un pueblo y crearon Adidas y Puma #Shorts"
+    "Dos hermanos dividieron un pueblo y crearon Adidas y Puma #Shorts",
+    "Un sobre rojo por correo destruyó a Blockbuster #Shorts"
   ],
   "used_urls": [
     "https://www.youtube.com/shorts/5_w6GzSEgTM",
@@ -39,7 +41,8 @@
     "https://www.youtube.com/shorts/W56Rdw8jwQ0",
     "https://www.youtube.com/watch?v=N4B7FIqxZvc",
     "https://www.youtube.com/watch?v=QlS4F0-7r20",
-    "https://www.youtube.com/watch?v=ajhgoqbsdDU"
+    "https://www.youtube.com/watch?v=ajhgoqbsdDU",
+    "https://www.youtube.com/watch?v=I57anJHN9y8"
   ],
   "published_videos": [
     {
@@ -129,15 +132,23 @@
       "mode": "short",
       "url": "https://www.youtube.com/watch?v=ajhgoqbsdDU",
       "published_at": "2026-12-25"
+    },
+    {
+      "video_id": "I57anJHN9y8",
+      "brand": "Netflix",
+      "sector": "entretenimiento_y_tecnologia",
+      "mode": "short",
+      "url": "https://www.youtube.com/watch?v=I57anJHN9y8",
+      "published_at": "2026-12-26"
     }
   ],
-  "last_sector": "moda_calzado_y_lujo",
-  "last_layout": "archivo_pergamino",
+  "last_sector": "entretenimiento_y_tecnologia",
+  "last_layout": "boveda_obsidiana",
   "series_counters": {
     "motores_y_velocidad": 2,
     "moda_calzado_y_lujo": 3,
     "industria_cielo_y_mar": 3,
-    "entretenimiento_y_tecnologia": 2,
+    "entretenimiento_y_tecnologia": 3,
     "imperios_de_consumo": 1
   }
 }

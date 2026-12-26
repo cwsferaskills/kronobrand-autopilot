@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-25T21:48:00.416450+00:00",
+  "updated_at": "2026-12-26T04:00:39.115418+00:00",
   "target_mode": "short",
   "strategy_mode": "exploit_rivalry_and_impossible_bets",
   "use_dynamic_gemini_topic": false,
-  "dynamic_target_sector": "industria_cielo_y_mar",
+  "dynamic_target_sector": "motores_y_velocidad",
   "winning_sector": "motores_y_velocidad",
   "top_performing_brand": "Lamborghini",
-  "target_benchmark_viral_score": 906.08,
-  "recommended_next_episode_id": "05",
-  "recommended_brand": "Adidas vs Puma",
-  "recommended_sector": "moda_calzado_y_lujo",
+  "target_benchmark_viral_score": 955.44,
+  "recommended_next_episode_id": "12",
+  "recommended_brand": "Netflix",
+  "recommended_sector": "entretenimiento_y_tecnologia",
   "avoid_brands": [
     "Hyundai",
     "Lamborghini",
@@ -19,14 +19,10 @@
     "IKEA",
     "Boeing",
     "LEGO",
-    "Audi"
+    "Audi",
+    "Adidas vs Puma"
   ],
   "queue_next_5": [
-    {
-      "episode_id": "05",
-      "brand": "Adidas vs Puma",
-      "sector": "moda_calzado_y_lujo"
-    },
     {
       "episode_id": "12",
       "brand": "Netflix",
@@ -38,9 +34,9 @@
       "sector": "imperios_de_consumo"
     },
     {
-      "episode_id": "06",
-      "brand": "Zara",
-      "sector": "moda_calzado_y_lujo"
+      "episode_id": "02",
+      "brand": "Mercedes-Benz",
+      "sector": "motores_y_velocidad"
     },
     {
       "episode_id": "13",
