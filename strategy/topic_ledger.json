@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "used_brands": [
     "Hyundai",
     "Lamborghini",
@@ -12,7 +12,8 @@
     "Audi",
     "Adidas vs Puma",
     "Netflix",
-    "Red Bull"
+    "Red Bull",
+    "Zara"
   ],
   "used_long_brands": [
     "Adidas vs Puma"
@@ -30,7 +31,8 @@
     "Le prohibieron usar su apellido y creó Audi #Shorts",
     "Dos hermanos dividieron un pueblo y crearon Adidas y Puma #Shorts",
     "Un sobre rojo por correo destruyó a Blockbuster #Shorts",
-    "El truco de la basura que hizo viral a Red Bull #Shorts"
+    "El truco de la basura que hizo viral a Red Bull #Shorts",
+    "Un bar en Galicia obligó a cambiar el nombre de Zara #Shorts"
   ],
   "used_urls": [
     "https://www.youtube.com/shorts/5_w6GzSEgTM",
@@ -45,7 +47,8 @@
     "https://www.youtube.com/watch?v=QlS4F0-7r20",
     "https://www.youtube.com/watch?v=ajhgoqbsdDU",
     "https://www.youtube.com/watch?v=I57anJHN9y8",
-    "https://www.youtube.com/watch?v=62o0rzBcNp0"
+    "https://www.youtube.com/watch?v=62o0rzBcNp0",
+    "https://www.youtube.com/watch?v=wuMvROoVraA"
   ],
   "published_videos": [
     {
@@ -151,13 +154,21 @@
       "mode": "short",
       "url": "https://www.youtube.com/watch?v=62o0rzBcNp0",
       "published_at": "2026-12-26"
+    },
+    {
+      "video_id": "wuMvROoVraA",
+      "brand": "Zara",
+      "sector": "moda_calzado_y_lujo",
+      "mode": "short",
+      "url": "https://www.youtube.com/watch?v=wuMvROoVraA",
+      "published_at": "2026-12-27"
     }
   ],
-  "last_sector": "imperios_de_consumo",
-  "last_layout": "amanecer_ambar",
+  "last_sector": "moda_calzado_y_lujo",
+  "last_layout": "estudio_blueprint",
   "series_counters": {
     "motores_y_velocidad": 2,
-    "moda_calzado_y_lujo": 3,
+    "moda_calzado_y_lujo": 4,
     "industria_cielo_y_mar": 3,
     "entretenimiento_y_tecnologia": 3,
     "imperios_de_consumo": 2
