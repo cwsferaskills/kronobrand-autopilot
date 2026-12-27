@@ -13,7 +13,8 @@
     "Adidas vs Puma",
     "Netflix",
     "Red Bull",
-    "Zara"
+    "Zara",
+    "Coca-Cola"
   ],
   "used_long_brands": [
     "Adidas vs Puma",
@@ -34,7 +35,8 @@
     "Un sobre rojo por correo destruyó a Blockbuster #Shorts",
     "El truco de la basura que hizo viral a Red Bull #Shorts",
     "Un bar en Galicia obligó a cambiar el nombre de Zara #Shorts",
-    "Mercedes-Benz: Cómo estrellar un auto nuevo salvó millones de vidas"
+    "Mercedes-Benz: Cómo estrellar un auto nuevo salvó millones de vidas",
+    "El primer año Coca-Cola vendía apenas nueve vasos al día #Shorts"
   ],
   "used_urls": [
     "https://www.youtube.com/shorts/5_w6GzSEgTM",
@@ -51,7 +53,8 @@
     "https://www.youtube.com/watch?v=I57anJHN9y8",
     "https://www.youtube.com/watch?v=62o0rzBcNp0",
     "https://www.youtube.com/watch?v=wuMvROoVraA",
-    "https://www.youtube.com/watch?v=b9k-gz3OtRM"
+    "https://www.youtube.com/watch?v=b9k-gz3OtRM",
+    "https://www.youtube.com/watch?v=oTSZvg6NNGQ"
   ],
   "published_videos": [
     {
@@ -173,15 +176,23 @@
       "mode": "long",
       "url": "https://www.youtube.com/watch?v=b9k-gz3OtRM",
       "published_at": "2026-12-27"
+    },
+    {
+      "video_id": "oTSZvg6NNGQ",
+      "brand": "Coca-Cola",
+      "sector": "imperios_de_consumo",
+      "mode": "short",
+      "url": "https://www.youtube.com/watch?v=oTSZvg6NNGQ",
+      "published_at": "2026-12-27"
     }
   ],
-  "last_sector": "motores_y_velocidad",
-  "last_layout": "estudio_blueprint",
+  "last_sector": "imperios_de_consumo",
+  "last_layout": "archivo_pergamino",
   "series_counters": {
     "motores_y_velocidad": 3,
     "moda_calzado_y_lujo": 4,
     "industria_cielo_y_mar": 3,
     "entretenimiento_y_tecnologia": 3,
-    "imperios_de_consumo": 2
+    "imperios_de_consumo": 3
   }
 }
