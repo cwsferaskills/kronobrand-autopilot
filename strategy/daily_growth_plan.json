@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-27T03:43:39.050394+00:00",
-  "target_mode": "short",
+  "updated_at": "2026-12-27T19:32:10.592395+00:00",
+  "target_mode": "long",
   "strategy_mode": "exploit_rivalry_and_impossible_bets",
-  "use_dynamic_gemini_topic": true,
+  "use_dynamic_gemini_topic": false,
   "dynamic_target_sector": "motores_y_velocidad",
   "winning_sector": "motores_y_velocidad",
   "top_performing_brand": "Lamborghini",
-  "target_benchmark_viral_score": 898.95,
-  "recommended_next_episode_id": "06",
-  "recommended_brand": "Zara",
-  "recommended_sector": "moda_calzado_y_lujo",
+  "target_benchmark_viral_score": 878.44,
+  "recommended_next_episode_id": "02",
+  "recommended_brand": "Mercedes-Benz",
+  "recommended_sector": "motores_y_velocidad",
   "avoid_brands": [
     "Hyundai",
     "Lamborghini",
@@ -22,18 +22,19 @@
     "Audi",
     "Adidas vs Puma",
     "Netflix",
-    "Red Bull"
+    "Red Bull",
+    "Zara"
   ],
   "queue_next_5": [
-    {
-      "episode_id": "06",
-      "brand": "Zara",
-      "sector": "moda_calzado_y_lujo"
-    },
     {
       "episode_id": "02",
       "brand": "Mercedes-Benz",
       "sector": "motores_y_velocidad"
+    },
+    {
+      "episode_id": "13",
+      "brand": "Coca-Cola",
+      "sector": "imperios_de_consumo"
     }
   ]
 }
