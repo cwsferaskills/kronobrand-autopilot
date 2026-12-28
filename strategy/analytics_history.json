@@ -2816,7 +2816,227 @@
           "viral_score": 0
         }
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-28T04:07:45.845515+00:00",
+      "target_mode": "short",
+      "published_count": 16,
+      "avg_viral_score": 703.88,
+      "winning_sector": "motores_y_velocidad",
+      "top_video": {
+        "video_id": "5YigBMfXYao",
+        "views": 1379,
+        "likes": 59,
+        "comments": 5,
+        "engagement_pct": 4.28,
+        "status": "ok_api",
+        "brand": "Lamborghini",
+        "sector": "motores_y_velocidad",
+        "mode": "short",
+        "viral_score": 2414
+      },
+      "sector_avg_scores": {
+        "industria_cielo_y_mar": 674.33,
+        "motores_y_velocidad": 1260.67,
+        "moda_calzado_y_lujo": 562.25,
+        "entretenimiento_y_tecnologia": 496.0,
+        "imperios_de_consumo": 573.33
+      },
+      "videos": [
+        {
+          "video_id": "5_w6GzSEgTM",
+          "views": 1158,
+          "likes": 35,
+          "comments": 1,
+          "engagement_pct": 3.02,
+          "status": "ok_api",
+          "brand": "Hyundai",
+          "sector": "industria_cielo_y_mar",
+          "mode": "short",
+          "viral_score": 1713
+        },
+        {
+          "video_id": "5YigBMfXYao",
+          "views": 1379,
+          "likes": 59,
+          "comments": 5,
+          "engagement_pct": 4.28,
+          "status": "ok_api",
+          "brand": "Lamborghini",
+          "sector": "motores_y_velocidad",
+          "mode": "short",
+          "viral_score": 2414
+        },
+        {
+          "video_id": "jrBuGN-WrE0",
+          "views": 113,
+          "likes": 9,
+          "comments": 1,
+          "engagement_pct": 7.96,
+          "status": "ok_api",
+          "brand": "Nike",
+          "sector": "moda_calzado_y_lujo",
+          "mode": "short",
+          "viral_score": 278
+        },
+        {
+          "video_id": "pMtkVTR1hyM",
+          "views": 37,
+          "likes": 2,
+          "comments": 1,
+          "engagement_pct": 5.41,
+          "status": "ok_api",
+          "brand": "Caterpillar",
+          "sector": "industria_cielo_y_mar",
+          "mode": "short",
+          "viral_score": 97
+        },
+        {
+          "video_id": "vVnNQCTbcyE",
+          "views": 38,
+          "likes": 1,
+          "comments": 1,
+          "engagement_pct": 2.63,
+          "status": "ok_api",
+          "brand": "Nintendo",
+          "sector": "entretenimiento_y_tecnologia",
+          "mode": "short",
+          "viral_score": 83
+        },
+        {
+          "video_id": "INMhg8pcAjw",
+          "views": 1098,
+          "likes": 19,
+          "comments": 1,
+          "engagement_pct": 1.73,
+          "status": "ok_api",
+          "brand": "IKEA",
+          "sector": "imperios_de_consumo",
+          "mode": "short",
+          "viral_score": 1413
+        },
+        {
+          "video_id": "291EE-5U7wg",
+          "views": 138,
+          "likes": 3,
+          "comments": 1,
+          "engagement_pct": 2.17,
+          "status": "ok_api",
+          "brand": "Boeing",
+          "sector": "industria_cielo_y_mar",
+          "mode": "short",
+          "viral_score": 213
+        },
+        {
+          "video_id": "W56Rdw8jwQ0",
+          "views": 731,
+          "likes": 12,
+          "comments": 1,
+          "engagement_pct": 1.64,
+          "status": "ok_api",
+          "brand": "LEGO",
+          "sector": "entretenimiento_y_tecnologia",
+          "mode": "short",
+          "viral_score": 941
+        },
+        {
+          "video_id": "N4B7FIqxZvc",
+          "views": 7,
+          "likes": 0,
+          "comments": 1,
+          "engagement_pct": 0.0,
+          "status": "ok_api",
+          "brand": "Adidas vs Puma",
+          "sector": "moda_calzado_y_lujo",
+          "mode": "medium",
+          "viral_score": 37
+        },
+        {
+          "video_id": "QlS4F0-7r20",
+          "views": 1038,
+          "likes": 20,
+          "comments": 1,
+          "engagement_pct": 1.93,
+          "status": "ok_api",
+          "brand": "Audi",
+          "sector": "motores_y_velocidad",
+          "mode": "short",
+          "viral_score": 1368
+        },
+        {
+          "video_id": "ajhgoqbsdDU",
+          "views": 1045,
+          "likes": 40,
+          "comments": 3,
+          "engagement_pct": 3.83,
+          "status": "ok_api",
+          "brand": "Adidas vs Puma",
+          "sector": "moda_calzado_y_lujo",
+          "mode": "short",
+          "viral_score": 1735
+        },
+        {
+          "video_id": "I57anJHN9y8",
+          "views": 284,
+          "likes": 10,
+          "comments": 1,
+          "engagement_pct": 3.52,
+          "status": "ok_api",
+          "brand": "Netflix",
+          "sector": "entretenimiento_y_tecnologia",
+          "mode": "short",
+          "viral_score": 464
+        },
+        {
+          "video_id": "62o0rzBcNp0",
+          "views": 57,
+          "likes": 2,
+          "comments": 1,
+          "engagement_pct": 3.51,
+          "status": "ok_api",
+          "brand": "Red Bull",
+          "sector": "imperios_de_consumo",
+          "mode": "short",
+          "viral_score": 117
+        },
+        {
+          "video_id": "wuMvROoVraA",
+          "views": 139,
+          "likes": 2,
+          "comments": 1,
+          "engagement_pct": 1.44,
+          "status": "ok_api",
+          "brand": "Zara",
+          "sector": "moda_calzado_y_lujo",
+          "mode": "short",
+          "viral_score": 199
+        },
+        {
+          "video_id": "b9k-gz3OtRM",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "engagement_pct": 0.0,
+          "status": "ok_api",
+          "brand": "Mercedes-Benz",
+          "sector": "motores_y_velocidad",
+          "mode": "long",
+          "viral_score": 0
+        },
+        {
+          "video_id": "oTSZvg6NNGQ",
+          "views": 160,
+          "likes": 2,
+          "comments": 0,
+          "engagement_pct": 1.25,
+          "status": "ok_api",
+          "brand": "Coca-Cola",
+          "sector": "imperios_de_consumo",
+          "mode": "short",
+          "viral_score": 190
+        }
+      ]
     }
   ],
-  "updated_at": "2026-12-27T21:14:11.951711+00:00"
+  "updated_at": "2026-12-28T04:07:45.845515+00:00"
 }
