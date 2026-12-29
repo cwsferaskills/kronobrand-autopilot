@@ -59,7 +59,8 @@
     "https://www.youtube.com/watch?v=oTSZvg6NNGQ",
     "https://www.youtube.com/watch?v=MiJmPImvDvE",
     "https://www.youtube.com/watch?v=bYFxZzvmHEM",
-    "https://www.youtube.com/watch?v=X7kj0vG2MFI"
+    "https://www.youtube.com/watch?v=X7kj0vG2MFI",
+    "https://www.youtube.com/watch?v=TRZ8qCJE_Wk"
   ],
   "published_videos": [
     {
@@ -213,6 +214,14 @@
       "mode": "short",
       "url": "https://www.youtube.com/watch?v=X7kj0vG2MFI",
       "published_at": "2026-12-29"
+    },
+    {
+      "video_id": "TRZ8qCJE_Wk",
+      "brand": "Hyundai",
+      "sector": "industria_cielo_y_mar",
+      "mode": "short",
+      "url": "https://www.youtube.com/watch?v=TRZ8qCJE_Wk",
+      "published_at": "2026-12-29"
     }
   ],
   "last_sector": "industria_cielo_y_mar",
@@ -220,7 +229,7 @@
   "series_counters": {
     "motores_y_velocidad": 4,
     "moda_calzado_y_lujo": 4,
-    "industria_cielo_y_mar": 5,
+    "industria_cielo_y_mar": 6,
     "entretenimiento_y_tecnologia": 3,
     "imperios_de_consumo": 3
   }
