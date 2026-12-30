@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "used_brands": [
     "Hyundai",
     "Lamborghini",
@@ -60,7 +60,8 @@
     "https://www.youtube.com/watch?v=MiJmPImvDvE",
     "https://www.youtube.com/watch?v=bYFxZzvmHEM",
     "https://www.youtube.com/watch?v=X7kj0vG2MFI",
-    "https://www.youtube.com/watch?v=TRZ8qCJE_Wk"
+    "https://www.youtube.com/watch?v=TRZ8qCJE_Wk",
+    "https://www.youtube.com/watch?v=ev134AquvTw"
   ],
   "published_videos": [
     {
@@ -222,6 +223,14 @@
       "mode": "short",
       "url": "https://www.youtube.com/watch?v=TRZ8qCJE_Wk",
       "published_at": "2026-12-29"
+    },
+    {
+      "video_id": "ev134AquvTw",
+      "brand": "Hyundai",
+      "sector": "industria_cielo_y_mar",
+      "mode": "short",
+      "url": "https://www.youtube.com/watch?v=ev134AquvTw",
+      "published_at": "2026-12-30"
     }
   ],
   "last_sector": "industria_cielo_y_mar",
@@ -229,7 +238,7 @@
   "series_counters": {
     "motores_y_velocidad": 4,
     "moda_calzado_y_lujo": 4,
-    "industria_cielo_y_mar": 6,
+    "industria_cielo_y_mar": 7,
     "entretenimiento_y_tecnologia": 3,
     "imperios_de_consumo": 3
   }
