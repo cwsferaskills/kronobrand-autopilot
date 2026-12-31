@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "used_brands": [
     "Hyundai",
     "Lamborghini",
@@ -19,7 +19,8 @@
   ],
   "used_long_brands": [
     "Adidas vs Puma",
-    "Mercedes-Benz"
+    "Mercedes-Benz",
+    "Hyundai"
   ],
   "used_titles": [
     "El billete arrugado que creó un imperio naval #Shorts",
@@ -38,7 +39,8 @@
     "Un bar en Galicia obligó a cambiar el nombre de Zara #Shorts",
     "Mercedes-Benz: Cómo estrellar un auto nuevo salvó millones de vidas",
     "El primer año Coca-Cola vendía apenas nueve vasos al día #Shorts",
-    "El ingeniero que estrelló un Mercedes nuevo a propósito #Shorts"
+    "El ingeniero que estrelló un Mercedes nuevo a propósito #Shorts",
+    "Hyundai: Cómo un billete de 500 won levantó el mayor astillero del mundo"
   ],
   "used_urls": [
     "https://www.youtube.com/shorts/5_w6GzSEgTM",
@@ -61,7 +63,8 @@
     "https://www.youtube.com/watch?v=bYFxZzvmHEM",
     "https://www.youtube.com/watch?v=X7kj0vG2MFI",
     "https://www.youtube.com/watch?v=TRZ8qCJE_Wk",
-    "https://www.youtube.com/watch?v=ev134AquvTw"
+    "https://www.youtube.com/watch?v=ev134AquvTw",
+    "https://www.youtube.com/watch?v=RKm6dOxMi7k"
   ],
   "published_videos": [
     {
@@ -231,6 +234,14 @@
       "mode": "short",
       "url": "https://www.youtube.com/watch?v=ev134AquvTw",
       "published_at": "2026-12-30"
+    },
+    {
+      "video_id": "RKm6dOxMi7k",
+      "brand": "Hyundai",
+      "sector": "industria_cielo_y_mar",
+      "mode": "medium",
+      "url": "https://www.youtube.com/watch?v=RKm6dOxMi7k",
+      "published_at": "2026-12-31"
     }
   ],
   "last_sector": "industria_cielo_y_mar",
@@ -238,7 +249,7 @@
   "series_counters": {
     "motores_y_velocidad": 4,
     "moda_calzado_y_lujo": 4,
-    "industria_cielo_y_mar": 7,
+    "industria_cielo_y_mar": 8,
     "entretenimiento_y_tecnologia": 3,
     "imperios_de_consumo": 3
   }
