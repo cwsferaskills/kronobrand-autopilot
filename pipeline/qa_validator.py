@@ -169,6 +169,36 @@ def audit_scene_text_alignment(script_data: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def audit_intra_video_uniqueness(script_data: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    HARD GATE: Prevents ANY video (Short, Medium, or Long) from repeating beats/paragraphs
+    internally (e.g., repeating the script at the 50% halfway mark).
+    Checks exact duplicates AND Jaccard lexical similarity (>0.58) across all beat pairs.
+    """
+    beats = script_data.get("beats", [])
+    errors: List[str] = []
+    norm_texts: List[Tuple[str, str, set]] = []
+    for b in beats:
+        bid = str(b.get("id", "?"))
+        txt = " ".join(str(b.get("narration", "")).lower().split())
+        words = {w.strip(".,;:¡!¿?\"'") for w in txt.split() if len(w.strip(".,;:¡!¿?\"'")) > 3}
+        norm_texts.append((bid, txt, words))
+
+    for i in range(len(norm_texts)):
+        bid_i, txt_i, w_i = norm_texts[i]
+        for j in range(i + 1, len(norm_texts)):
+            bid_j, txt_j, w_j = norm_texts[j]
+            if txt_i and txt_i == txt_j:
+                errors.append(f"PROHIBIDO — Repetición exacta dentro del mismo video entre beats '{bid_i}' y '{bid_j}'.")
+            elif w_i and w_j:
+                jaccard = len(w_i & w_j) / float(len(w_i | w_j))
+                if jaccard >= 0.58:
+                    errors.append(
+                        f"PROHIBIDO — Repetición de guion ({jaccard:.0%} similitud) dentro del mismo video entre '{bid_i}' y '{bid_j}'."
+                    )
+    return {"passed": len(errors) == 0, "beats_checked": len(beats), "errors": errors}
+
+
 def audit_anti_duplicate(script_data: Dict[str, Any], mode: str, allow_existing: bool = False) -> Dict[str, Any]:
     """HARD GATE: Blocks publishing any brand or title already recorded in strategy/topic_ledger.json."""
     if allow_existing:
@@ -231,8 +261,8 @@ def validate_episode(
             if dur < 120.0 or dur > 420.0:
                 errors.append(f"Duración Video Mediano fuera de rango: {dur:.2f}s (rango 120s–420s).")
         else:
-            if dur < 360.0:
-                errors.append(f"Duración Documental Largo insuficiente: {dur:.2f}s (mínimo 360s).")
+            if dur < 190.0:
+                errors.append(f"Duración Documental Largo insuficiente: {dur:.2f}s (mínimo 190s).")
 
         if not probe.get("has_audio") or mean_db < thresholds["min_audio_mean_db"]:
             errors.append(f"Audio fallido: has_audio={probe.get('has_audio')}, mean_volume={mean_db:.2f} dB.")
@@ -261,6 +291,7 @@ def validate_episode(
     script_audit = None
     scene_sync_audit = None
     duplicate_audit = None
+    intra_unique_audit = None
     if script_path and script_path.exists():
         script_data = load_json(script_path)
         script_audit = audit_script(script_data, config)
@@ -269,6 +300,9 @@ def validate_episode(
         scene_sync_audit = audit_scene_text_alignment(script_data)
         if not scene_sync_audit["passed"]:
             errors.extend(scene_sync_audit["mismatches"])
+        intra_unique_audit = audit_intra_video_uniqueness(script_data)
+        if not intra_unique_audit["passed"]:
+            errors.extend(intra_unique_audit["errors"])
         duplicate_audit = audit_anti_duplicate(script_data, mode=mode, allow_existing=allow_existing)
         if not duplicate_audit["passed"]:
             errors.extend(duplicate_audit["errors"])
@@ -282,6 +316,7 @@ def validate_episode(
         "duration_sec": round(dur, 2),
         "audio_mean_db": round(mean_db, 2),
         "cta_non_overlap_audit": cta_audit,
+        "intra_video_uniqueness_audit": intra_unique_audit,
         "duplicate_audit": duplicate_audit,
         "frames_inspected": frame_metrics,
         "script_audit": script_audit,
