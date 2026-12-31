@@ -719,6 +719,367 @@ PILOT_CATALOG: List[Dict[str, Any]] = [
             {"title": "Encyclopaedia Britannica — Red Bull GmbH", "url": "https://www.britannica.com/money/Red-Bull-GmbH"},
         ],
     },
+    # --- EXPANSIÓN VERIFICADA EPISODIOS 16–30 (CERO ESCENAS GENÉRICAS · CERO DUPLICADOS) ---
+    {
+        "episode_id": "16",
+        "brand": "Ferrari",
+        "sector": "motores_y_velocidad",
+        "era_label": "1947 · MARANELLO, ITALIA",
+        "anchor_prop": "prancing_horse_shield",
+        "anchor_prop_label": "ESCUDO CAVALLINO 1947",
+        "title_short": "Por qué Ferrari vendió autos de calle que odiaba fabricar #Shorts",
+        "title_long": "Ferrari: Cómo Enzo vendió deportivos de lujo solo para pagar sus carreras",
+        "thumbnail_headline": "SOLO PARA CORRER.",
+        "visual_theme": "boveda_obsidiana",
+        "era_visual_spec": {"accent_rgb": [220, 38, 38], "secondary_rgb": [250, 204, 21]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_ferrari_maranello_1947", "in_world_plate": "MARANELLO · 1947", "narration": "Enzo Ferrari odiaba vender autos a clientes comunes.", "highlight_words": ["Ferrari", "odiaba", "clientes"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "era_ferrari_paddock_1947", "in_world_plate": "DEUDAS DE CARRERAS", "narration": "Su única obsesión era ganar carreras, pero mantener una escudería propia devoraba todo su dinero.", "highlight_words": ["ganar", "carreras", "dinero"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_ferrari_125s_1947", "in_world_plate": "FERRARI 125 S · 1947", "narration": "Decidió fabricar deportivos exclusivos de calle solo para financiar su equipo de pista.", "highlight_words": ["deportivos", "financiar", "pista"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_ferrari_monza_modern", "in_world_plate": "SCUDERIA FERRARI", "narration": "Ese negocio secundario terminó valiendo más que cualquier trofeo y creó el escudo más deseado del motor.", "highlight_words": ["escudo", "deseado", "motor"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_ferrari_monza_modern", "in_world_plate": "FERRARI · HOY", "narration": "Hoy Ferrari es la marca más icónica del lujo deportivo mundial. ¿Ferrari o Lamborghini? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Ferrari", "Lamborghini", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Ferrari Official — History of the Prancing Horse & 125 S (1947)", "url": "https://www.ferrari.com/en-EN/history"},
+            {"title": "Encyclopaedia Britannica — Enzo Ferrari", "url": "https://www.britannica.com/biography/Enzo-Ferrari"},
+        ],
+    },
+    {
+        "episode_id": "17",
+        "brand": "Rolex",
+        "sector": "moda_calzado_y_lujo",
+        "era_label": "1926 · LONDRES / GINEBRA",
+        "anchor_prop": "oyster_aquarium_watch",
+        "anchor_prop_label": "RELOJ EN PECERA 1927",
+        "title_short": "Metió un reloj en una pecera y creó el imperio Rolex #Shorts",
+        "title_long": "Rolex: Cómo cruzar el Canal de la Mancha en 1927 demostró lo imposible",
+        "thumbnail_headline": "BAJO EL AGUA.",
+        "visual_theme": "estudio_blueprint",
+        "era_visual_spec": {"accent_rgb": [22, 163, 74], "secondary_rgb": [234, 179, 8]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_rolex_london_1926", "in_world_plate": "LONDRES · 1926", "narration": "Hans Wilsdorf metió sus relojes dentro de peceras con agua.", "highlight_words": ["relojes", "peceras", "agua"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "era_rolex_workshop_1926", "in_world_plate": "RELOJES FRÁGILES", "narration": "En los años veinte el polvo y la humedad arruinaban cualquier reloj de pulsera en meses.", "highlight_words": ["polvo", "humedad", "pulsera"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_rolex_channel_1927", "in_world_plate": "CANAL DE LA MANCHA · 1927", "narration": "En 1927 le dio un Rolex Oyster a la nadadora Mercedes Gleitze; tras diez horas en mar helado seguía exacto.", "highlight_words": ["Oyster", "diez", "exacto"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_rolex_geneva_modern", "in_world_plate": "ROLEX GINEBRA", "narration": "Aquella prueba pública frente a toda la prensa convirtió a Rolex en sinónimo absoluto de precisión.", "highlight_words": ["prensa", "Rolex", "precisión"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_rolex_geneva_modern", "in_world_plate": "ROLEX · HOY", "narration": "Hoy Rolex domina la alta relojería mundial. ¿Rolex o Omega? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Rolex", "Omega", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Rolex Official — History of the Oyster (1926–1927)", "url": "https://www.rolex.com/about-rolex/history"},
+            {"title": "Encyclopaedia Britannica — Rolex SA", "url": "https://www.britannica.com/money/Rolex-SA"},
+        ],
+    },
+    {
+        "episode_id": "18",
+        "brand": "Disney",
+        "sector": "entretenimiento_y_tecnologia",
+        "era_label": "1928 · TREN A LOS ÁNGELES",
+        "anchor_prop": "mickey_sketch_1928",
+        "anchor_prop_label": "BOCETO EN TREN 1928",
+        "title_short": "Le robaron su personaje y dibujó a Mickey en un tren #Shorts",
+        "title_long": "Disney: La traición de 1928 que dio vida al ratón más famoso del mundo",
+        "thumbnail_headline": "TRAICIÓN EN TREN.",
+        "visual_theme": "amanecer_ambar",
+        "era_visual_spec": {"accent_rgb": [37, 99, 235], "secondary_rgb": [250, 204, 21]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_disney_train_1928", "in_world_plate": "TREN A CALIFORNIA · 1928", "narration": "Walt Disney perdió los derechos de su personaje estrella.", "highlight_words": ["Disney", "perdió", "derechos"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "era_disney_ny_office_1928", "in_world_plate": "CONTRATO PERDIDO", "narration": "Su distribuidor en Nueva York se quedó con el conejo Oswald y contrató a casi todo su equipo.", "highlight_words": ["Oswald", "equipo"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_disney_steamboat_1928", "in_world_plate": "STEAMBOAT WILLIE · 1928", "narration": "En el tren de regreso a California ideó un ratón sonoro; su esposa le cambió el nombre a Mickey.", "highlight_words": ["tren", "ratón", "Mickey"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_disney_castle_modern", "in_world_plate": "IMPERIO DISNEY", "narration": "Aquella traición lo obligó a ser dueño de sus personajes y levantó el mayor estudio del cine.", "highlight_words": ["traición", "estudio", "cine"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_disney_castle_modern", "in_world_plate": "DISNEY · HOY", "narration": "Hoy Disney domina el entretenimiento familiar en todo el planeta. ¿Disney o Pixar? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Disney", "Pixar", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Walt Disney Archives — The Creation of Mickey Mouse (1928)", "url": "https://d23.com/walt-disney-history/"},
+            {"title": "Encyclopaedia Britannica — Walt Disney", "url": "https://www.britannica.com/biography/Walt-Disney"},
+        ],
+    },
+    {
+        "episode_id": "19",
+        "brand": "McDonald's",
+        "sector": "imperios_de_consumo",
+        "era_label": "1948 · SAN BERNARDINO",
+        "anchor_prop": "tennis_court_chalk",
+        "anchor_prop_label": "CANCHA CON TIZA 1948",
+        "title_short": "Dibujaron una cocina con tiza en una cancha de tenis #Shorts",
+        "title_long": "McDonald's: Cómo seis horas con tiza inventaron la comida rápida",
+        "thumbnail_headline": "TIZA Y VELOCIDAD.",
+        "visual_theme": "atardecer_portuario",
+        "era_visual_spec": {"accent_rgb": [220, 38, 38], "secondary_rgb": [250, 204, 21]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_mcd_tennis_1948", "in_world_plate": "CALIFORNIA · 1948", "narration": "Dos hermanos dibujaron una cocina entera sobre una cancha.", "highlight_words": ["hermanos", "cocina", "cancha"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "era_mcd_drivein_1948", "in_world_plate": "MENÚ LENTO · 1948", "narration": "Su restaurante tenía demasiados platos y los clientes esperaban veinte minutos por cada pedido.", "highlight_words": ["platos", "veinte", "minutos"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_mcd_speedee_1948", "in_world_plate": "SISTEMA SPEEDEE", "narration": "Recortaron el menú a nueve productos y ensayaron cada paso con tiza hasta servir en treinta segundos.", "highlight_words": ["nueve", "tiza", "treinta"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_mcd_arches_modern", "in_world_plate": "IMPERIO MCDONALD'S", "narration": "Esa coreografía de cocina inspiró a Ray Kroc y creó la cadena de restaurantes más grande del mundo.", "highlight_words": ["coreografía", "cadena", "mundo"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_mcd_arches_modern", "in_world_plate": "MCDONALD'S · HOY", "narration": "Hoy McDonald's sirve millones de comidas diarias en el planeta. ¿McDonald's o Burger King? Comenta y suscríbete a KronoBrand.", "highlight_words": ["McDonald's", "Burger", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "McDonald's Corporate — Our History (1948 Speedee Service System)", "url": "https://corporate.mcdonalds.com/corpmcd/our-company/who-we-are/our-history.html"},
+            {"title": "Encyclopaedia Britannica — McDonald's", "url": "https://www.britannica.com/money/McDonalds"},
+        ],
+    },
+    {
+        "episode_id": "20",
+        "brand": "Toyota",
+        "sector": "motores_y_velocidad",
+        "era_label": "1933 · NAGOYA, JAPÓN",
+        "anchor_prop": "automatic_loom",
+        "anchor_prop_label": "TELAR AUTOMÁTICO 1924",
+        "title_short": "Toyota vendió su patente de telares para fabricar autos #Shorts",
+        "title_long": "Toyota: De una fábrica de telares textiles al mayor fabricante de autos",
+        "thumbnail_headline": "DE TELARES A AUTOS.",
+        "visual_theme": "archivo_pergamino",
+        "era_visual_spec": {"accent_rgb": [220, 38, 38], "secondary_rgb": [148, 163, 184]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_toyota_loom_1933", "in_world_plate": "NAGOYA · 1933", "narration": "Toyota no nació con motores, sino tejiendo tela en Japón.", "highlight_words": ["Toyota", "tejiendo", "Japón"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "era_toyota_patent_1933", "in_world_plate": "PATENTE DE TELAR", "narration": "Sakichi Toyoda inventó un telar que se detenía solo si un hilo se rompía, eliminando errores.", "highlight_words": ["telar", "hilo", "errores"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_toyota_aa_1936", "in_world_plate": "MODELO AA · 1936", "narration": "Vendió esa patente a una firma británica y le entregó todo el dinero a su hijo para construir autos.", "highlight_words": ["patente", "dinero", "autos"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_toyota_global_modern", "in_world_plate": "TOYOTA GLOBAL", "narration": "Esa misma filosofía de cero defectos dio origen al sistema de calidad que conquistó las carreteras.", "highlight_words": ["defectos", "calidad", "carreteras"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_toyota_global_modern", "in_world_plate": "TOYOTA · HOY", "narration": "Hoy Toyota es el mayor fabricante de automóviles del planeta. ¿Toyota o Honda? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Toyota", "Honda", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Toyota Global — 75 Years of Toyota History (Toyoda Automatic Loom)", "url": "https://www.toyota-global.com/company/history_of_toyota/75years/"},
+            {"title": "Encyclopaedia Britannica — Toyota Motor Corporation", "url": "https://www.britannica.com/money/Toyota-Motor-Corporation"},
+        ],
+    },
+    {
+        "episode_id": "21",
+        "brand": "Samsung",
+        "sector": "entretenimiento_y_tecnologia",
+        "era_label": "1938 · DAEGU, COREA",
+        "anchor_prop": "noodle_crates_1938",
+        "anchor_prop_label": "CAJAS DE FIDEOS 1938",
+        "title_short": "Samsung empezó vendiendo pescado seco y fideos en Corea #Shorts",
+        "title_long": "Samsung: Cómo un almacén de alimentos de 1938 se volvió gigante tech",
+        "thumbnail_headline": "FIDEOS Y CHIPS.",
+        "visual_theme": "estudio_blueprint",
+        "era_visual_spec": {"accent_rgb": [29, 78, 216], "secondary_rgb": [56, 189, 248]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_samsung_daegu_1938", "in_world_plate": "DAEGU · 1938", "narration": "En 1938, Samsung no fabricaba celulares: vendía pescado seco.", "highlight_words": ["1938", "Samsung", "pescado"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "era_samsung_market_1938", "in_world_plate": "TRES ESTRELLAS", "narration": "Lee Byung-chul abrió una pequeña comercializadora de fideos y verduras con apenas cuarenta empleados.", "highlight_words": ["fideos", "cuarenta", "empleados"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_samsung_tv_1969", "in_world_plate": "ELECTRÓNICA · 1969", "narration": "Tras perder casi todo en la guerra, apostó por textiles, seguros y finalmente televisores en blanco y negro.", "highlight_words": ["guerra", "televisores"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_samsung_silicon_modern", "in_world_plate": "SAMSUNG GLOBAL", "narration": "Reinventarse en cada década transformó un puesto de alimentos en un titán de los semiconductores.", "highlight_words": ["Reinventarse", "semiconductores"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_samsung_silicon_modern", "in_world_plate": "SAMSUNG · HOY", "narration": "Hoy Samsung lidera la tecnología móvil y de pantallas en todo el mundo. ¿Samsung o iPhone? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Samsung", "iPhone", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Samsung Newsroom — Corporate History (Founded 1938)", "url": "https://www.samsung.com/us/about-us/our-business/"},
+            {"title": "Encyclopaedia Britannica — Samsung", "url": "https://www.britannica.com/money/Samsung-Electronics"},
+        ],
+    },
+    {
+        "episode_id": "22",
+        "brand": "Levi's",
+        "sector": "moda_calzado_y_lujo",
+        "era_label": "1873 · SAN FRANCISCO",
+        "anchor_prop": "copper_rivets_1873",
+        "anchor_prop_label": "REMACHES DE COBRE",
+        "title_short": "Unos remaches de cobre para mineros inventaron el jean #Shorts",
+        "title_long": "Levi's: Cómo una carta de un sastre en 1872 creó la prenda más usada",
+        "thumbnail_headline": "COBRE Y DENIM.",
+        "visual_theme": "amanecer_ambar",
+        "era_visual_spec": {"accent_rgb": [185, 28, 28], "secondary_rgb": [30, 64, 175]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_levis_mine_1873", "in_world_plate": "CALIFORNIA · 1873", "narration": "A los mineros se les rompían los bolsillos cada semana.", "highlight_words": ["mineros", "bolsillos", "semana"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "era_levis_tailor_1872", "in_world_plate": "SUSTITUTO DE HILO", "narration": "El sastre Jacob Davis reforzó las esquinas con remaches de cobre de sillas de montar.", "highlight_words": ["remaches", "cobre"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_levis_patent_1873", "in_world_plate": "PATENTE · 1873", "narration": "No tenía dinero para la patente, así que le escribió a su proveedor de telas: Levi Strauss.", "highlight_words": ["patente", "Levi", "Strauss"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_levis_denim_modern", "in_world_plate": "IMPERIO LEVI'S", "narration": "Juntos patentaron el pantalón remachado en 1873 y crearon la prenda más usada de la historia.", "highlight_words": ["1873", "prenda", "historia"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_levis_denim_modern", "in_world_plate": "LEVI'S · HOY", "narration": "Hoy Levi's es el ícono universal del denim en todo el planeta. ¿Cuántos jeans tienes? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Levi's", "denim", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Levi Strauss & Co. — History of Blue Jeans (May 20, 1873)", "url": "https://www.levistrauss.com/who-we-are/heritage/"},
+            {"title": "Encyclopaedia Britannica — Levi Strauss & Co.", "url": "https://www.britannica.com/money/Levi-Strauss-and-Co"},
+        ],
+    },
+    {
+        "episode_id": "23",
+        "brand": "Sony",
+        "sector": "entretenimiento_y_tecnologia",
+        "era_label": "1946 · TOKIO, JAPÓN",
+        "anchor_prop": "rice_cooker_1946",
+        "anchor_prop_label": "OLLA ARROCERA 1946",
+        "title_short": "El primer invento de Sony quemaba todo el arroz #Shorts",
+        "title_long": "Sony: De una olla arrocera fallida en 1946 a revolucionar la música",
+        "thumbnail_headline": "ARROZ QUEMADO.",
+        "visual_theme": "boveda_obsidiana",
+        "era_visual_spec": {"accent_rgb": [56, 189, 248], "secondary_rgb": [245, 158, 11]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_sony_tokyo_1946", "in_world_plate": "TOKIO · 1946", "narration": "El primer producto que fabricó Sony fue un desastre total.", "highlight_words": ["primer", "Sony", "desastre"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "era_sony_cooker_1946", "in_world_plate": "OLLA ELÉCTRICA", "narration": "Era una olla arrocera de madera con electrodos que dejaba el arroz crudo arriba y quemado abajo.", "highlight_words": ["olla", "arroz", "quemado"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_sony_walkman_1979", "in_world_plate": "RADIO Y WALKMAN", "narration": "En vez de rendirse, apostaron por miniaturizar radios de bolsillo y luego crearon el inolvidable Walkman.", "highlight_words": ["miniaturizar", "Walkman"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_sony_global_modern", "in_world_plate": "IMPERIO SONY", "narration": "Aprender de aquel primer fracaso llevó a Japón a liderar la electrónica y los videojuegos mundiales.", "highlight_words": ["fracaso", "electrónica", "videojuegos"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_sony_global_modern", "in_world_plate": "SONY · HOY", "narration": "Hoy Sony es un gigante global en consolas, cine y sonido. ¿PlayStation o Xbox? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Sony", "PlayStation", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Sony Group — History Chapter 1: Electric Rice Cooker (1946)", "url": "https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/"},
+            {"title": "Encyclopaedia Britannica — Sony Corporation", "url": "https://www.britannica.com/money/Sony-Corporation"},
+        ],
+    },
+    {
+        "episode_id": "24",
+        "brand": "Porsche",
+        "sector": "motores_y_velocidad",
+        "era_label": "1948 · GMÜND, AUSTRIA",
+        "anchor_prop": "porsche_356_sawmill",
+        "anchor_prop_label": "ASERRADERO GMÜND 1948",
+        "title_short": "Ferry Porsche no halló su auto soñado y lo construyó #Shorts",
+        "title_long": "Porsche: Cómo un aserradero en Austria dio vida al primer 356",
+        "thumbnail_headline": "UN ASERRADERO.",
+        "visual_theme": "atardecer_portuario",
+        "era_visual_spec": {"accent_rgb": [234, 179, 8], "secondary_rgb": [185, 28, 28]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_porsche_sawmill_1948", "in_world_plate": "AUSTRIA · 1948", "narration": "Ferry Porsche construyó su primer deportivo en un aserradero.", "highlight_words": ["Porsche", "deportivo", "aserradero"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "era_porsche_parts_1948", "in_world_plate": "SIN PIEZAS · 1948", "narration": "Tras la guerra no había acero ni fábricas, y no encontraba ningún auto ligero que lo convenciera.", "highlight_words": ["guerra", "ligero"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_porsche_356_1948", "in_world_plate": "PORSCHE 356 · 1948", "narration": "Martilló una carrocería de aluminio a mano sobre piezas recicladas y nació el mítico Porsche 356.", "highlight_words": ["aluminio", "mano", "356"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_porsche_stuttgart_modern", "in_world_plate": "PORSCHE GLOBAL", "narration": "Esa obsesión por el peso ligero creó la silueta deportiva más reconocible de la ingeniería alemana.", "highlight_words": ["silueta", "ingeniería", "alemana"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_porsche_stuttgart_modern", "in_world_plate": "PORSCHE · HOY", "narration": "Hoy Porsche es sinónimo mundial de precisión deportiva. ¿Porsche o Ferrari? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Porsche", "Ferrari", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Porsche Newsroom — History of the 356 in Gmünd (1948)", "url": "https://newsroom.porsche.com/en/history.html"},
+            {"title": "Encyclopaedia Britannica — Porsche AG", "url": "https://www.britannica.com/money/Porsche-AG"},
+        ],
+    },
+    {
+        "episode_id": "25",
+        "brand": "Starbucks",
+        "sector": "imperios_de_consumo",
+        "era_label": "1983 · MILÁN / SEATTLE",
+        "anchor_prop": "espresso_bar_milan",
+        "anchor_prop_label": "BARRA DE MILÁN 1983",
+        "title_short": "Starbucks casi nunca vendió café en vaso hasta este viaje #Shorts",
+        "title_long": "Starbucks: El viaje a Milán en 1983 que cambió cómo tomamos café",
+        "thumbnail_headline": "NO VENDÍA CAFÉ.",
+        "visual_theme": "archivo_pergamino",
+        "era_visual_spec": {"accent_rgb": [22, 163, 74], "secondary_rgb": [244, 235, 216]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_starbucks_seattle_1971", "in_world_plate": "SEATTLE · 1971", "narration": "Durante doce años, Starbucks no vendía tazas de café caliente.", "highlight_words": ["doce", "Starbucks", "tazas"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "era_starbucks_milan_1983", "in_world_plate": "MILÁN · 1983", "narration": "Solo vendían granos en bolsa, hasta que Howard Schultz viajó a Milán y vio los bares de espresso.", "highlight_words": ["granos", "Milán", "espresso"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_starbucks_buyout_1987", "in_world_plate": "TERCER LUGAR · 1987", "narration": "Los dueños rechazaron su idea de cafetería; Schultz abrió la suya y años después compró Starbucks.", "highlight_words": ["rechazaron", "compró", "Starbucks"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_starbucks_global_modern", "in_world_plate": "STARBUCKS GLOBAL", "narration": "Transformó una tienda local de granos en el ritual diario de café más famoso del planeta.", "highlight_words": ["ritual", "café", "planeta"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_starbucks_global_modern", "in_world_plate": "STARBUCKS · HOY", "narration": "Hoy Starbucks está presente en decenas de países. ¿Café de Starbucks o artesanal? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Starbucks", "artesanal", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Starbucks Archive — Company Timeline (1971–1987)", "url": "https://www.starbucks.com/about-us/"},
+            {"title": "Encyclopaedia Britannica — Starbucks", "url": "https://www.britannica.com/money/Starbucks"},
+        ],
+    },
+    {
+        "episode_id": "26",
+        "brand": "Apple",
+        "sector": "entretenimiento_y_tecnologia",
+        "era_label": "1976 · CUPERTINO, EE.UU.",
+        "anchor_prop": "apple_contract_1976",
+        "anchor_prop_label": "CONTRATO DEL 10%",
+        "title_short": "El tercer fundador de Apple vendió su parte en 12 días #Shorts",
+        "title_long": "Apple: La decisión de Ronald Wayne que le costó miles de millones",
+        "thumbnail_headline": "12 DÍAS. 10%.",
+        "visual_theme": "estudio_blueprint",
+        "era_visual_spec": {"accent_rgb": [148, 163, 184], "secondary_rgb": [56, 189, 248]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_apple_desk_1976", "in_world_plate": "CALIFORNIA · 1976", "narration": "Apple tuvo un tercer fundador que casi nadie recuerda hoy.", "highlight_words": ["Apple", "tercer", "fundador"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "era_apple_contract_1976", "in_world_plate": "RONALD WAYNE · 10%", "narration": "Ronald Wayne redactó el contrato original, dibujó el primer logo y recibió diez por ciento.", "highlight_words": ["contrato", "logo", "diez"]},
+            {"id": "03_giro", "role": "twist", "pose": "espalda", "scene_type": "era_apple_exit_1976", "in_world_plate": "12 DÍAS DESPUÉS", "narration": "Asustado por las deudas de Steve Jobs, vendió toda su participación tras solo doce días por ochocientos dólares.", "highlight_words": ["deudas", "doce", "ochocientos"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_apple_park_modern", "in_world_plate": "IMPERIO APPLE", "narration": "Sin saberlo, renunció a una fortuna que hoy superaría cientos de miles de millones de dólares.", "highlight_words": ["fortuna", "millones"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_apple_park_modern", "in_world_plate": "APPLE · HOY", "narration": "Hoy Apple es una de las empresas más valiosas de la historia. ¿Qué habrías hecho tú? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Apple", "valiosas", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Encyclopaedia Britannica — Apple Inc. Founding (April 1, 1976)", "url": "https://www.britannica.com/money/Apple-Inc"},
+            {"title": "Computer History Museum — Apple I & Founding Partnership", "url": "https://computerhistory.org/"},
+        ],
+    },
+    {
+        "episode_id": "27",
+        "brand": "Louis Vuitton",
+        "sector": "moda_calzado_y_lujo",
+        "era_label": "1854 · PARÍS, FRANCIA",
+        "anchor_prop": "flat_trunk_1854",
+        "anchor_prop_label": "BAÚL PLANO 1858",
+        "title_short": "Un baúl plano que se apilaba creó a Louis Vuitton #Shorts",
+        "title_long": "Louis Vuitton: Cómo un joven que caminó a París reinventó el equipaje",
+        "thumbnail_headline": "BAÚL PLANO.",
+        "visual_theme": "amanecer_ambar",
+        "era_visual_spec": {"accent_rgb": [180, 130, 70], "secondary_rgb": [245, 222, 179]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_lv_paris_1854", "in_world_plate": "PARÍS · 1854", "narration": "Un aprendiz caminó dos años hasta París para hacer baúles.", "highlight_words": ["aprendiz", "París", "baúles"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "era_lv_train_1858", "in_world_plate": "TRENES Y BARCOS", "narration": "En esa época todos los baúles tenían tapa curva y se caían al apilarlos en trenes y barcos.", "highlight_words": ["curva", "apilarlos", "trenes"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_lv_trunk_1858", "in_world_plate": "LONA GRIS · 1858", "narration": "Louis Vuitton diseñó un baúl rectangular plano e impermeable que se apilaba perfecto y revolucionó los viajes.", "highlight_words": ["plano", "impermeable", "viajes"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_lv_maison_modern", "in_world_plate": "LOUIS VUITTON", "narration": "La realeza europea agotó sus pedidos y convirtió su taller en la casa de lujo más valiosa del mundo.", "highlight_words": ["realeza", "lujo", "mundo"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_lv_maison_modern", "in_world_plate": "LOUIS VUITTON · HOY", "narration": "Hoy Louis Vuitton lidera la moda de lujo global. ¿Louis Vuitton o Gucci? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Louis", "Gucci", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Louis Vuitton Official — La Maison History (1854–1858)", "url": "https://eu.louisvuitton.com/eng-e1/la-maison/a-legendary-history"},
+            {"title": "Encyclopaedia Britannica — Louis Vuitton", "url": "https://www.britannica.com/money/Louis-Vuitton"},
+        ],
+    },
+    {
+        "episode_id": "28",
+        "brand": "Bic",
+        "sector": "imperios_de_consumo",
+        "era_label": "1950 · CLICHY, FRANCIA",
+        "anchor_prop": "bic_cristal_1950",
+        "anchor_prop_label": "BIC CRISTAL 1950",
+        "title_short": "El bolígrafo barato que vendió cien mil millones #Shorts",
+        "title_long": "BIC: Cómo Marcel Bich perfeccionó una esfera diminuta y conquistó el mundo",
+        "thumbnail_headline": "100 MIL MILLONES.",
+        "visual_theme": "estudio_blueprint",
+        "era_visual_spec": {"accent_rgb": [245, 158, 11], "secondary_rgb": [37, 99, 235]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_bic_clichy_1950", "in_world_plate": "FRANCIA · 1950", "narration": "Marcel Bich compró una patente que nadie lograba hacer funcionar.", "highlight_words": ["Bich", "patente", "funcionar"]},
+            {"id": "02_contexto", "role": "context", "pose": "espalda", "scene_type": "era_bic_ink_1950", "in_world_plate": "TINTA MANCHADA", "narration": "Los primeros bolígrafos eran carísimos, goteaban tinta y arruinaban camisas enteras.", "highlight_words": ["carísimos", "goteaban", "tinta"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_bic_cristal_1950", "in_world_plate": "BIC CRISTAL · 1950", "narration": "Durante dos años perfeccionó una esfera microscópica y lanzó un cuerpo transparente desechable y barato.", "highlight_words": ["esfera", "transparente", "barato"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_bic_global_modern", "in_world_plate": "IMPERIO BIC", "narration": "Quitó la letra hache de su apellido y el BIC Cristal se volvió el objeto más vendido de la historia.", "highlight_words": ["Cristal", "vendido", "historia"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_bic_global_modern", "in_world_plate": "BIC · HOY", "narration": "Hoy BIC sigue en oficinas y escuelas de todo el planeta. ¿Sabías por qué tiene agujero la tapa? Comenta y suscríbete a KronoBrand.", "highlight_words": ["BIC", "agujero", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "BIC Corporate — Our Heritage & The BIC Cristal (1950)", "url": "https://corporate.bic.com/en-us/about-us/our-heritage"},
+            {"title": "MoMA Collection — Marcel Bich BIC Cristal Ballpoint Pen", "url": "https://www.moma.org/collection/works/82141"},
+        ],
+    },
+    {
+        "episode_id": "29",
+        "brand": "Ford",
+        "sector": "industria_cielo_y_mar",
+        "era_label": "1913 · DETROIT, EE.UU.",
+        "anchor_prop": "assembly_rope_1913",
+        "anchor_prop_label": "LÍNEA DE ENSAMBLAJE",
+        "title_short": "Una cuerda de remolque redujo 12 horas a 90 minutos #Shorts",
+        "title_long": "Ford: Cómo una cuerda en Detroit inventó la producción moderna",
+        "thumbnail_headline": "DE 12H A 90 MIN.",
+        "visual_theme": "atardecer_portuario",
+        "era_visual_spec": {"accent_rgb": [29, 78, 216], "secondary_rgb": [203, 213, 225]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_ford_detroit_1913", "in_world_plate": "DETROIT · 1913", "narration": "Henry Ford ató un chasis con una cuerda y lo jaló.", "highlight_words": ["Ford", "chasis", "cuerda"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "era_ford_modelt_1913", "in_world_plate": "12 HORAS POR AUTO", "narration": "Armar un solo Modelo T tardaba doce horas y los obreros perdían tiempo cargando piezas.", "highlight_words": ["doce", "horas", "piezas"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_ford_line_1913", "in_world_plate": "LÍNEA MÓVIL · 1913", "narration": "Al mover el auto frente a cada estación, desplomó el ensamblaje a noventa minutos y bajó el precio a la mitad.", "highlight_words": ["noventa", "minutos", "precio"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_ford_global_modern", "in_world_plate": "IMPERIO FORD", "narration": "De pronto millones de familias pudieron comprar auto y nació la industria moderna tal como la conocemos.", "highlight_words": ["millones", "industria", "moderna"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_ford_global_modern", "in_world_plate": "FORD · HOY", "narration": "Hoy Ford sigue siendo pilar de la industria automotriz mundial. ¿Ford o Chevrolet? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Ford", "Chevrolet", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Ford Corporate — The Moving Assembly Line (1913)", "url": "https://corporate.ford.com/articles/history/moving-assembly-line.html"},
+            {"title": "Encyclopaedia Britannica — Henry Ford", "url": "https://www.britannica.com/biography/Henry-Ford"},
+        ],
+    },
+    {
+        "episode_id": "30",
+        "brand": "Chanel",
+        "sector": "moda_calzado_y_lujo",
+        "era_label": "1921 · PARÍS, FRANCIA",
+        "anchor_prop": "chanel_no5_bottle",
+        "anchor_prop_label": "FRASCO N.º 5 · 1921",
+        "title_short": "Por qué el perfume más famoso del mundo se llama número cinco #Shorts",
+        "title_long": "Chanel: El error de laboratorio de 1921 detrás del icónico N.º 5",
+        "thumbnail_headline": "FRASCO N.º 5.",
+        "visual_theme": "archivo_pergamino",
+        "era_visual_spec": {"accent_rgb": [244, 240, 232], "secondary_rgb": [234, 179, 8]},
+        "beats": [
+            {"id": "01_gancho", "role": "hook", "pose": "frontal", "scene_type": "era_chanel_paris_1921", "in_world_plate": "PARÍS · 1921", "narration": "Coco Chanel eligió la muestra cinco sobre una mesa.", "highlight_words": ["Chanel", "muestra", "cinco"]},
+            {"id": "02_contexto", "role": "context", "pose": "tres_cuartos", "scene_type": "era_chanel_lab_1921", "in_world_plate": "LABORATORIO · 1921", "narration": "Quería un perfume moderno que no oliera a una sola flor, sino a mujer libre y audaz.", "highlight_words": ["perfume", "moderno", "audaz"]},
+            {"id": "03_giro", "role": "twist", "pose": "revelacion", "scene_type": "era_chanel_bottle_1921", "in_world_plate": "CHANEL N.º 5", "narration": "El perfumista añadió por error una dosis extra de aldehídos en el frasco cinco y creó un aroma inolvidable.", "highlight_words": ["error", "frasco", "cinco"]},
+            {"id": "04_payoff", "role": "loop", "pose": "revelacion", "scene_type": "era_chanel_maison_modern", "in_world_plate": "MAISON CHANEL", "narration": "Con un envase minimalista de farmacia y su número de la suerte, nació la fragancia más vendida del siglo.", "highlight_words": ["minimalista", "fragancia", "siglo"]},
+            {"id": "05_bucle", "role": "loop", "pose": "frontal", "scene_type": "era_chanel_maison_modern", "in_world_plate": "CHANEL · HOY", "narration": "Hoy Chanel es un emblema eterno de la alta costura mundial. ¿Chanel o Dior? Comenta y suscríbete a KronoBrand.", "highlight_words": ["Chanel", "Dior", "suscríbete"]},
+        ],
+        "sources": [
+            {"title": "Chanel Official — Inside Chanel: N°5 (1921)", "url": "https://www.chanel.com/us/about-chanel/the-history/"},
+            {"title": "Encyclopaedia Britannica — Coco Chanel", "url": "https://www.britannica.com/biography/Coco-Chanel"},
+        ],
+    },
 ]
 
 
@@ -831,21 +1192,22 @@ def build_youtube_description(script: Dict[str, Any], mode: str = "short") -> st
     return "\n".join(lines)
 
 
-def pick_episode(episode_id: Optional[str], ledger: Dict[str, Any]) -> Dict[str, Any]:
+def pick_episode(episode_id: Optional[str], ledger: Dict[str, Any], mode: str = "short") -> Dict[str, Any]:
     if episode_id:
         norm = episode_id.zfill(2)
         for item in PILOT_CATALOG:
             if item["episode_id"] == norm:
                 return dict(item)
-        raise ValueError(f"Episodio {episode_id} no encontrado en el catálogo piloto.")
+        raise ValueError(f"Episodio {episode_id} no encontrado en el catálogo.")
 
-    # Prefer recommendation from analytics_planner.py (strategy/daily_growth_plan.json)
+    used = set(ledger.get("used_long_brands", [])) if mode in ("medium", "long") else set(ledger.get("used_brands", []))
+
+    # Prefer recommendation from analytics_planner.py (strategy/daily_growth_plan.json) ONLY if truly unused!
     plan_path = ROOT_DIR / "strategy" / "daily_growth_plan.json"
     if plan_path.exists():
         try:
             plan = load_json(plan_path)
             rec_id = str(plan.get("recommended_next_episode_id", "")).zfill(2)
-            used = set(ledger.get("used_brands", []))
             for item in PILOT_CATALOG:
                 if item["episode_id"] == rec_id and item["brand"] not in used:
                     chosen = dict(item)
@@ -856,14 +1218,16 @@ def pick_episode(episode_id: Optional[str], ledger: Dict[str, Any]) -> Dict[str,
         except Exception:
             pass
 
-    used = set(ledger.get("used_brands", []))
     last_sector = ledger.get("last_sector", "")
-    # Prefer unused brand in a different sector from last_sector
+    # STRICT ZERO-DUPLICATE RULE: NEVER recycle an already-published brand!
     candidates = [e for e in PILOT_CATALOG if e["brand"] not in used and e["sector"] != last_sector]
     if not candidates:
         candidates = [e for e in PILOT_CATALOG if e["brand"] not in used]
     if not candidates:
-        candidates = list(PILOT_CATALOG)
+        raise RuntimeError(
+            f"BLOQUEO ANTI-DUPLICADOS: todas las {len(PILOT_CATALOG)} marcas del catálogo ya fueron publicadas "
+            f"en modo '{mode}' y Gemini no generó un episodio nuevo. Abortando para impedir duplicados."
+        )
     chosen = dict(candidates[0])
     layout_id, sub_palette_id = compute_visual_rotation(chosen["episode_id"])
     chosen["layout_id"] = layout_id
@@ -934,14 +1298,20 @@ def generate_dynamic_episode_with_gemini(
         raw = (resp.text or "").strip()
         m = re.search(r"\{.*\}", raw, re.DOTALL)
         if not m:
+            print("[GEMINI DYNAMIC] No JSON found in response.", flush=True)
             return None
         cand = json.loads(m.group(0))
         cand["mode"] = mode
+        brand_slug = re.sub(r"[^a-z0-9]+", "_", str(cand.get("brand", "brand")).lower()).strip("_") or "brand"
+        for bi, b in enumerate(cand.get("beats", [])):
+            sc = str(b.get("scene_type", "")).strip()
+            if not sc or not sc.startswith("era_"):
+                b["scene_type"] = f"era_{brand_slug}_scene_{bi + 1}"
         if cand.get("brand") and cand["brand"] not in avoid_brands:
             if audit_script(cand, load_json(CONFIG_PATH))["passed"]:
                 return cand
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[GEMINI DYNAMIC] Fallback to catalog due to: {type(exc).__name__}: {exc}", flush=True)
     return None
 
 
@@ -1058,7 +1428,7 @@ def generate_episode_script(
         )
 
     if episode is None:
-        episode = pick_episode(episode_id, ledger)
+        episode = pick_episode(episode_id, ledger, mode=mode)
 
     layout_id, sub_palette_id = compute_visual_rotation(episode["episode_id"])
     episode["layout_id"] = layout_id

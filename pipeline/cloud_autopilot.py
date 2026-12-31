@@ -89,12 +89,13 @@ def run_autopilot(
     # 2. Render MP4 + Thumbnail
     meta = render_episode(script_path=script_path, output_dir=out_dir, fps=fps)
 
-    # 3. Post-render QA Gate
+    # 3. Post-render QA Gate (enforces strict anti-duplicate gate on all real uploads!)
     qa_report = validate_episode(
         video_path=Path(meta["video_path"]),
         script_path=script_path,
         mode=render_mode,
         report_path=out_dir / "qa_report.json",
+        allow_existing=(dry_run or mode == "qa_only" or not allow_publish),
     )
     # Limpiar carpeta temporal build/ tras QA para mantener Google Drive depurado
     import shutil

@@ -169,11 +169,34 @@ def audit_scene_text_alignment(script_data: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def audit_anti_duplicate(script_data: Dict[str, Any], mode: str, allow_existing: bool = False) -> Dict[str, Any]:
+    """HARD GATE: Blocks publishing any brand or title already recorded in strategy/topic_ledger.json."""
+    if allow_existing:
+        return {"passed": True, "skipped": True, "errors": []}
+    ledger_path = Path(__file__).resolve().parent.parent / "strategy" / "topic_ledger.json"
+    if not ledger_path.exists():
+        return {"passed": True, "errors": []}
+    ledger = load_json(ledger_path)
+    brand = str(script_data.get("brand", "")).strip()
+    title = str(script_data.get("youtube_title", "")).strip()
+    errors: List[str] = []
+    if mode == "short":
+        if brand in set(ledger.get("used_brands", [])):
+            errors.append(f"PROHIBIDO — Duplicado detectado: '{brand}' ya fue publicada como Short en topic_ledger.json.")
+    else:
+        if brand in set(ledger.get("used_long_brands", [])):
+            errors.append(f"PROHIBIDO — Duplicado detectado: '{brand}' ya fue publicada en formato {mode}.")
+    if title and title in set(ledger.get("used_titles", [])):
+        errors.append(f"PROHIBIDO — Título duplicado detectado: '{title}' ya existe en topic_ledger.json.")
+    return {"passed": len(errors) == 0, "errors": errors}
+
+
 def validate_episode(
     video_path: Path,
     script_path: Path | None = None,
     mode: str = "short",
     report_path: Path | None = None,
+    allow_existing: bool = False,
 ) -> Dict[str, Any]:
     config = load_json(CONFIG_PATH)
     thresholds = config["qa_thresholds"]
@@ -237,6 +260,7 @@ def validate_episode(
 
     script_audit = None
     scene_sync_audit = None
+    duplicate_audit = None
     if script_path and script_path.exists():
         script_data = load_json(script_path)
         script_audit = audit_script(script_data, config)
@@ -245,6 +269,9 @@ def validate_episode(
         scene_sync_audit = audit_scene_text_alignment(script_data)
         if not scene_sync_audit["passed"]:
             errors.extend(scene_sync_audit["mismatches"])
+        duplicate_audit = audit_anti_duplicate(script_data, mode=mode, allow_existing=allow_existing)
+        if not duplicate_audit["passed"]:
+            errors.extend(duplicate_audit["errors"])
 
     report = {
         "passed": len(errors) == 0,
@@ -255,6 +282,7 @@ def validate_episode(
         "duration_sec": round(dur, 2),
         "audio_mean_db": round(mean_db, 2),
         "cta_non_overlap_audit": cta_audit,
+        "duplicate_audit": duplicate_audit,
         "frames_inspected": frame_metrics,
         "script_audit": script_audit,
         "scene_sync_audit": scene_sync_audit,

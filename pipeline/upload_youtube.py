@@ -95,9 +95,31 @@ def upload_to_youtube(
         token_uri="https://oauth2.googleapis.com/token",
         client_id=client_id,
         client_secret=client_secret,
-        scopes=["https://www.googleapis.com/auth/youtube.upload"],
+        scopes=[
+            "https://www.googleapis.com/auth/youtube.upload",
+            "https://www.googleapis.com/auth/youtube.force-ssl",
+        ],
     )
     youtube = build("youtube", "v3", credentials=creds)
+
+    # LAYER 3 LIVE YOUTUBE ANTI-DUPLICATE CHECK: query actual live uploads on @KronoBrand!
+    target_title_norm = " ".join(body["snippet"]["title"].lower().split())
+    try:
+        ch_resp = youtube.channels().list(mine=True, part="contentDetails").execute()
+        uploads_pl = ch_resp["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        pl_resp = youtube.playlistItems().list(part="snippet", playlistId=uploads_pl, maxResults=50).execute()
+        live_titles = {
+            " ".join(it["snippet"].get("title", "").lower().split())
+            for it in pl_resp.get("items", [])
+        }
+        if target_title_norm in live_titles:
+            raise RuntimeError(
+                f"BLOQUEO YOUTUBE API ANTI-DUPLICADOS: ya existe un video publicado en vivo con el título '{body['snippet']['title']}'."
+            )
+    except RuntimeError:
+        raise
+    except Exception:
+        pass
 
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", resumable=True)
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
