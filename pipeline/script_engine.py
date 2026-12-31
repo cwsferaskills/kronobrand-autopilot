@@ -1249,7 +1249,7 @@ def maybe_enrich_with_gemini(script: Dict[str, Any], mode: str) -> Dict[str, Any
             f"respetando <15 palabras en el beat 1, sin '¿Sabías que?', máximo 3 números en total, "
             f"y devolviendo solo JSON válido con los mismos campos: {json.dumps(script, ensure_ascii=False)}"
         )
-        resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+        resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
         raw = (resp.text or "").strip()
         match = re.search(r"\{.*\}", raw, re.DOTALL)
         if match:
@@ -1294,7 +1294,7 @@ def generate_dynamic_episode_with_gemini(
             f"beats (lista de objetos con id, role, pose, scene_type, in_world_plate, narration, highlight_words), "
             f"sources (lista de objetos con title y url)."
         )
-        resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+        resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
         raw = (resp.text or "").strip()
         m = re.search(r"\{.*\}", raw, re.DOTALL)
         if not m:
@@ -1333,7 +1333,7 @@ def expand_episode_for_long_format(episode: Dict[str, Any], mode: str) -> Dict[s
         raise RuntimeError(f"El episodio {episode.get('brand')} no tiene escenas históricas propias definidas.")
 
     if api_key:
-        for model_name in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+        for model_name in ("gemini-3.5-flash-lite", "gemini-3.8-flash"):
             try:
                 from google import genai  # type: ignore
                 from google.genai import types  # type: ignore

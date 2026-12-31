@@ -75,7 +75,7 @@ def _craft_reply(comment_text: str, brand: str) -> str:
                 f"que valide su punto mencionando a {brand} (NUNCA digas 'sobre KronoBrand') y termine "
                 f"con una pregunta rápida para invitarlo a sugerir la próxima marca. Sin hashtags."
             )
-            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+            resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
             text = (resp.text or "").strip().strip('"')
             if 10 <= len(text) <= 220 and "sobre kronobrand" not in text.lower():
                 return text
