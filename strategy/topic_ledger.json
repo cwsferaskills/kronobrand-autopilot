@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2026-12-30",
   "used_brands": [
     "Hyundai",
     "Lamborghini",
@@ -15,13 +15,11 @@
     "Red Bull",
     "Zara",
     "Coca-Cola",
-    "Mercedes-Benz",
-    "Ferrari"
+    "Mercedes-Benz"
   ],
   "used_long_brands": [
     "Adidas vs Puma",
-    "Mercedes-Benz",
-    "Hyundai"
+    "Mercedes-Benz"
   ],
   "used_titles": [
     "El billete arrugado que creó un imperio naval #Shorts",
@@ -40,9 +38,7 @@
     "El primer año Coca-Cola vendía apenas nueve vasos al día #Shorts",
     "El ingeniero que estrelló un Mercedes nuevo a propósito #Shorts",
     "Adidas vs Puma: La guerra familiar que partió un pueblo en dos",
-    "Mercedes-Benz: Cómo estrellar un auto nuevo salvó millones de vidas",
-    "Hyundai: Cómo un billete de 500 won levantó el mayor astillero del mundo",
-    "Por qué Ferrari vendió autos de calle que odiaba fabricar #Shorts"
+    "Mercedes-Benz: Cómo estrellar un auto nuevo salvó millones de vidas"
   ],
   "used_urls": [
     "https://www.youtube.com/shorts/5_w6GzSEgTM",
@@ -61,168 +57,31 @@
     "https://www.youtube.com/shorts/wuMvROoVraA",
     "https://www.youtube.com/watch?v=b9k-gz3OtRM",
     "https://www.youtube.com/shorts/oTSZvg6NNGQ",
-    "https://www.youtube.com/shorts/MiJmPImvDvE",
-    "https://www.youtube.com/watch?v=RKm6dOxMi7k",
-    "https://www.youtube.com/watch?v=W_mHAybY28U"
+    "https://www.youtube.com/shorts/MiJmPImvDvE"
   ],
   "published_videos": [
-    {
-      "video_id": "5_w6GzSEgTM",
-      "brand": "Hyundai",
-      "sector": "industria_cielo_y_mar",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/5_w6GzSEgTM",
-      "published_at": "2026-12-20"
-    },
-    {
-      "video_id": "5YigBMfXYao",
-      "brand": "Lamborghini",
-      "sector": "motores_y_velocidad",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/5YigBMfXYao",
-      "published_at": "2026-12-21"
-    },
-    {
-      "video_id": "jrBuGN-WrE0",
-      "brand": "Nike",
-      "sector": "moda_calzado_y_lujo",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/jrBuGN-WrE0",
-      "published_at": "2026-12-21"
-    },
-    {
-      "video_id": "pMtkVTR1hyM",
-      "brand": "Caterpillar",
-      "sector": "industria_cielo_y_mar",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/pMtkVTR1hyM",
-      "published_at": "2026-12-22"
-    },
-    {
-      "video_id": "vVnNQCTbcyE",
-      "brand": "Nintendo",
-      "sector": "entretenimiento_y_tecnologia",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/vVnNQCTbcyE",
-      "published_at": "2026-12-22"
-    },
-    {
-      "video_id": "INMhg8pcAjw",
-      "brand": "IKEA",
-      "sector": "imperios_de_consumo",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/INMhg8pcAjw",
-      "published_at": "2026-12-23"
-    },
-    {
-      "video_id": "291EE-5U7wg",
-      "brand": "Boeing",
-      "sector": "industria_cielo_y_mar",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/291EE-5U7wg",
-      "published_at": "2026-12-23"
-    },
-    {
-      "video_id": "W56Rdw8jwQ0",
-      "brand": "LEGO",
-      "sector": "entretenimiento_y_tecnologia",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/W56Rdw8jwQ0",
-      "published_at": "2026-12-24"
-    },
-    {
-      "video_id": "N4B7FIqxZvc",
-      "brand": "Adidas vs Puma",
-      "sector": "moda_calzado_y_lujo",
-      "mode": "medium",
-      "url": "https://www.youtube.com/watch?v=N4B7FIqxZvc",
-      "published_at": "2026-12-24"
-    },
-    {
-      "video_id": "ajhgoqbsdDU",
-      "brand": "Adidas vs Puma",
-      "sector": "moda_calzado_y_lujo",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/ajhgoqbsdDU",
-      "published_at": "2026-12-25"
-    },
-    {
-      "video_id": "QlS4F0-7r20",
-      "brand": "Audi",
-      "sector": "motores_y_velocidad",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/QlS4F0-7r20",
-      "published_at": "2026-12-25"
-    },
-    {
-      "video_id": "I57anJHN9y8",
-      "brand": "Netflix",
-      "sector": "entretenimiento_y_tecnologia",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/I57anJHN9y8",
-      "published_at": "2026-12-26"
-    },
-    {
-      "video_id": "62o0rzBcNp0",
-      "brand": "Red Bull",
-      "sector": "imperios_de_consumo",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/62o0rzBcNp0",
-      "published_at": "2026-12-26"
-    },
-    {
-      "video_id": "wuMvROoVraA",
-      "brand": "Zara",
-      "sector": "moda_calzado_y_lujo",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/wuMvROoVraA",
-      "published_at": "2026-12-27"
-    },
-    {
-      "video_id": "b9k-gz3OtRM",
-      "brand": "Mercedes-Benz",
-      "sector": "motores_y_velocidad",
-      "mode": "long",
-      "url": "https://www.youtube.com/watch?v=b9k-gz3OtRM",
-      "published_at": "2026-12-27"
-    },
-    {
-      "video_id": "oTSZvg6NNGQ",
-      "brand": "Coca-Cola",
-      "sector": "imperios_de_consumo",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/oTSZvg6NNGQ",
-      "published_at": "2026-12-27"
-    },
-    {
-      "video_id": "MiJmPImvDvE",
-      "brand": "Mercedes-Benz",
-      "sector": "motores_y_velocidad",
-      "mode": "short",
-      "url": "https://www.youtube.com/shorts/MiJmPImvDvE",
-      "published_at": "2026-12-28"
-    },
-    {
-      "video_id": "RKm6dOxMi7k",
-      "brand": "Hyundai",
-      "sector": "industria_cielo_y_mar",
-      "mode": "medium",
-      "url": "https://www.youtube.com/watch?v=RKm6dOxMi7k",
-      "published_at": "2026-12-30"
-    },
-    {
-      "video_id": "W_mHAybY28U",
-      "brand": "Ferrari",
-      "sector": "motores_y_velocidad",
-      "mode": "short",
-      "url": "https://www.youtube.com/watch?v=W_mHAybY28U",
-      "published_at": "2026-12-31"
-    }
+    {"video_id": "5_w6GzSEgTM", "brand": "Hyundai", "sector": "industria_cielo_y_mar", "mode": "short", "url": "https://www.youtube.com/shorts/5_w6GzSEgTM", "published_at": "2026-12-20"},
+    {"video_id": "5YigBMfXYao", "brand": "Lamborghini", "sector": "motores_y_velocidad", "mode": "short", "url": "https://www.youtube.com/shorts/5YigBMfXYao", "published_at": "2026-12-21"},
+    {"video_id": "jrBuGN-WrE0", "brand": "Nike", "sector": "moda_calzado_y_lujo", "mode": "short", "url": "https://www.youtube.com/shorts/jrBuGN-WrE0", "published_at": "2026-12-21"},
+    {"video_id": "pMtkVTR1hyM", "brand": "Caterpillar", "sector": "industria_cielo_y_mar", "mode": "short", "url": "https://www.youtube.com/shorts/pMtkVTR1hyM", "published_at": "2026-12-22"},
+    {"video_id": "vVnNQCTbcyE", "brand": "Nintendo", "sector": "entretenimiento_y_tecnologia", "mode": "short", "url": "https://www.youtube.com/shorts/vVnNQCTbcyE", "published_at": "2026-12-22"},
+    {"video_id": "INMhg8pcAjw", "brand": "IKEA", "sector": "imperios_de_consumo", "mode": "short", "url": "https://www.youtube.com/shorts/INMhg8pcAjw", "published_at": "2026-12-23"},
+    {"video_id": "291EE-5U7wg", "brand": "Boeing", "sector": "industria_cielo_y_mar", "mode": "short", "url": "https://www.youtube.com/shorts/291EE-5U7wg", "published_at": "2026-12-23"},
+    {"video_id": "W56Rdw8jwQ0", "brand": "LEGO", "sector": "entretenimiento_y_tecnologia", "mode": "short", "url": "https://www.youtube.com/shorts/W56Rdw8jwQ0", "published_at": "2026-12-24"},
+    {"video_id": "N4B7FIqxZvc", "brand": "Adidas vs Puma", "sector": "moda_calzado_y_lujo", "mode": "medium", "url": "https://www.youtube.com/watch?v=N4B7FIqxZvc", "published_at": "2026-12-24"},
+    {"video_id": "ajhgoqbsdDU", "brand": "Adidas vs Puma", "sector": "moda_calzado_y_lujo", "mode": "short", "url": "https://www.youtube.com/shorts/ajhgoqbsdDU", "published_at": "2026-12-25"},
+    {"video_id": "QlS4F0-7r20", "brand": "Audi", "sector": "motores_y_velocidad", "mode": "short", "url": "https://www.youtube.com/shorts/QlS4F0-7r20", "published_at": "2026-12-25"},
+    {"video_id": "I57anJHN9y8", "brand": "Netflix", "sector": "entretenimiento_y_tecnologia", "mode": "short", "url": "https://www.youtube.com/shorts/I57anJHN9y8", "published_at": "2026-12-26"},
+    {"video_id": "62o0rzBcNp0", "brand": "Red Bull", "sector": "imperios_de_consumo", "mode": "short", "url": "https://www.youtube.com/shorts/62o0rzBcNp0", "published_at": "2026-12-26"},
+    {"video_id": "wuMvROoVraA", "brand": "Zara", "sector": "moda_calzado_y_lujo", "mode": "short", "url": "https://www.youtube.com/shorts/wuMvROoVraA", "published_at": "2026-12-27"},
+    {"video_id": "b9k-gz3OtRM", "brand": "Mercedes-Benz", "sector": "motores_y_velocidad", "mode": "long", "url": "https://www.youtube.com/watch?v=b9k-gz3OtRM", "published_at": "2026-12-27"},
+    {"video_id": "oTSZvg6NNGQ", "brand": "Coca-Cola", "sector": "imperios_de_consumo", "mode": "short", "url": "https://www.youtube.com/shorts/oTSZvg6NNGQ", "published_at": "2026-12-27"},
+    {"video_id": "MiJmPImvDvE", "brand": "Mercedes-Benz", "sector": "motores_y_velocidad", "mode": "short", "url": "https://www.youtube.com/shorts/MiJmPImvDvE", "published_at": "2026-12-28"}
   ],
-  "last_sector": "motores_y_velocidad",
-  "last_layout": "boveda_obsidiana",
+  "last_sector": "industria_cielo_y_mar",
+  "last_layout": "atardecer_portuario",
   "series_counters": {
-    "motores_y_velocidad": 5,
+    "motores_y_velocidad": 4,
     "moda_calzado_y_lujo": 4,
     "industria_cielo_y_mar": 4,
     "entretenimiento_y_tecnologia": 3,
