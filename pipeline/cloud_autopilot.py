@@ -67,6 +67,24 @@ def update_ledger(script: dict, upload_res: dict) -> None:
     ledger["series_counters"] = counters
     save_json(LEDGER_PATH, ledger)
 
+    # Archive normalized beat word sets for cross-video anti-template QA
+    archive_path = ROOT_DIR / "strategy" / "script_archive.json"
+    archive = load_json(archive_path) if archive_path.exists() else {"scripts": []}
+    beat_word_sets = []
+    for b in script.get("beats", []):
+        txt = " ".join(str(b.get("narration", "")).lower().split())
+        words = sorted({w.strip(".,;:¡!¿?\"'") for w in txt.split() if len(w.strip(".,;:¡!¿?\"'")) > 3})
+        beat_word_sets.append(words)
+    archive_entries = list(archive.get("scripts", []))[-60:]
+    archive_entries.append({
+        "brand": script["brand"],
+        "mode": script.get("mode", "short"),
+        "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "beat_word_sets": beat_word_sets,
+    })
+    archive["scripts"] = archive_entries
+    save_json(archive_path, archive)
+
 
 def run_autopilot(
     mode: str = "short",

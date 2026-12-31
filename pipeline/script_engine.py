@@ -1333,121 +1333,72 @@ def expand_episode_for_long_format(episode: Dict[str, Any], mode: str) -> Dict[s
         raise RuntimeError(f"El episodio {episode.get('brand')} no tiene escenas históricas propias definidas.")
 
     if api_key:
-        for model_name in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        for model_name in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
             try:
                 from google import genai  # type: ignore
+                from google.genai import types  # type: ignore
 
                 client = genai.Client(api_key=api_key)
                 prompt = (
-                    f"Expande esta historia real de {episode['brand']} ({episode['era_label']}) a un documental "
-                    f"animado de {target_min_label} en español neutro con exactamente {target_beats} beats narrativos "
-                    f"100% ÚNICOS (PROHIBIDO repetir frases, ideas o párrafos entre beats; cada beat de 30 a 42 palabras, "
-                    f"profundo, cinematográfico, sin relleno ni '¿Sabías que?'). "
-                    f"Estructura progresiva en 4 capítulos distintos: 1) El primer paso y contexto histórico, "
-                    f"2) La crisis y el obstáculo imposible, 3) El punto de quiebre y la invención alrededor de {episode['anchor_prop_label']}, "
-                    f"4) La expansión global actual y lección estratégica. "
-                    f"PROHIBIDO escenas genéricas. Usa EXCLUSIVAMENTE scene_type de la lista propia de {episode['brand']}: {brand_scenes} "
-                    f"y pose de ['frontal','tres_cuartos','perfil_caminata','espalda','revelacion']. "
-                    f"El beat 1 debe empezar con acción concreta (<14 palabras) y el último beat debe cerrar explicando el liderazgo actual de {episode['brand']} e invitando a comentar y suscribirse a KronoBrand. "
-                    f"Devuelve SOLO un JSON array con los {target_beats} objetos beat (id, role, pose, scene_type, in_world_plate, narration, highlight_words)."
+                    f"Eres el guionista documental jefe de KronoBrand. Expande la historia 100% REAL y específica de "
+                    f"{episode['brand']} ({episode['era_label']}, objeto ancla: {episode['anchor_prop_label']}) a un "
+                    f"documental animado de {target_min_label} en español neutro con exactamente {target_beats} beats narrativos. "
+                    f"REGLAS INNEGOCIABLES:\n"
+                    f"1) PROHIBIDO texto genérico de plantilla o frases intercambiables entre marcas. Cada beat debe mencionar "
+                    f"hechos reales, nombres propios, lugares, decisiones técnicas o cifras reales exclusivas de {episode['brand']}.\n"
+                    f"2) PROHIBIDO repetir frases, ideas o párrafos entre beats (0% repetición interna).\n"
+                    f"3) Cada beat debe tener entre 28 y 40 palabras, sin '¿Sabías que?' ni relleno.\n"
+                    f"4) Estructura progresiva en 4 capítulos: 1) El origen real en {episode['era_label']}, "
+                    f"2) El obstáculo concreto que casi destruye a {episode['brand']}, 3) El giro técnico alrededor de "
+                    f"{episode['anchor_prop_label']}, 4) El impacto global actual y lección real.\n"
+                    f"5) Usa EXCLUSIVAMENTE scene_type de esta lista propia de {episode['brand']}: {brand_scenes} "
+                    f"y pose de ['frontal','tres_cuartos','perfil_caminata','espalda','revelacion'].\n"
+                    f"6) Beat 1: acción concreta <14 palabras. Último beat: explica cómo es reconocida {episode['brand']} hoy "
+                    f"y termina con pregunta de debate + 'Comenta y suscríbete a KronoBrand.'\n"
+                    f"Devuelve SOLO un JSON array válido con los {target_beats} objetos beat "
+                    f"(claves: id, role, pose, scene_type, in_world_plate, narration, highlight_words)."
                 )
-                resp = client.models.generate_content(model=model_name, contents=prompt)
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(response_mime_type="application/json"),
+                )
                 raw = (resp.text or "").strip()
                 m = re.search(r"\[.*\]", raw, re.DOTALL)
-                if m:
-                    new_beats = json.loads(m.group(0))
-                    if isinstance(new_beats, list) and len(new_beats) >= 12:
-                        # Sanitize scenes AND verify zero duplicate narrations
-                        seen_narr = set()
-                        clean_beats = []
-                        for bi, b in enumerate(new_beats):
-                            narr = " ".join(str(b.get("narration", "")).strip().split())
-                            if not narr or narr.lower() in seen_narr:
-                                continue
-                            seen_narr.add(narr.lower())
-                            if b.get("scene_type") not in brand_scenes:
-                                b["scene_type"] = brand_scenes[bi % len(brand_scenes)]
-                            b["id"] = f"{len(clean_beats) + 1:02d}_doc"
-                            clean_beats.append(b)
-                        if len(clean_beats) >= 12:
-                            ep_copy = dict(episode)
-                            ep_copy["beats"] = clean_beats
-                            return ep_copy
+                if not m:
+                    print(f"[LONG EXPAND] {model_name} devolvió respuesta sin JSON array.", flush=True)
+                    continue
+                new_beats = json.loads(m.group(0))
+                if isinstance(new_beats, list) and len(new_beats) >= 12:
+                    seen_narr = set()
+                    clean_beats = []
+                    for bi, b in enumerate(new_beats):
+                        narr = " ".join(str(b.get("narration", "")).strip().split())
+                        if not narr or narr.lower() in seen_narr:
+                            continue
+                        seen_narr.add(narr.lower())
+                        if b.get("scene_type") not in brand_scenes:
+                            b["scene_type"] = brand_scenes[bi % len(brand_scenes)]
+                        if b.get("pose") not in ("frontal", "tres_cuartos", "perfil_caminata", "espalda", "revelacion"):
+                            b["pose"] = "tres_cuartos"
+                        b["id"] = f"{len(clean_beats) + 1:02d}_{b.get('role', 'doc')}"
+                        clean_beats.append(b)
+                    if len(clean_beats) >= 12:
+                        print(f"[LONG EXPAND] OK vía {model_name}: {len(clean_beats)} beats 100% originales para {episode['brand']}.", flush=True)
+                        ep_copy = dict(episode)
+                        ep_copy["beats"] = clean_beats
+                        ep_copy["script_origin"] = f"gemini:{model_name}"
+                        return ep_copy
+                else:
+                    print(f"[LONG EXPAND] {model_name} devolvió muy pocos beats: {len(new_beats) if isinstance(new_beats, list) else 0}", flush=True)
             except Exception as exc:
-                print(f"[LONG EXPAND] {model_name} fallback: {type(exc).__name__}: {exc}", flush=True)
+                print(f"[LONG EXPAND ERROR] {model_name}: {type(exc).__name__}: {exc}", flush=True)
 
-    # ZERO-REPETITION structured multi-chapter fallback (100% unique beats, NEVER loops paragraphs!)
-    brand = episode["brand"]
-    era = episode["era_label"]
-    prop = episode["anchor_prop_label"]
-    base_beats = list(episode["beats"])
-    s0 = brand_scenes[0]
-    s1 = brand_scenes[min(1, len(brand_scenes) - 1)]
-    s2 = brand_scenes[min(2, len(brand_scenes) - 1)]
-    s3 = brand_scenes[min(3, len(brand_scenes) - 1)]
-    s4 = brand_scenes[-1]
-
-    unique_doc_beats = [
-        ("CAPÍTULO 1 · EL ESCENARIO", s0, "frontal", "context",
-         f"Retrocedamos exactamente hasta {era}. En aquel entorno casi nadie prestaba atención a los pequeños talleres independientes, pero allí mismo estaba a punto de comenzar la transformación de {brand}."),
-        ("CAPÍTULO 1 · LAS REGLAS DE LA ÉPOCA", s1, "tres_cuartos", "context",
-         f"Las corporaciones dominantes controlaban la distribución, las patentes y el crédito bancario. Intentar competir frontalmente con ellas sin capital propio era considerado por los expertos una locura destinada al fracaso inmediato."),
-        ("CAPÍTULO 1 · EL OBJETO INESPERADO", s1, "revelacion", "context",
-         f"Sin embargo, toda gran disrupción empresarial suele esconderse en un detalle físico que los demás subestiman. En el caso de {brand}, el punto de inflexión giró alrededor de {prop.lower()}."),
-        ("CAPÍTULO 2 · LA CRISIS INICIAL", s2, "espalda", "context",
-         f"Los primeros meses estuvieron marcados por rechazos tajantes, falta de materiales y puertas cerradas. Más de una vez el proyecto quedó a semanas de desaparecer por completo sin dejar rastro en la historia."),
-        ("CAPÍTULO 2 · LA PRESIÓN DEL MERCADO", s2, "espalda", "context",
-         f"Mientras sus competidores seguían fabricando bajo manuales rígidos de décadas atrás, los fundadores de {brand} entendieron que su única salida era rediseñar el problema desde la raíz en lugar de pedir permiso."),
-        ("CAPÍTULO 2 · LA APUESTA DECISIVA", s1, "tres_cuartos", "context",
-         f"Fue una decisión de todo o nada: invertir el último recurso disponible en demostrar una idea que parecía ridícula sobre el papel, pero que resolvía una frustración real que nadie más quería atender."),
-        ("CAPÍTULO 3 · EL PROTOTIPO", s3, "revelacion", "twist",
-         f"Cuando la primera prueba funcional salió a la luz, el contraste fue inmediato. Lo que antes parecía una limitación artesanal se convirtió de golpe en la mayor ventaja técnica y comercial frente a toda la industria."),
-        ("CAPÍTULO 3 · LA REACCIÓN DE LOS RIVALES", s2, "tres_cuartos", "twist",
-         f"Al principio los líderes tradicionales se burlaron y minimizaron el impacto. Para cuando comprendieron que los clientes preferían la nueva propuesta de {brand}, la ventaja en reputación y diseño ya era irreversible."),
-        ("CAPÍTULO 3 · ESCALA Y DISCIPLINA", s3, "revelacion", "twist",
-         f"El verdadero secreto no fue solo un golpe de ingenio aislado, sino convertir esa solución original en un sistema repetible de calidad obsesiva capaz de cruzar fronteras sin perder su identidad."),
-        ("CAPÍTULO 4 · EXPANSIÓN GLOBAL", s4, "revelacion", "loop",
-         f"Con el paso de los años, aquel hallazgo alrededor de {prop.lower()} dejó de ser una anécdota local para transformarse en el estándar que redefinió su sector entero en América, Europa y Asia."),
-        ("CAPÍTULO 4 · LA LECCIÓN ESTRATÉGICA", s4, "tres_cuartos", "loop",
-         f"Estudiar el origen real de {brand} desmonta el mito del presupuesto infinito: la ventaja competitiva más duradera casi siempre nace cuando una restricción brutal te obliga a pensar distinto."),
-    ]
-    if mode == "long":
-        unique_doc_beats.extend([
-            ("CAPÍTULO 4 · CULTURA DE MARCA", s0, "frontal", "loop",
-             f"Otro pilar silencioso detrás de {brand} fue su coherencia visual y simbólica. Desde sus primeros productos hasta sus sedes modernas, cada decisión reforzó una promesa clara en la mente del consumidor."),
-            ("CAPÍTULO 4 · CRISIS SUPERADAS", s2, "espalda", "loop",
-             f"Incluso después de alcanzar la fama internacional, {brand} atravesó recesiones económicas, cambios tecnológicos y nuevos rivales agresivos, logrando sobrevivir cada ola al volver siempre a su principio fundacional."),
-            ("CAPÍTULO 4 · IMPACTO EN LA INDUSTRIA", s3, "revelacion", "loop",
-             f"Hoy escuelas de negocios y diseñadores de todo el planeta analizan el caso de {brand} como prueba de que observar con atención un problema cotidiano supera a millones en publicidad tradicional."),
-            ("CAPÍTULO 4 · EL LEGADO VIVO", s4, "frontal", "loop",
-             f"Cada vez que ves el emblema de {brand} en la calle, estás viendo el resultado directo de aquella decisión valiente tomada en {era} cuando nadie apostaba un centavo por su éxito."),
-        ])
-
-    # Interleave original verified short beats with the 100% unique documentary chapters (ZERO duplicates!)
-    expanded = [dict(base_beats[0])]
-    mid_base = [dict(b) for b in base_beats[1:-1]]
-    for b in mid_base[:2]:
-        expanded.append(b)
-    for idx_u, (plate, sc, pose, role, text) in enumerate(unique_doc_beats, start=1):
-        expanded.append({
-            "id": f"doc_{idx_u:02d}",
-            "role": role,
-            "pose": pose,
-            "scene_type": sc,
-            "in_world_plate": plate,
-            "narration": text,
-            "highlight_words": [brand, prop.split()[0]],
-        })
-        if idx_u == 6 and len(mid_base) > 2:
-            for b in mid_base[2:]:
-                expanded.append(b)
-    expanded.append(dict(base_beats[-1]))
-    # Re-index cleanly so beat 01 is always first and last beat is always unique
-    for i, b in enumerate(expanded, start=1):
-        b["id"] = f"{i:02d}_{b.get('role', 'beat')}"
-    ep_copy = dict(episode)
-    ep_copy["beats"] = expanded
-    return ep_copy
+    # STRICT ANTI-TEMPLATE POLICY: NEVER fall back to generic boilerplate dialogue across brands!
+    raise RuntimeError(
+        f"BLOQUEO ANTI-PLANTILLA: No se pudo generar un guion documental 100% original con Gemini para "
+        f"'{episode['brand']}' ({mode}). Se aborta la publicación para JAMÁS publicar diálogos repetidos o de plantilla."
+    )
 
 
 def generate_episode_script(

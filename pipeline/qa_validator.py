@@ -169,6 +169,70 @@ def audit_scene_text_alignment(script_data: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def analyze_frame_difference(frame_a: Path, frame_b: Path) -> float:
+    """Computes mean absolute pixel difference (0..255) between two sampled frames to detect frozen/identical video."""
+    im_a = Image.open(frame_a).convert("L").resize((160, 160))
+    im_b = Image.open(frame_b).convert("L").resize((160, 160))
+    pa = list(im_a.getdata())
+    pb = list(im_b.getdata())
+    return sum(abs(x - y) for x, y in zip(pa, pb)) / float(len(pa) or 1)
+
+
+def audit_cross_video_uniqueness(script_data: Dict[str, Any], allow_existing: bool = False) -> Dict[str, Any]:
+    """
+    HARD GATE: Compares every beat of the new script against ALL previously published scripts
+    in strategy/script_archive.json AND blocks banned generic boilerplate phrases so two brands
+    (e.g., Hyundai vs Mercedes-Benz) can NEVER share identical or templated dialogues!
+    """
+    errors: List[str] = []
+    banned_boilerplate = [
+        "el mercado de aquella época estaba dominado por gigantes establecidos",
+        "las corporaciones dominantes controlaban la distribución",
+        "los primeros intentos de",
+        "en lugar de copiar lo que hacían los líderes del sector",
+        "ese giro inesperado cambió las reglas del juego por completo",
+    ]
+    new_beats = script_data.get("beats", [])
+    new_brand = str(script_data.get("brand", "")).strip()
+    new_sets: List[Tuple[str, set]] = []
+
+    for b in new_beats:
+        txt = " ".join(str(b.get("narration", "")).lower().split())
+        for bp in banned_boilerplate:
+            if bp in txt:
+                errors.append(f"PROHIBIDO — Frase de plantilla genérica detectada en '{b.get('id')}': '{bp}'.")
+        words = {w.strip(".,;:¡!¿?\"'") for w in txt.split() if len(w.strip(".,;:¡!¿?\"'")) > 3}
+        new_sets.append((str(b.get("id", "?")), words))
+
+    if not allow_existing:
+        archive_path = Path(__file__).resolve().parent.parent / "strategy" / "script_archive.json"
+        if archive_path.exists():
+            archive = load_json(archive_path)
+            for prev in archive.get("scripts", []):
+                prev_brand = str(prev.get("brand", ""))
+                if prev_brand.lower() == new_brand.lower():
+                    continue
+                prev_word_sets = [set(ws) for ws in prev.get("beat_word_sets", [])]
+                overlap_hits = 0
+                for bid, w_new in new_sets:
+                    if not w_new:
+                        continue
+                    for w_prev in prev_word_sets:
+                        if not w_prev:
+                            continue
+                        jaccard = len(w_new & w_prev) / float(len(w_new | w_prev))
+                        if jaccard >= 0.50:
+                            overlap_hits += 1
+                            break
+                if overlap_hits >= 2:
+                    errors.append(
+                        f"PROHIBIDO — Diálogo duplicado entre marcas: '{new_brand}' comparte {overlap_hits} beats "
+                        f"similares (>=50%) con el video ya publicado de '{prev_brand}'."
+                    )
+
+    return {"passed": len(errors) == 0, "errors": errors}
+
+
 def audit_intra_video_uniqueness(script_data: Dict[str, Any]) -> Dict[str, Any]:
     """
     HARD GATE: Prevents ANY video (Short, Medium, or Long) from repeating beats/paragraphs
@@ -283,6 +347,14 @@ def validate_episode(
 
         if not frame_metrics:
             errors.append("No se pudieron extraer fotogramas para auto-inspección visual.")
+        elif len(probe.get("frames", [])) >= 3:
+            fpaths = [Path(p) for p in probe["frames"][:3]]
+            d12 = analyze_frame_difference(fpaths[0], fpaths[1])
+            d23 = analyze_frame_difference(fpaths[1], fpaths[2])
+            if d12 < 5.0 and d23 < 5.0:
+                errors.append(
+                    f"PROHIBIDO — Video estático o fotogramas repetidos (diff 15%-50%={d12:.1f}, 50%-85%={d23:.1f})."
+                )
 
     cta_audit = audit_cta_non_overlap(expected_sz["width"], expected_sz["height"])
     if not cta_audit["passed"]:
@@ -292,6 +364,7 @@ def validate_episode(
     scene_sync_audit = None
     duplicate_audit = None
     intra_unique_audit = None
+    cross_unique_audit = None
     if script_path and script_path.exists():
         script_data = load_json(script_path)
         script_audit = audit_script(script_data, config)
@@ -303,6 +376,9 @@ def validate_episode(
         intra_unique_audit = audit_intra_video_uniqueness(script_data)
         if not intra_unique_audit["passed"]:
             errors.extend(intra_unique_audit["errors"])
+        cross_unique_audit = audit_cross_video_uniqueness(script_data, allow_existing=allow_existing)
+        if not cross_unique_audit["passed"]:
+            errors.extend(cross_unique_audit["errors"])
         duplicate_audit = audit_anti_duplicate(script_data, mode=mode, allow_existing=allow_existing)
         if not duplicate_audit["passed"]:
             errors.extend(duplicate_audit["errors"])
@@ -317,6 +393,7 @@ def validate_episode(
         "audio_mean_db": round(mean_db, 2),
         "cta_non_overlap_audit": cta_audit,
         "intra_video_uniqueness_audit": intra_unique_audit,
+        "cross_video_uniqueness_audit": cross_unique_audit,
         "duplicate_audit": duplicate_audit,
         "frames_inspected": frame_metrics,
         "script_audit": script_audit,
