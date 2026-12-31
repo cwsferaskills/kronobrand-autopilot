@@ -18,8 +18,7 @@
     "Mercedes-Benz"
   ],
   "used_long_brands": [
-    "Adidas vs Puma",
-    "Mercedes-Benz"
+    "Adidas vs Puma"
   ],
   "used_titles": [
     "El billete arrugado que creó un imperio naval #Shorts",
@@ -37,8 +36,7 @@
     "Un bar en Galicia obligó a cambiar el nombre de Zara #Shorts",
     "El primer año Coca-Cola vendía apenas nueve vasos al día #Shorts",
     "El ingeniero que estrelló un Mercedes nuevo a propósito #Shorts",
-    "Adidas vs Puma: La guerra familiar que partió un pueblo en dos",
-    "Mercedes-Benz: Cómo estrellar un auto nuevo salvó millones de vidas"
+    "Adidas vs Puma: La guerra familiar que partió un pueblo en dos"
   ],
   "used_urls": [
     "https://www.youtube.com/shorts/5_w6GzSEgTM",
@@ -55,7 +53,6 @@
     "https://www.youtube.com/shorts/I57anJHN9y8",
     "https://www.youtube.com/shorts/62o0rzBcNp0",
     "https://www.youtube.com/shorts/wuMvROoVraA",
-    "https://www.youtube.com/watch?v=b9k-gz3OtRM",
     "https://www.youtube.com/shorts/oTSZvg6NNGQ",
     "https://www.youtube.com/shorts/MiJmPImvDvE"
   ],
@@ -74,7 +71,6 @@
     {"video_id": "I57anJHN9y8", "brand": "Netflix", "sector": "entretenimiento_y_tecnologia", "mode": "short", "url": "https://www.youtube.com/shorts/I57anJHN9y8", "published_at": "2026-12-26"},
     {"video_id": "62o0rzBcNp0", "brand": "Red Bull", "sector": "imperios_de_consumo", "mode": "short", "url": "https://www.youtube.com/shorts/62o0rzBcNp0", "published_at": "2026-12-26"},
     {"video_id": "wuMvROoVraA", "brand": "Zara", "sector": "moda_calzado_y_lujo", "mode": "short", "url": "https://www.youtube.com/shorts/wuMvROoVraA", "published_at": "2026-12-27"},
-    {"video_id": "b9k-gz3OtRM", "brand": "Mercedes-Benz", "sector": "motores_y_velocidad", "mode": "long", "url": "https://www.youtube.com/watch?v=b9k-gz3OtRM", "published_at": "2026-12-27"},
     {"video_id": "oTSZvg6NNGQ", "brand": "Coca-Cola", "sector": "imperios_de_consumo", "mode": "short", "url": "https://www.youtube.com/shorts/oTSZvg6NNGQ", "published_at": "2026-12-27"},
     {"video_id": "MiJmPImvDvE", "brand": "Mercedes-Benz", "sector": "motores_y_velocidad", "mode": "short", "url": "https://www.youtube.com/shorts/MiJmPImvDvE", "published_at": "2026-12-28"}
   ],
