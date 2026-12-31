@@ -38,7 +38,8 @@ PIPELINE_DIR = Path(__file__).resolve().parent
 async def _edge_tts_to_file(text: str, voice: str, out_mp3: Path) -> None:
     import edge_tts  # type: ignore
 
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate="+4%")
+    # Slightly deeper, warmer documentary authority (+3% crisp pacing, -2Hz pitch)
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate="+3%", pitch="-2Hz")
     await communicate.save(str(out_mp3))
 
 
@@ -164,12 +165,18 @@ def _read_wav_mono_samples(wav_path: Path) -> Tuple[int, List[int]]:
 def mix_voice_and_procedural_score(
     beat_wavs: List[Path],
     output_wav: Path,
-    beat_gap_sec: float = 0.28,
+    beat_gap_sec: float = 0.24,
+    beats_meta: List[Dict[str, Any]] | None = None,
 ) -> Tuple[float, List[Tuple[float, float]]]:
     """
-    Concatenates beat voiceovers with crisp pauses and mixes a subtle procedural
-    cinematic ambient pad + chrono-tick pulse (100% royalty-free, pure Python).
-    Returns (total_duration_sec, [(beat_start, beat_end), ...]).
+    Studio Documentary Audio Engine ($0.00 USD, pure Python + FFmpeg mastering):
+    - 4-chord cinematic progression (Dm -> Bb -> F -> A7) with warm sub-bass & dynamic chrono-tick
+      that intensifies subtly during twist/climax beats.
+    - Synchronized SFX:
+      * Hook bass drop impact at t=0.00s (scroll-stopper punch).
+      * Filtered transition whoosh on every scene cut.
+      * Climax tension riser + bright reveal chime on twist beats.
+    - Automatic real-time voice sidechain ducking (-7 dB under active speech, lifts on pauses).
     """
     sr = 44100
     gap_samples = int(sr * beat_gap_sec)
@@ -188,43 +195,109 @@ def mix_voice_and_procedural_score(
             voice_track.extend([0] * gap_samples)
             cursor += gap_samples
 
-    # Small tail padding for seamless loop breath
     tail_samples = int(sr * 0.45)
     voice_track.extend([0] * tail_samples)
     total_samples = len(voice_track)
     total_sec = total_samples / float(sr)
 
-    # Normalize voice peak cleanly to ~0.82 full scale
     max_v = max((abs(s) for s in voice_track), default=1)
-    v_gain = (27000.0 / float(max_v)) if max_v > 0 else 1.0
+    v_gain = (27200.0 / float(max_v)) if max_v > 0 else 1.0
 
-    # Mix subtle warm documentary ambient chord (D minor / A2-D3-A3) + soft 2Hz chrono tick
+    # Pre-index beat cut timestamps & twist timestamps for crisp SFX injection
+    cut_times = [st for st, _ in timings[1:]]
+    twist_times: List[float] = []
+    if beats_meta:
+        for idx, meta in enumerate(beats_meta):
+            if idx < len(timings) and meta.get("role") == "twist":
+                twist_times.append(timings[idx][0])
+                break
+
+    # 4-chord cinematic documentary progression (each chord lasts 4.0s)
+    chords = [
+        (73.42, 146.83, 174.61, 220.00),  # D minor
+        (58.27, 116.54, 146.83, 174.61),  # Bb major
+        (87.31, 174.61, 220.00, 261.63),  # F major
+        (55.00, 110.00, 138.59, 164.81),  # A major / tension
+    ]
+
+    # Deterministic lightweight pseudo-noise generator for silky transition whooshes
+    rng_state = 1234567
     mixed = bytearray(total_samples * 2)
     two_pi = math.tau
-    beat_starts = {int(t[0] * sr) for t in timings}
+    env_voice = 0.0
+    lpf_noise = 0.0
 
     for i in range(total_samples):
         t = i / float(sr)
-        # Warm low-level pad (-22 dB under voice)
+        v_raw = voice_track[i] * v_gain
+        v_abs = abs(v_raw) / 32768.0
+        # Fast attack / smooth release sidechain envelope follower
+        if v_abs > env_voice:
+            env_voice = 0.92 * env_voice + 0.08 * v_abs
+        else:
+            env_voice = 0.9992 * env_voice + 0.0008 * v_abs
+        duck = max(0.36, 1.0 - min(1.0, env_voice * 3.8) * 0.64)
+
+        # 1. Cinematic 4-chord warm documentary pad + sub-bass
+        chord_idx = int(t / 4.0) % len(chords)
+        f_sub, f1, f2, f3 = chords[chord_idx]
+        swell = 0.78 + 0.22 * math.sin(two_pi * 0.25 * t)
         pad = (
-            0.45 * math.sin(two_pi * 110.0 * t)
-            + 0.35 * math.sin(two_pi * 146.83 * t)
-            + 0.20 * math.sin(two_pi * 220.0 * t)
-        ) * (0.75 + 0.25 * math.sin(two_pi * 0.25 * t))
+            0.34 * math.sin(two_pi * f_sub * t)
+            + 0.30 * math.sin(two_pi * f1 * t)
+            + 0.22 * math.sin(two_pi * f2 * t)
+            + 0.14 * math.sin(two_pi * f3 * t)
+        ) * swell
 
-        # Subtle chrono tick every 0.5s
-        tick_phase = (t % 0.5)
-        tick = math.sin(two_pi * 920.0 * tick_phase) * math.exp(-tick_phase * 55.0) * 0.35
+        # 2. Rhythmic chrono-tick pulse (tightens near climax)
+        in_twist = any(t >= tw for tw in twist_times)
+        tick_step = 0.25 if in_twist else 0.5
+        tick_phase = t % tick_step
+        tick_freq = 1040.0 if (int(t / tick_step) % 2 == 0) else 780.0
+        tick = math.sin(two_pi * tick_freq * tick_phase) * math.exp(-tick_phase * 58.0) * 0.32
 
-        # Gentle fade-in / fade-out on ambient bed for seamless loop
+        # 3. Synchronized Documentary SFX (Hook Impact + Scene Whooshes + Climax Riser/Chime)
+        sfx = 0.0
+        # Hook bass drop punch at t=0.00..0.38s
+        if t < 0.38:
+            f_drop = 92.0 - 54.0 * (t / 0.38)
+            sfx += math.sin(two_pi * f_drop * t) * math.exp(-t * 8.5) * 3200.0
+
+        # Transition whoosh on every scene cut (-0.08s .. +0.18s)
+        for ct in cut_times:
+            dt = t - ct
+            if -0.08 <= dt <= 0.18:
+                rng_state = (1103515245 * rng_state + 12345) & 0x7FFFFFFF
+                white = ((rng_state / 1073741824.0) - 1.0)
+                w_env = math.sin(math.pi * ((dt + 0.08) / 0.26))
+                alpha_f = 0.04 + 0.18 * w_env
+                lpf_noise = lpf_noise + alpha_f * (white - lpf_noise)
+                sfx += lpf_noise * w_env * 2400.0
+                break
+
+        # Climax tension riser (-1.1s .. 0.0s) + reveal chime (0.0s .. +0.55s)
+        for tw in twist_times:
+            dt = t - tw
+            if -1.1 <= dt < 0.0:
+                prog = (dt + 1.1) / 1.1
+                f_rise = 160.0 + 520.0 * (prog * prog)
+                sfx += math.sin(two_pi * f_rise * t) * (prog * prog) * 1450.0
+            elif 0.0 <= dt <= 0.55:
+                chime = (
+                    0.55 * math.sin(two_pi * 587.33 * dt)
+                    + 0.45 * math.sin(two_pi * 880.00 * dt)
+                ) * math.exp(-dt * 6.0)
+                sfx += chime * 2600.0
+
+        # Global fade-in / fade-out
         env = 1.0
-        if t < 0.35:
-            env = t / 0.35
+        if t < 0.25:
+            env = t / 0.25
         elif t > total_sec - 0.35:
             env = max(0.0, (total_sec - t) / 0.35)
 
-        bg = (pad * 1650.0 + tick * 1200.0) * env
-        val = int(voice_track[i] * v_gain + bg)
+        bg = (pad * 1950.0 + tick * 1150.0) * duck * env + sfx * env
+        val = int(v_raw + bg)
         if val > 32767:
             val = 32767
         elif val < -32768:
@@ -272,7 +345,7 @@ def render_episode(
         beat_wavs.append(b_wav)
 
     master_wav = build_dir / "master_audio.wav"
-    total_sec, timings = mix_voice_and_procedural_score(beat_wavs, master_wav)
+    total_sec, timings = mix_voice_and_procedural_score(beat_wavs, master_wav, beats_meta=script.get("beats", []))
 
     # 2. Initialize Dual Identity engines (5-view Narrator 2.5D + Avatar 3D Principal)
     narrator_engine = Narrator25DEngine()
@@ -344,10 +417,12 @@ def render_episode(
                 "medium",
                 "-crf",
                 "20",
+                "-af",
+                "highpass=f=70,equalizer=f=240:t=q:w=1.2:g=2.0,equalizer=f=3400:t=q:w=1.4:g=2.5,acompressor=threshold=-18dB:ratio=2.8:attack=5:release=65:makeup=1.5,loudnorm=I=-15:TP=-1.5:LRA=9",
                 "-c:a",
                 "aac",
                 "-b:a",
-                "160k",
+                "192k",
                 "-movflags",
                 "+faststart",
                 "-shortest",
