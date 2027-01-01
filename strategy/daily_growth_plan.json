@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-31T22:59:07.705187+00:00",
-  "target_mode": "medium",
+  "updated_at": "2027-01-01T16:09:15.368917+00:00",
+  "target_mode": "short",
   "strategy_mode": "exploit_rivalry_and_impossible_bets",
-  "use_dynamic_gemini_topic": false,
+  "use_dynamic_gemini_topic": true,
   "dynamic_target_sector": "motores_y_velocidad",
   "winning_sector": "motores_y_velocidad",
   "top_performing_brand": "Lamborghini",
-  "target_benchmark_viral_score": 831.59,
+  "target_benchmark_viral_score": 831.67,
   "recommended_next_episode_id": "20",
   "recommended_brand": "Toyota",
   "recommended_sector": "motores_y_velocidad",
@@ -47,6 +47,11 @@
     {
       "episode_id": "25",
       "brand": "Starbucks",
+      "sector": "imperios_de_consumo"
+    },
+    {
+      "episode_id": "28",
+      "brand": "Bic",
       "sector": "imperios_de_consumo"
     }
   ]
