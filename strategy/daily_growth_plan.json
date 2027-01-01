@@ -7,8 +7,8 @@
   "winning_sector": "motores_y_velocidad",
   "top_performing_brand": "Lamborghini",
   "target_benchmark_viral_score": 831.59,
-  "recommended_next_episode_id": "16",
-  "recommended_brand": "Ferrari",
+  "recommended_next_episode_id": "20",
+  "recommended_brand": "Toyota",
   "recommended_sector": "motores_y_velocidad",
   "avoid_brands": [
     "Hyundai",
@@ -25,14 +25,10 @@
     "Red Bull",
     "Zara",
     "Coca-Cola",
-    "Mercedes-Benz"
+    "Mercedes-Benz",
+    "Ferrari"
   ],
   "queue_next_5": [
-    {
-      "episode_id": "16",
-      "brand": "Ferrari",
-      "sector": "motores_y_velocidad"
-    },
     {
       "episode_id": "20",
       "brand": "Toyota",

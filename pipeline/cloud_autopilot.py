@@ -86,6 +86,28 @@ def update_ledger(script: dict, upload_res: dict) -> None:
     save_json(archive_path, archive)
 
 
+def mark_duplicate_as_used(script: dict) -> None:
+    """Registra una marca/título ya detectado en vivo en YouTube para evitar bucles infinitos."""
+    ledger = load_json(LEDGER_PATH) if LEDGER_PATH.exists() else {}
+    ledger["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if script.get("mode") in ("medium", "long"):
+        used_longs = list(ledger.get("used_long_brands", []))
+        if script.get("brand") and script["brand"] not in used_longs:
+            used_longs.append(script["brand"])
+        ledger["used_long_brands"] = used_longs
+    else:
+        used_brands = list(ledger.get("used_brands", []))
+        if script.get("brand") and script["brand"] not in used_brands:
+            used_brands.append(script["brand"])
+        ledger["used_brands"] = used_brands
+
+    used_titles = list(ledger.get("used_titles", []))
+    if script.get("youtube_title") and script["youtube_title"] not in used_titles:
+        used_titles.append(script["youtube_title"])
+    ledger["used_titles"] = used_titles
+    save_json(LEDGER_PATH, ledger)
+
+
 def run_autopilot(
     mode: str = "short",
     episode_id: str | None = None,
@@ -93,61 +115,81 @@ def run_autopilot(
     fps: int = 24,
     allow_publish: bool = False,
 ) -> dict:
+    import shutil
+
     render_mode = "short" if mode == "qa_only" else mode
     ep_tag = f"ep{episode_id.zfill(2)}" if episode_id else datetime.now(timezone.utc).strftime("auto_%Y%m%d")
     out_dir = ROOT_DIR / "episodes" / f"{ep_tag}_{render_mode}"
     script_path = out_dir / "script.json"
+    max_attempts = 1 if episode_id else 3
 
-    # 0. Analytics-Driven Growth Planner (monitors ALL published videos & plans next topic dynamically)
-    growth_plan = build_incremental_growth_plan(PILOT_CATALOG, target_mode=render_mode)
+    for attempt in range(1, max_attempts + 1):
+        # 0. Analytics-Driven Growth Planner (monitors ALL published videos & plans next topic dynamically)
+        growth_plan = build_incremental_growth_plan(PILOT_CATALOG, target_mode=render_mode)
 
-    # 1. Script & retention audit (uses recommended_next_episode_id when episode_id is None)
-    script = generate_episode_script(episode_id=episode_id, mode=render_mode, output_path=script_path)
+        # 1. Script & retention audit (uses recommended_next_episode_id when episode_id is None)
+        script = generate_episode_script(episode_id=episode_id, mode=render_mode, output_path=script_path)
 
-    # 2. Render MP4 + Thumbnail
-    meta = render_episode(script_path=script_path, output_dir=out_dir, fps=fps)
+        # 2. Render MP4 + Thumbnail
+        meta = render_episode(script_path=script_path, output_dir=out_dir, fps=fps)
 
-    # 3. Post-render QA Gate (enforces strict anti-duplicate gate on all real uploads!)
-    qa_report = validate_episode(
-        video_path=Path(meta["video_path"]),
-        script_path=script_path,
-        mode=render_mode,
-        report_path=out_dir / "qa_report.json",
-        allow_existing=(dry_run or mode == "qa_only" or not allow_publish),
-    )
-    # Limpiar carpeta temporal build/ tras QA para mantener Google Drive depurado
-    import shutil
-    shutil.rmtree(out_dir / "build", ignore_errors=True)
-    if not qa_report["passed"]:
-        raise RuntimeError(f"QA Gate FALLIDO: {qa_report['errors']}")
+        # 3. Post-render QA Gate (enforces strict anti-duplicate gate on all real uploads!)
+        qa_report = validate_episode(
+            video_path=Path(meta["video_path"]),
+            script_path=script_path,
+            mode=render_mode,
+            report_path=out_dir / "qa_report.json",
+            allow_existing=(dry_run or mode == "qa_only" or not allow_publish),
+        )
+        # Limpiar carpeta temporal build/ tras QA para mantener Google Drive depurado
+        shutil.rmtree(out_dir / "build", ignore_errors=True)
+        if not qa_report["passed"]:
+            raise RuntimeError(f"QA Gate FALLIDO: {qa_report['errors']}")
 
-    # 4. Regla de aprobación previa de Christian: NUNCA subir ni publicar automáticamente
-    # sin el flag explícito --allow-publish tras revisión humana.
-    upload_res = upload_to_youtube(
-        video_path=Path(meta["video_path"]),
-        script_path=script_path,
-        thumbnail_path=Path(meta["thumbnail_path"]),
-        dry_run=(dry_run or mode == "qa_only" or not allow_publish),
-    )
+        # 4. Regla de aprobación previa de Christian: NUNCA subir ni publicar automáticamente
+        # sin el flag explícito --allow-publish tras revisión humana.
+        try:
+            upload_res = upload_to_youtube(
+                video_path=Path(meta["video_path"]),
+                script_path=script_path,
+                thumbnail_path=Path(meta["thumbnail_path"]),
+                dry_run=(dry_run or mode == "qa_only" or not allow_publish),
+            )
+        except RuntimeError as exc:
+            if "BLOQUEO YOUTUBE API ANTI-DUPLICADOS" in str(exc):
+                mark_duplicate_as_used(script)
+                print(
+                    f"[ANTI-DUPLICATE RECOVERY] Intento {attempt}/{max_attempts}: "
+                    f"'{script.get('brand')}' ya existe en vivo en YouTube. "
+                    f"Marcado en topic_ledger.json y avanzando al siguiente candidato.",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                if attempt < max_attempts:
+                    continue
+            raise
 
-    if upload_res.get("uploaded"):
-        update_ledger(script, upload_res)
+        if upload_res.get("uploaded"):
+            update_ledger(script, upload_res)
 
-    summary = {
-        "status": "SUCCESS",
-        "episode_id": script["episode_id"],
-        "brand": script["brand"],
-        "sector": script["sector"],
-        "strategy_mode": growth_plan.get("strategy_mode"),
-        "mode": mode,
-        "video_path": meta["video_path"],
-        "thumbnail_path": meta["thumbnail_path"],
-        "qa_passed": qa_report["passed"],
-        "duration_sec": qa_report["duration_sec"],
-        "audio_mean_db": qa_report["audio_mean_db"],
-        "upload": upload_res,
-    }
-    return summary
+        summary = {
+            "status": "SUCCESS",
+            "episode_id": script["episode_id"],
+            "brand": script["brand"],
+            "sector": script["sector"],
+            "strategy_mode": growth_plan.get("strategy_mode"),
+            "mode": mode,
+            "attempt": attempt,
+            "video_path": meta["video_path"],
+            "thumbnail_path": meta["thumbnail_path"],
+            "qa_passed": qa_report["passed"],
+            "duration_sec": qa_report["duration_sec"],
+            "audio_mean_db": qa_report["audio_mean_db"],
+            "upload": upload_res,
+        }
+        return summary
+
+    raise RuntimeError("No se encontró un episodio pendiente tras los intentos anti-duplicados.")
 
 
 def main() -> None:
