@@ -1,0 +1,83 @@
+{
+  "scripts": [
+    {
+      "brand": "Harley-Davidson",
+      "mode": "short",
+      "published_at": "2027-01-01",
+      "beat_word_sets": [
+        [
+          "ajustan",
+          "amigos",
+          "cobertizo",
+          "frío",
+          "hierro",
+          "pieza",
+          "tres"
+        ],
+        [
+          "bicicleta",
+          "cuadro",
+          "davidson",
+          "demasiado",
+          "débil",
+          "harley",
+          "hermanos",
+          "intentan",
+          "montar",
+          "motor",
+          "william"
+        ],
+        [
+          "apenas",
+          "bloque",
+          "carrera",
+          "extrema",
+          "gana",
+          "local",
+          "máquina",
+          "pero",
+          "primera",
+          "resiste",
+          "vibración"
+        ],
+        [
+          "durante",
+          "ejército",
+          "entrega",
+          "estadounidense",
+          "fábrica",
+          "gran",
+          "guerra",
+          "miles",
+          "unidades"
+        ],
+        [
+          "absoluto",
+          "convierte",
+          "libertad",
+          "motor",
+          "rebeldía",
+          "ruedas",
+          "rugido",
+          "sobre",
+          "símbolo",
+          "v-twin"
+        ],
+        [
+          "clásico",
+          "comenta",
+          "definitiva",
+          "diseño",
+          "estilo",
+          "harley-davidson",
+          "kronobrand",
+          "marca",
+          "moderno",
+          "prefieres",
+          "rutero",
+          "suscríbete"
+        ]
+      ]
+    }
+  ]
+}
