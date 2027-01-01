@@ -1304,9 +1304,19 @@ def generate_dynamic_episode_with_gemini(
         cand["mode"] = mode
         brand_slug = re.sub(r"[^a-z0-9]+", "_", str(cand.get("brand", "brand")).lower()).strip("_") or "brand"
         for bi, b in enumerate(cand.get("beats", [])):
+            raw_id = str(b.get("id", "")).strip()
+            if not raw_id or raw_id.isdigit():
+                role_slug = re.sub(r"[^a-z0-9]+", "_", str(b.get("role", "beat")).lower()).strip("_") or "beat"
+                b["id"] = f"{bi + 1:02d}_{role_slug}"
+            else:
+                b["id"] = raw_id
             sc = str(b.get("scene_type", "")).strip()
             if not sc or not sc.startswith("era_"):
                 b["scene_type"] = f"era_{brand_slug}_scene_{bi + 1}"
+            else:
+                b["scene_type"] = sc
+            if b.get("pose") not in ("frontal", "tres_cuartos", "perfil_caminata", "espalda", "revelacion"):
+                b["pose"] = "tres_cuartos"
         if cand.get("brand") and cand["brand"] not in avoid_brands:
             if audit_script(cand, load_json(CONFIG_PATH))["passed"]:
                 return cand

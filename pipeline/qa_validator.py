@@ -145,7 +145,7 @@ def audit_scene_text_alignment(script_data: Dict[str, Any]) -> Dict[str, Any]:
 
         if sc in FORBIDDEN_GENERIC_SCENES:
             mismatches.append(f"PROHIBIDO — Escena genérica detectada ('{sc}') en beat '{beat.get('id')}'.")
-        elif sc not in SCENE_TO_ENV and not sc.startswith("era_"):
+        elif sc not in SCENE_TO_ENV and not str(sc).startswith("era_"):
             mismatches.append(f"PROHIBIDO — Escena no registrada ('{sc}') en beat '{beat.get('id')}'.")
 
         for owner_brand, owner_scenes in exclusive_sets.items():

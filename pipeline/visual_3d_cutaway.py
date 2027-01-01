@@ -599,7 +599,7 @@ def _draw_era_environment(width: int, height: int, env_style: str, wall_sign_tex
         }
         if env_style in era_catalog:
             w1, w2, f1, f2, ac, lr, motif = era_catalog[env_style]
-        elif env_style.startswith("era_"):
+        elif str(env_style).startswith("era_"):
             # Parametric bespoke room for future Gemini dynamic brands
             hv = int(hashlib.md5(env_style.encode("utf-8")).hexdigest()[:6], 16)
             w1 = (40 + (hv & 0x3F), 48 + ((hv >> 6) & 0x3F), 62 + ((hv >> 12) & 0x3F))
@@ -1079,7 +1079,7 @@ def create_themed_backdrop(
         raise ValueError(f"PROHIBIDO: escena genérica '{scene_type}' bloqueada por directriz KronoBrand.")
     if scene_type in SCENE_TO_ENV:
         env_style, default_sign = SCENE_TO_ENV[scene_type]
-    elif scene_type.startswith("era_"):
+    elif str(scene_type).startswith("era_"):
         env_style, default_sign = scene_type, plate_text or "ARCHIVO HISTÓRICO"
     else:
         raise ValueError(f"PROHIBIDO: scene_type no registrado '{scene_type}'. Registra su escenario de época.")
@@ -1390,7 +1390,7 @@ def compose_frame(
             beat_progress,
         )
 
-    is_first_beat = beat.get("id", "").startswith("01_")
+    is_first_beat = str(beat.get("id", "")).startswith("01_")
     is_last_beat = (beat.get("id") == script["beats"][-1].get("id")) if script.get("beats") else False
     beat_idx = 0
     for bi, b in enumerate(script.get("beats", [])):

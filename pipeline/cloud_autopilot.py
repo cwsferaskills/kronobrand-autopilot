@@ -211,6 +211,8 @@ def main() -> None:
         )
         print(json.dumps(summary, indent=2, ensure_ascii=False))
     except Exception as exc:
+        import traceback
+        traceback.print_exc(file=sys.stderr)
         print(json.dumps({"status": "FAILED", "error": str(exc)}, indent=2, ensure_ascii=False), file=sys.stderr)
         sys.exit(1)
 
