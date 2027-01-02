@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "used_brands": [
     "Hyundai",
     "Lamborghini",
@@ -17,7 +17,8 @@
     "Coca-Cola",
     "Mercedes-Benz",
     "Ferrari",
-    "Harley-Davidson"
+    "Harley-Davidson",
+    "Rolex"
   ],
   "used_long_brands": [
     "Adidas vs Puma"
@@ -40,7 +41,8 @@
     "El ingeniero que estrelló un Mercedes nuevo a propósito #Shorts",
     "Adidas vs Puma: La guerra familiar que partió un pueblo en dos",
     "Por qué Ferrari vendió autos de calle que odiaba fabricar #Shorts",
-    "El cobertizo de Milwaukee que creó una leyenda #Shorts"
+    "El cobertizo de Milwaukee que creó una leyenda #Shorts",
+    "Metió un reloj en una pecera y creó el imperio Rolex #Shorts"
   ],
   "used_urls": [
     "https://www.youtube.com/shorts/5_w6GzSEgTM",
@@ -59,7 +61,8 @@
     "https://www.youtube.com/shorts/wuMvROoVraA",
     "https://www.youtube.com/shorts/oTSZvg6NNGQ",
     "https://www.youtube.com/shorts/MiJmPImvDvE",
-    "https://www.youtube.com/watch?v=zVk4DbWbp-Y"
+    "https://www.youtube.com/watch?v=zVk4DbWbp-Y",
+    "https://www.youtube.com/watch?v=BkZHWECk5W4"
   ],
   "published_videos": [
     {
@@ -197,13 +200,21 @@
       "mode": "short",
       "url": "https://www.youtube.com/watch?v=zVk4DbWbp-Y",
       "published_at": "2027-01-01"
+    },
+    {
+      "video_id": "BkZHWECk5W4",
+      "brand": "Rolex",
+      "sector": "moda_calzado_y_lujo",
+      "mode": "short",
+      "url": "https://www.youtube.com/watch?v=BkZHWECk5W4",
+      "published_at": "2027-01-02"
     }
   ],
-  "last_sector": "motores_y_velocidad",
-  "last_layout": "amanecer_ambar",
+  "last_sector": "moda_calzado_y_lujo",
+  "last_layout": "archivo_pergamino",
   "series_counters": {
     "motores_y_velocidad": 5,
-    "moda_calzado_y_lujo": 4,
+    "moda_calzado_y_lujo": 5,
     "industria_cielo_y_mar": 4,
     "entretenimiento_y_tecnologia": 3,
     "imperios_de_consumo": 3

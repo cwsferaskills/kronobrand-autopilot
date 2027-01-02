@@ -1,15 +1,27 @@
 {
-  "updated_at": "2027-01-01T22:31:10.855491+00:00",
+  "updated_at": "2027-01-02T04:21:16.842195+00:00",
   "target_mode": "short",
-  "strategy_mode": "exploit_rivalry_and_impossible_bets",
-  "use_dynamic_gemini_topic": true,
-  "dynamic_target_sector": "motores_y_velocidad",
+  "strategy_mode": "recovery_ultra_tight_24s",
+  "adaptive_controls": {
+    "regime": "RECOVERY_HIGH_RETENTION",
+    "momentum_ratio": 0.21,
+    "avg_short_views": 476.9,
+    "recent_3_avg_views": 101.0,
+    "channel_subscribers": 13,
+    "voice_rate": "+12%",
+    "beat_gap_sec": 0.1,
+    "micro_cut_interval_sec": 2.2,
+    "hook_intensity": "max_conflict_shock",
+    "allow_long_form_auto": false
+  },
+  "use_dynamic_gemini_topic": false,
+  "dynamic_target_sector": "industria_cielo_y_mar",
   "winning_sector": "motores_y_velocidad",
   "top_performing_brand": "Lamborghini",
-  "target_benchmark_viral_score": 831.67,
-  "recommended_next_episode_id": "20",
-  "recommended_brand": "Toyota",
-  "recommended_sector": "motores_y_velocidad",
+  "target_benchmark_viral_score": 784.57,
+  "recommended_next_episode_id": "17",
+  "recommended_brand": "Rolex",
+  "recommended_sector": "moda_calzado_y_lujo",
   "avoid_brands": [
     "Hyundai",
     "Lamborghini",
@@ -26,18 +38,24 @@
     "Zara",
     "Coca-Cola",
     "Mercedes-Benz",
-    "Ferrari"
+    "Ferrari",
+    "Harley-Davidson"
   ],
   "queue_next_5": [
     {
-      "episode_id": "20",
-      "brand": "Toyota",
-      "sector": "motores_y_velocidad"
+      "episode_id": "17",
+      "brand": "Rolex",
+      "sector": "moda_calzado_y_lujo"
     },
     {
-      "episode_id": "24",
-      "brand": "Porsche",
-      "sector": "motores_y_velocidad"
+      "episode_id": "26",
+      "brand": "Apple",
+      "sector": "entretenimiento_y_tecnologia"
+    },
+    {
+      "episode_id": "18",
+      "brand": "Disney",
+      "sector": "entretenimiento_y_tecnologia"
     },
     {
       "episode_id": "19",
@@ -45,14 +63,9 @@
       "sector": "imperios_de_consumo"
     },
     {
-      "episode_id": "25",
-      "brand": "Starbucks",
-      "sector": "imperios_de_consumo"
-    },
-    {
-      "episode_id": "28",
-      "brand": "Bic",
-      "sector": "imperios_de_consumo"
+      "episode_id": "23",
+      "brand": "Sony",
+      "sector": "entretenimiento_y_tecnologia"
     }
   ]
 }
