@@ -599,7 +599,7 @@ def _draw_era_environment(width: int, height: int, env_style: str, wall_sign_tex
         }
         if env_style in era_catalog:
             w1, w2, f1, f2, ac, lr, motif = era_catalog[env_style]
-        elif str(env_style).startswith("era_"):
+        elif env_style.startswith("era_"):
             # Parametric bespoke room for future Gemini dynamic brands
             hv = int(hashlib.md5(env_style.encode("utf-8")).hexdigest()[:6], 16)
             w1 = (40 + (hv & 0x3F), 48 + ((hv >> 6) & 0x3F), 62 + ((hv >> 12) & 0x3F))
@@ -895,13 +895,91 @@ def _draw_bespoke_brand_prop(canvas: Image.Image, cx: int, cy: int, anchor_prop:
             tx = cx - 165 + idx * 92
             draw.rounded_rectangle([tx, cy - 64, tx + 78, cy + 64], radius=10, fill=(244, 240, 232, 255), outline=INK, width=5)
             draw.text((tx + 18, cy - 36), ch, font=load_font("display", 58), fill=INK)
+    elif anchor_prop == "prancing_horse_shield":
+        # Ferrari 1947 iconic yellow Modena shield + racing stripe + crimson sports silhouette
+        shield = [(cx - 120, cy - 135), (cx + 120, cy - 135), (cx + 108, cy + 32), (cx, cy + 140), (cx - 108, cy + 32)]
+        draw.polygon(shield, fill=(250, 204, 21, 255), outline=INK, width=7)
+        draw.rectangle([cx - 110, cy - 125, cx + 110, cy - 102], fill=(22, 163, 74, 255))
+        draw.rectangle([cx - 110, cy - 102, cx + 110, cy - 82], fill=WHITE)
+        draw.rectangle([cx - 110, cy - 82, cx + 110, cy - 62], fill=CRIMSON)
+        draw.text((cx - 72, cy - 28), "125 S", font=load_font("display", 52), fill=INK)
+        draw.text((cx - 66, cy + 34), "1947", font=load_font("mono", 30), fill=CRIMSON)
+    elif anchor_prop == "oyster_aquarium_watch":
+        # Rolex 1926 Oyster watch submerged inside glass water aquarium!
+        draw.rounded_rectangle([cx - 175, cy - 125, cx + 175, cy + 125], radius=16, fill=(14, 116, 144, 215), outline=WHITE, width=6)
+        draw.rectangle([cx - 165, cy - 80, cx + 165, cy + 115], fill=(6, 182, 212, 175))
+        draw.ellipse([cx - 72, cy - 58, cx + 72, cy + 86], fill=(234, 179, 8, 255), outline=INK, width=6)
+        draw.ellipse([cx - 54, cy - 40, cx + 54, cy + 68], fill=(20, 83, 45, 255), outline=WHITE, width=3)
+        draw.line([(cx, cy + 14), (cx, cy - 22)], fill=WHITE, width=6)
+        draw.line([(cx, cy + 14), (cx + 28, cy + 14)], fill=AMBER_BRIGHT, width=5)
+        for bx, by in [(cx - 115, cy - 35), (cx + 108, cy - 15), (cx - 95, cy + 55)]:
+            draw.ellipse([bx - 12, by - 12, bx + 12, by + 12], outline=(224, 242, 254, 220), width=3)
+    elif anchor_prop == "mickey_sketch_1928":
+        # Disney 1928 parchment animation cel with iconic 3-circle silhouette + pencil
+        draw.rounded_rectangle([cx - 170, cy - 125, cx + 170, cy + 125], radius=12, fill=(244, 236, 214, 255), outline=INK, width=6)
+        draw.ellipse([cx - 58, cy - 36, cx + 58, cy + 80], fill=INK)
+        draw.ellipse([cx - 88, cy - 88, cx - 18, cy - 18], fill=INK)
+        draw.ellipse([cx + 18, cy - 88, cx + 88, cy - 18], fill=INK)
+        draw.text((cx - 70, cy + 84), "1928 · CEL", font=load_font("mono", 24), fill=CRIMSON)
+    elif anchor_prop == "tennis_court_chalk":
+        # McDonald's 1948 green tennis court blueprint with white chalk kitchen lines & golden arches
+        draw.rounded_rectangle([cx - 185, cy - 115, cx + 185, cy + 115], radius=12, fill=(22, 101, 52, 255), outline=WHITE, width=6)
+        draw.line([(cx, cy - 115), (cx, cy + 115)], fill=WHITE, width=4)
+        draw.rectangle([cx - 140, cy - 75, cx - 25, cy + 75], outline=WHITE, width=4)
+        draw.rectangle([cx + 25, cy - 75, cx + 140, cy + 75], outline=WHITE, width=4)
+        draw.arc([cx - 95, cy - 72, cx + 5, cy + 95], start=180, end=360, fill=(250, 204, 21, 255), width=14)
+        draw.arc([cx - 5, cy - 72, cx + 95, cy + 95], start=180, end=360, fill=(250, 204, 21, 255), width=14)
+    elif anchor_prop == "apple_contract_1976":
+        # Apple 1976 10% partnership contract + $800 check stamp
+        draw.rounded_rectangle([cx - 165, cy - 130, cx + 165, cy + 130], radius=12, fill=(242, 236, 222, 255), outline=INK, width=6)
+        draw.text((cx - 118, cy - 102), "APPLE · 1976", font=load_font("display", 34), fill=INK)
+        draw.text((cx - 105, cy - 42), "10% → $800", font=load_font("display", 42), fill=CRIMSON)
+        draw.rounded_rectangle([cx - 115, cy + 32, cx + 115, cy + 92], radius=8, outline=CRIMSON, width=5)
+        draw.text((cx - 88, cy + 46), "VENDIDO 12D", font=load_font("mono", 26), fill=CRIMSON)
+    elif anchor_prop == "porsche_356_sawmill":
+        # Porsche 1948 sleek silver aluminum 356 silhouette in Austrian sawmill
+        body = [(cx - 210, cy + 40), (cx - 165, cy - 28), (cx - 45, cy - 72), (cx + 95, cy - 64), (cx + 205, cy - 4), (cx + 215, cy + 40)]
+        draw.polygon(body, fill=(203, 213, 225, 255), outline=INK, width=6)
+        for wx in (cx - 125, cx + 125):
+            draw.ellipse([wx - 42, cy + 4, wx + 42, cy + 88], fill=(24, 28, 34, 255), outline=INK, width=5)
+            draw.ellipse([wx - 22, cy + 24, wx + 22, cy + 68], fill=AMBER_BRIGHT)
+        draw.text((cx - 64, cy - 30), "356", font=load_font("display", 44), fill=INK)
+    elif anchor_prop == "flat_trunk_1854":
+        # Louis Vuitton 1858 flat stackable luxury canvas trunk with brass corners
+        draw.rounded_rectangle([cx - 180, cy - 95, cx + 180, cy + 95], radius=10, fill=(116, 78, 48, 255), outline=INK, width=6)
+        draw.rectangle([cx - 180, cy - 16, cx + 180, cy + 16], fill=(234, 179, 8, 255), outline=INK, width=4)
+        for lx in (cx - 90, cx + 90):
+            draw.rectangle([lx - 14, cy - 95, lx + 14, cy + 95], fill=(82, 54, 32, 255), outline=INK, width=3)
+        draw.text((cx - 56, cy - 76), "1858", font=load_font("display", 40), fill=AMBER_BRIGHT)
+    elif anchor_prop == "chanel_no5_bottle":
+        # Chanel No. 5 minimalist crystal perfume bottle
+        draw.rounded_rectangle([cx - 105, cy - 92, cx + 105, cy + 125], radius=14, fill=(245, 210, 120, 235), outline=INK, width=6)
+        draw.rectangle([cx - 44, cy - 142, cx + 44, cy - 92], fill=(236, 240, 245, 245), outline=INK, width=5)
+        draw.rectangle([cx - 72, cy - 42, cx + 72, cy + 72], fill=WHITE, outline=INK, width=4)
+        draw.text((cx - 48, cy - 26), "N°5", font=load_font("display", 48), fill=INK)
+        draw.text((cx - 54, cy + 32), "PARIS", font=load_font("mono", 24), fill=INK)
+    elif anchor_prop in ("automatic_loom", "noodle_crates_1938", "copper_rivets_1873", "rice_cooker_1946", "espresso_bar_milan", "bic_cristal_1950", "assembly_rope_1913"):
+        # High-contrast illustrated vintage emblem medallion (circular 3D coin/badge — NEVER a plain text rectangle!)
+        draw.ellipse([cx - 135, cy - 135, cx + 135, cy + 135], fill=(234, 179, 8, 255), outline=INK, width=8)
+        draw.ellipse([cx - 108, cy - 108, cx + 108, cy + 108], fill=(24, 34, 52, 255), outline=WHITE, width=4)
+        words = (label or "ORIGEN").upper().split()
+        line1 = words[0][:10] if words else "ORIGEN"
+        line2 = " ".join(words[1:])[:12] if len(words) > 1 else ""
+        f1 = load_font("display", 34)
+        b1 = draw.textbbox((0, 0), line1, font=f1)
+        draw.text((cx - (b1[2] - b1[0]) // 2, cy - 36), line1, font=f1, fill=AMBER_BRIGHT)
+        if line2:
+            f2 = load_font("mono", 24)
+            b2 = draw.textbbox((0, 0), line2, font=f2)
+            draw.text((cx - (b2[2] - b2[0]) // 2, cy + 16), line2, font=f2, fill=WHITE)
     else:
-        # Custom framed historical artifact plaque for dynamic Gemini brands
-        draw.rounded_rectangle([cx - 175, cy - 110, cx + 175, cy + 110], radius=16, fill=(26, 34, 48, 245), outline=AMBER_BRIGHT, width=6)
-        txt = (label or "ORIGEN").upper()[:16]
-        font = load_font("display", 32)
+        # Illustrated golden vintage seal medallion for dynamic Gemini brands (zero plain dark text boxes!)
+        draw.ellipse([cx - 132, cy - 132, cx + 132, cy + 132], fill=(245, 158, 11, 255), outline=INK, width=8)
+        draw.ellipse([cx - 104, cy - 104, cx + 104, cy + 104], fill=(22, 30, 46, 255), outline=AMBER_BRIGHT, width=4)
+        txt = (label or "ORIGEN").upper()[:12]
+        font = load_font("display", 30)
         tb = draw.textbbox((0, 0), txt, font=font)
-        draw.text((cx - (tb[2] - tb[0]) // 2, cy - (tb[3] - tb[1]) // 2), txt, font=font, fill=AMBER_BRIGHT)
+        draw.text((cx - (tb[2] - tb[0]) // 2, cy - (tb[3] - tb[1]) // 2), txt, font=font, fill=WHITE)
 
 
 def _draw_desk_dossier(canvas: Image.Image, desk_top_y: int, stamp_text: str, stamp_col: Tuple[int, int, int]) -> None:
@@ -1079,7 +1157,7 @@ def create_themed_backdrop(
         raise ValueError(f"PROHIBIDO: escena genérica '{scene_type}' bloqueada por directriz KronoBrand.")
     if scene_type in SCENE_TO_ENV:
         env_style, default_sign = SCENE_TO_ENV[scene_type]
-    elif str(scene_type).startswith("era_"):
+    elif scene_type.startswith("era_"):
         env_style, default_sign = scene_type, plate_text or "ARCHIVO HISTÓRICO"
     else:
         raise ValueError(f"PROHIBIDO: scene_type no registrado '{scene_type}'. Registra su escenario de época.")
@@ -1122,19 +1200,29 @@ def _draw_subscribe_cta_pill(canvas: Image.Image, brand_style: Dict[str, Any], i
     draw.text((x0 + (x1 - x0 - tw) // 2, y0 + (y1 - y0 - th) // 2 - 2), txt, font=font, fill=(*WHITE, 255))
 
 
-def _apply_ken_burns(img: Image.Image, progress: float, zoom_range: float = 0.04, hook_punch: bool = False, pan_dir: int = 1) -> Image.Image:
+def _apply_ken_burns(img: Image.Image, progress: float, zoom_range: float = 0.05, hook_punch: bool = False, pan_dir: int = 1) -> Image.Image:
+    """
+    Dynamic 2.2s micro-cut framing: switches camera framing cleanly at the midpoint of each beat
+    so the viewer gets a fresh visual stimulus every ~2.2 seconds instead of staring at a static shot!
+    """
     w, h = img.size
     if hook_punch:
-        t = min(1.0, progress / 0.40)
-        zoom = 1.13 - 0.13 * t
+        t = min(1.0, progress / 0.35)
+        zoom = 1.15 - 0.13 * t
     else:
-        zoom = 1.015 + zoom_range * math.sin(progress * math.pi)
+        # Sub-beat dynamic zoom punch on second half of beat (micro-cut every ~2.2s!)
+        if progress < 0.50:
+            local_p = progress / 0.50
+            zoom = 1.02 + zoom_range * local_p
+        else:
+            local_p = (progress - 0.50) / 0.50
+            zoom = 1.09 - 0.04 * local_p
     if zoom <= 1.001:
         return img
     nw, nh = int(round(w * zoom)), int(round(h * zoom))
     scaled = img.resize((nw, nh), Image.Resampling.BILINEAR)
     max_shift_x = max(0, (nw - w) // 2)
-    shift_x = int(round((progress - 0.5) * 2.0 * min(max_shift_x, 18) * pan_dir))
+    shift_x = int(round((progress - 0.5) * 2.0 * min(max_shift_x, 24) * pan_dir))
     left = max(0, min(nw - w, (nw - w) // 2 + shift_x))
     top = (nh - h) // 2
     return scaled.crop((left, top, left + w, top + h))
@@ -1390,7 +1478,7 @@ def compose_frame(
             beat_progress,
         )
 
-    is_first_beat = str(beat.get("id", "")).startswith("01_")
+    is_first_beat = beat.get("id", "").startswith("01_")
     is_last_beat = (beat.get("id") == script["beats"][-1].get("id")) if script.get("beats") else False
     beat_idx = 0
     for bi, b in enumerate(script.get("beats", [])):

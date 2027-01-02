@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
-analytics_planner.py — Motor de Monitoreo Continuo y Estrategia Dinámica Incremental ($0.00 USD).
-- Usa registros estructurados `published_videos` ({video_id, brand, sector, mode, url}) en
-  strategy/topic_ledger.json (CERO desfase de índices entre marcas y URLs).
-- Obtiene vistas, likes y comentarios exactos vía YouTube Data API v3 cuando las credenciales OAuth
-  están presentes en GitHub Actions, con fallback HTML robusto.
-- Prioriza arquetipos ganadores comprobados por datos reales (rivalidades, orgullo y apuestas
-  imposibles con objeto físico ancla).
+analytics_planner.py — Motor Autónomo de Monitoreo y Auto-Adaptación en Bucle Cerrado ($0.00 USD).
+No solo elige el siguiente tema: mide vistas reales, likes, comentarios, suscriptores y velocidad
+de los últimos 3 Shorts vs. promedio histórico, y AJUSTA AUTOMÁTICAMENTE los parámetros de producción
+(`adaptive_controls` en strategy/daily_growth_plan.json) antes de cada generación:
+- Si detecta caída de tracción (momentum < 0.75x): activa modo RECOVERY_HIGH_RETENTION
+  (ritmo de voz +12%, pausas mínimas 0.10s, Shorts compactos 22-26s, micro-cortes cada 2.2s,
+  gancho de máximo conflicto).
+- Pausa automáticamente videos largos 16:9 mientras el canal tenga < 100 suscriptores para no
+  diluir impresiones algorítmicas.
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 LEDGER_PATH = ROOT_DIR / "strategy" / "topic_ledger.json"
@@ -50,13 +52,13 @@ def _extract_video_id(url: str) -> Optional[str]:
     return m.group(1) if m else None
 
 
-def _fetch_batch_metrics_via_api(video_ids: List[str]) -> Dict[str, Dict[str, Any]]:
-    """Uses YouTube Data API v3 videos().list(part='statistics') for 100% exact views, likes & comments."""
+def _fetch_channel_and_video_metrics_via_api(video_ids: List[str]) -> Tuple[int, Dict[str, Dict[str, Any]]]:
+    """Fetches channel subscriberCount + exact per-video views/likes/comments via YouTube Data API v3."""
     client_id = os.getenv("YOUTUBE_CLIENT_ID", "").strip()
     client_secret = os.getenv("YOUTUBE_CLIENT_SECRET", "").strip()
     refresh_token = os.getenv("YOUTUBE_REFRESH_TOKEN", "").strip()
-    if not (client_id and client_secret and refresh_token and video_ids):
-        return {}
+    if not (client_id and client_secret and refresh_token):
+        return 0, {}
     try:
         from google.oauth2.credentials import Credentials  # type: ignore
         from googleapiclient.discovery import build  # type: ignore
@@ -69,29 +71,38 @@ def _fetch_batch_metrics_via_api(video_ids: List[str]) -> Dict[str, Dict[str, An
             client_secret=client_secret,
         )
         yt = build("youtube", "v3", credentials=creds)
-        resp = yt.videos().list(part="statistics", id=",".join(video_ids[:50])).execute()
+
+        subs = 0
+        try:
+            ch = yt.channels().list(mine=True, part="statistics").execute()
+            if ch.get("items"):
+                subs = int(ch["items"][0].get("statistics", {}).get("subscriberCount", 0))
+        except Exception:
+            subs = 0
+
         out: Dict[str, Dict[str, Any]] = {}
-        for item in resp.get("items", []):
-            vid = item["id"]
-            st = item.get("statistics", {})
-            views = int(st.get("viewCount", 0))
-            likes = int(st.get("likeCount", 0))
-            comments = int(st.get("commentCount", 0))
-            out[vid] = {
-                "video_id": vid,
-                "views": views,
-                "likes": likes,
-                "comments": comments,
-                "engagement_pct": round((likes / float(views)) * 100.0, 2) if views > 0 else 0.0,
-                "status": "ok_api",
-            }
-        return out
+        if video_ids:
+            resp = yt.videos().list(part="statistics", id=",".join(video_ids[:50])).execute()
+            for item in resp.get("items", []):
+                vid = item["id"]
+                st = item.get("statistics", {})
+                views = int(st.get("viewCount", 0))
+                likes = int(st.get("likeCount", 0))
+                comments = int(st.get("commentCount", 0))
+                out[vid] = {
+                    "video_id": vid,
+                    "views": views,
+                    "likes": likes,
+                    "comments": comments,
+                    "engagement_pct": round((likes / float(views)) * 100.0, 2) if views > 0 else 0.0,
+                    "status": "ok_api",
+                }
+        return subs, out
     except Exception:
-        return {}
+        return 0, {}
 
 
 def fetch_public_video_metrics(video_id: str) -> Dict[str, Any]:
-    """Fallback public HTML metrics fetcher when YouTube OAuth API is unavailable."""
     try:
         import requests  # type: ignore
 
@@ -104,31 +115,20 @@ def fetch_public_video_metrics(video_id: str) -> Dict[str, Any]:
         if resp.status_code != 200:
             return {"video_id": video_id, "views": 0, "likes": 0, "comments": 0, "engagement_pct": 0.0, "status": f"http_{resp.status_code}"}
         html = resp.text
-
-        views = 0
         m_v = re.search(r'"viewCount":"(\d+)"', html)
-        if m_v:
-            views = int(m_v.group(1))
-
+        views = int(m_v.group(1)) if m_v else 0
         likes = 0
-        for pat in (
-            r'"likeCount":(\d+)',
-            r'"likeCount":"(\d+)"',
-            r'"accessibilityData":\{"label":"like this video along with ([\d,\.]+) other',
-            r'"label":"([\d,\.]+)\s+likes"',
-        ):
+        for pat in (r'"likeCount":(\d+)', r'"likeCount":"(\d+)"', r'"label":"([\d,\.]+)\s+likes"'):
             m_l = re.search(pat, html, re.IGNORECASE)
             if m_l:
                 likes = int(re.sub(r"[^\d]", "", m_l.group(1)) or "0")
                 break
-
-        eng_rate = round((likes / float(views)) * 100.0, 2) if views > 0 else 0.0
         return {
             "video_id": video_id,
             "views": views,
             "likes": likes,
             "comments": 0,
-            "engagement_pct": eng_rate,
+            "engagement_pct": round((likes / float(views)) * 100.0, 2) if views > 0 else 0.0,
             "status": "ok_html",
         }
     except Exception as exc:
@@ -144,24 +144,14 @@ def build_incremental_growth_plan(catalog: List[Dict[str, Any]], target_mode: st
     last_sector = ledger.get("last_sector", "")
     brand_to_sector = {ep["brand"]: ep["sector"] for ep in catalog}
 
-    # Prefer canonical structured `published_videos` (ZERO index mismatch!)
     published_records: List[Dict[str, Any]] = list(ledger.get("published_videos", []))
-    if not published_records:
-        for idx, url in enumerate(ledger.get("used_urls", [])):
-            vid = _extract_video_id(url)
-            if vid:
-                b = used_brands[idx] if idx < len(used_brands) else f"Unknown_{vid}"
-                published_records.append({
-                    "video_id": vid,
-                    "brand": b,
-                    "sector": brand_to_sector.get(b, "motores_y_velocidad"),
-                    "mode": "short",
-                    "url": url,
-                })
+    subs_count, api_metrics = _fetch_channel_and_video_metrics_via_api(
+        [r["video_id"] for r in published_records if r.get("video_id")]
+    )
 
-    api_metrics = _fetch_batch_metrics_via_api([r["video_id"] for r in published_records if r.get("video_id")])
     published_metrics: List[Dict[str, Any]] = []
     sector_scores: Dict[str, List[float]] = {}
+    short_views_series: List[int] = []
 
     for rec in published_records:
         vid = rec.get("video_id") or _extract_video_id(rec.get("url", ""))
@@ -176,39 +166,53 @@ def build_incremental_growth_plan(catalog: List[Dict[str, Any]], target_mode: st
         m["viral_score"] = m["views"] + m["likes"] * 15 + m.get("comments", 0) * 30
         published_metrics.append(m)
         sector_scores.setdefault(sector, []).append(float(m["viral_score"]))
+        if m["mode"] == "short":
+            short_views_series.append(m["views"])
 
-    avg_viral = (
-        sum(m["viral_score"] for m in published_metrics) / float(len(published_metrics))
-        if published_metrics
-        else 0.0
-    )
+    avg_viral = sum(m["viral_score"] for m in published_metrics) / float(len(published_metrics)) if published_metrics else 0.0
+    avg_short_views = sum(short_views_series) / float(len(short_views_series)) if short_views_series else 0.0
+    recent_3_views = short_views_series[-3:] if short_views_series else []
+    recent_3_avg = sum(recent_3_views) / float(len(recent_3_views)) if recent_3_views else 0.0
+    momentum_ratio = round(recent_3_avg / avg_short_views, 2) if avg_short_views > 0 else 1.0
+
+    # CLOSED-LOOP SELF-ADAPTIVE CONTROLS (automatically adjusts production parameters before each run!)
+    recovery_mode = (len(short_views_series) >= 4 and momentum_ratio < 0.75) or (recent_3_avg > 0 and recent_3_avg < 350)
+    adaptive_controls = {
+        "regime": "RECOVERY_HIGH_RETENTION" if recovery_mode else "SCALE_WINNING_FORMULA",
+        "momentum_ratio": momentum_ratio,
+        "avg_short_views": round(avg_short_views, 1),
+        "recent_3_avg_views": round(recent_3_avg, 1),
+        "channel_subscribers": subs_count,
+        "voice_rate": "+12%" if recovery_mode else "+9%",
+        "beat_gap_sec": 0.10 if recovery_mode else 0.14,
+        "micro_cut_interval_sec": 2.2,
+        "hook_intensity": "max_conflict_shock" if recovery_mode else "high_curiosity",
+        "allow_long_form_auto": subs_count >= 100,
+    }
+
     sector_avg = {sec: round(sum(vals) / float(len(vals)), 2) for sec, vals in sector_scores.items() if vals}
-
     top_video = max(published_metrics, key=lambda x: x["viral_score"]) if published_metrics else None
     winning_sector = max(sector_avg.items(), key=lambda kv: kv[1])[0] if sector_avg else "motores_y_velocidad"
 
     unused = [ep for ep in catalog if ep["brand"] not in used_set]
     pub_count = len(used_brands)
-    strategy_mode = "explore_new_sector" if (pub_count % 3 == 2) else "exploit_rivalry_and_impossible_bets"
+    strategy_mode = "recovery_ultra_tight_24s" if recovery_mode else "exploit_rivalry_and_impossible_bets"
 
-    use_dynamic_gemini_topic = (len(unused) == 0) or (pub_count >= 10 and pub_count % 4 == 0)
-    if winning_sector != last_sector:
-        dynamic_target_sector = winning_sector
-    else:
-        others = [s for s in ALL_SECTORS if s != last_sector]
-        dynamic_target_sector = others[pub_count % len(others)]
+    # Prefer verified catalog brands (with bespoke props) first; only use dynamic Gemini when catalog < 3 left
+    use_dynamic_gemini_topic = len(unused) == 0
+    dynamic_target_sector = winning_sector if winning_sector != last_sector else ALL_SECTORS[pub_count % len(ALL_SECTORS)]
 
-    # Prioritize proven high-retention rivalry, pride & impossible-bet stories first!
-    high_ctr_order = ["05", "03", "12", "14", "06", "02", "13", "01", "07", "15", "11", "04", "10", "09", "08"]
+    # Prioritize highest-curiosity rivalry & shock stories (Porsche, Rolex, Apple, Disney, McDonald's, Ferrari, etc.)
+    high_ctr_order = [
+        "17", "26", "18", "24", "19", "23", "21", "22", "20", "25", "27", "28", "29", "30", "16",
+        "05", "03", "12", "14", "06", "02", "13", "01", "07", "15", "11", "04", "10", "09", "08",
+    ]
     pool = [ep for ep in (unused or catalog) if ep["sector"] != last_sector] or (unused or catalog)
 
     def rank_ep(ep: Dict[str, Any]) -> tuple:
-        sec_score = sector_avg.get(ep["sector"], -1.0)
-        untested_bonus = 1 if ep["sector"] not in sector_avg else 0
         ctr_rank = high_ctr_order.index(ep["episode_id"]) if ep["episode_id"] in high_ctr_order else 99
-        if strategy_mode == "explore_new_sector":
-            return (-untested_bonus, ctr_rank)
-        return (ctr_rank, -sec_score if sec_score >= 0 else 0.0)
+        sec_score = sector_avg.get(ep["sector"], 0.0)
+        return (ctr_rank, -sec_score)
 
     ranked = sorted(pool, key=rank_ep)
     next_ep = ranked[0]
@@ -216,7 +220,6 @@ def build_incremental_growth_plan(catalog: List[Dict[str, Any]], target_mode: st
     used_longs = set(ledger.get("used_long_brands", []))
     deep_dive_ep = next_ep
     if target_mode in ("medium", "long"):
-        # Prefer top-performing rivalry/bet brand not yet published as long/medium
         for ep in ranked:
             if ep["brand"] not in used_longs:
                 deep_dive_ep = ep
@@ -225,8 +228,11 @@ def build_incremental_growth_plan(catalog: List[Dict[str, Any]], target_mode: st
     snapshot = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "target_mode": target_mode,
+        "channel_subscribers": subs_count,
         "published_count": len(published_metrics),
         "avg_viral_score": round(avg_viral, 2),
+        "momentum_ratio": momentum_ratio,
+        "adaptive_regime": adaptive_controls["regime"],
         "winning_sector": winning_sector,
         "top_video": top_video,
         "sector_avg_scores": sector_avg,
@@ -242,6 +248,7 @@ def build_incremental_growth_plan(catalog: List[Dict[str, Any]], target_mode: st
         "updated_at": snapshot["timestamp_utc"],
         "target_mode": target_mode,
         "strategy_mode": strategy_mode,
+        "adaptive_controls": adaptive_controls,
         "use_dynamic_gemini_topic": use_dynamic_gemini_topic,
         "dynamic_target_sector": dynamic_target_sector,
         "winning_sector": winning_sector,

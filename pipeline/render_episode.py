@@ -35,11 +35,11 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 PIPELINE_DIR = Path(__file__).resolve().parent
 
 
-async def _edge_tts_to_file(text: str, voice: str, out_mp3: Path) -> None:
+async def _edge_tts_to_file(text: str, voice: str, out_mp3: Path, rate: str = "+10%") -> None:
     import edge_tts  # type: ignore
 
-    # Slightly deeper, warmer documentary authority (+3% crisp pacing, -2Hz pitch)
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate="+3%", pitch="-2Hz")
+    # Crisp high-retention documentary cadence (auto-tuned by analytics_planner adaptive_controls!)
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch="-2Hz")
     await communicate.save(str(out_mp3))
 
 
@@ -80,7 +80,7 @@ def _generate_offline_cadence_wav(text: str, out_wav: Path) -> float:
     return dur
 
 
-def synthesize_beat_wav(text: str, voice: str, out_wav: Path) -> float:
+def synthesize_beat_wav(text: str, voice: str, out_wav: Path, rate: str = "+10%") -> float:
     """
     Synthesizes speech to 44.1kHz 16-bit mono WAV and returns duration in seconds.
     Prefers edge-tts + ffmpeg (Cloud 24/7); falls back to macOS 'say' + 'afconvert',
@@ -88,13 +88,13 @@ def synthesize_beat_wav(text: str, voice: str, out_wav: Path) -> float:
     """
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg_bin = shutil.which("ffmpeg")
-    min_expected_sec = max(1.8, len(text.split()) / 4.2)
+    min_expected_sec = max(1.4, len(text.split()) / 4.8)
 
     # 1. Try edge-tts (Cloud 24/7 / online)
     if ffmpeg_bin:
         try:
             mp3_tmp = out_wav.with_suffix(".mp3")
-            asyncio.run(_edge_tts_to_file(text, voice, mp3_tmp))
+            asyncio.run(_edge_tts_to_file(text, voice, mp3_tmp, rate=rate))
             subprocess.run(
                 [
                     ffmpeg_bin,
@@ -336,16 +336,33 @@ def render_episode(
     frames_dir.mkdir(parents=True, exist_ok=True)
     audio_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Synthesize voiceover per beat
+    # 1. Read closed-loop adaptive controls from strategy/daily_growth_plan.json (auto-tunes pace & pauses!)
+    plan_path = ROOT_DIR / "strategy" / "daily_growth_plan.json"
+    voice_rate = "+10%" if is_short else "+4%"
+    beat_gap_sec = 0.12 if is_short else 0.22
+    if is_short and plan_path.exists():
+        try:
+            plan_data = json.loads(plan_path.read_text(encoding="utf-8"))
+            ac = plan_data.get("adaptive_controls", {})
+            if ac.get("voice_rate"):
+                voice_rate = str(ac["voice_rate"])
+            if ac.get("beat_gap_sec") is not None:
+                beat_gap_sec = float(ac["beat_gap_sec"])
+        except Exception:
+            pass
+
+    # Synthesize voiceover per beat with adaptive viral cadence
     voice = script.get("voice", "es-MX-JorgeNeural")
     beat_wavs: List[Path] = []
     for beat in script["beats"]:
         b_wav = audio_dir / f"{beat['id']}.wav"
-        synthesize_beat_wav(beat["narration"], voice, b_wav)
+        synthesize_beat_wav(beat["narration"], voice, b_wav, rate=voice_rate)
         beat_wavs.append(b_wav)
 
     master_wav = build_dir / "master_audio.wav"
-    total_sec, timings = mix_voice_and_procedural_score(beat_wavs, master_wav, beats_meta=script.get("beats", []))
+    total_sec, timings = mix_voice_and_procedural_score(
+        beat_wavs, master_wav, beat_gap_sec=beat_gap_sec, beats_meta=script.get("beats", [])
+    )
 
     # 2. Initialize Dual Identity engines (5-view Narrator 2.5D + Avatar 3D Principal)
     narrator_engine = Narrator25DEngine()
