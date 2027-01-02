@@ -17,20 +17,18 @@ on:
         required: false
         default: true
   schedule:
-    - cron: "0 17 * * *"   # Diario 12:00 PM UTC-5 (Ecuador) — Short #1 + monitoreo analíticas
-    - cron: "0 0 * * *"    # Diario 19:00 PM UTC-5 (Ecuador) — Short #2 pico noche
-    - cron: "0 23 * * 3"   # Miércoles 18:00 PM UTC-5 (Ecuador) — Video Mediano 16:9 (3–5 min)
-    - cron: "0 15 * * 0"   # Domingos 10:00 AM UTC-5 (Ecuador) — Documental Largo 16:9 (8–10 min)
+    - cron: "0 0 * * *"    # Diario 19:00 PM UTC-5 (Ecuador) — 1 Short diario de máxima retención (22–26s)
+    # Videos Medianos y Documentales Largos 16:9 pausados en cron hasta superar 100 suscriptores + verificación de miniaturas
+    # (disponibles en cualquier momento vía workflow_dispatch manual con mode=medium o mode=long)
 
 jobs:
   run_kronobrand:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     permissions:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Install system media tools (FFmpeg & Fonts)
         run: |
@@ -39,7 +37,7 @@ jobs:
           sudo apt-get install -y fonts-montserrat fonts-inter fonts-jetbrains-mono fonts-oswald || true
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
